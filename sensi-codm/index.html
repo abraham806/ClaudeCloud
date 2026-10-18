@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Générateur de sensi CODM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #F2F1EC;
+  --surface: #FFFFFF;
+  --ink: #1C1F22;
+  --muted: #5E6368;
+  --line: #D9D8D0;
+  --accent: #9A5D00;
+  --accent-soft: #F6E7C8;
+  --on-accent: #FFFFFF;
+  --track: #E4E2DA;
+  --display: "Saira Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121416; --surface: #1B1E21; --ink: #ECEAE3; --muted: #9AA0A6;
+    --line: #2C3135; --accent: #F0A92A; --accent-soft: #3A2C12; --on-accent: #1A1204;
+    --track: #2C3135;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 15px; line-height: 1.5;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: max(24px, env(safe-area-inset-top, 0px)) max(48px, env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 24px;
+}
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 {
+  font-family: var(--display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(32px, 5.5vw, 52px); line-height: .95; margin: 6px 0 0; text-wrap: balance;
+}
+h2 { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 20px; letter-spacing: .03em; margin: 0; }
+
+/* Panneau de génération */
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px; display: flex; flex-direction: column; gap: 18px;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { padding: 10px 14px; cursor: pointer; font-weight: 500; font-size: 14px; border-right: 1px solid var(--line); user-select: none; }
+.seg label:last-of-type { border-right: 0; }
+.seg input:checked + label { background: var(--accent); color: var(--on-accent); }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: -4px; }
+select {
+  font: 500 14px var(--body); padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+button {
+  font: 600 14px var(--body); padding: 11px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  touch-action: manipulation;
+}
+button:hover { border-color: var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-size: 16px; padding: 12px 22px; }
+button.primary:hover { filter: brightness(1.06); }
+
+/* Résumé */
+.summary { display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: flex-end; justify-content: space-between; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.stat { display: flex; flex-direction: column; }
+.stat span { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.stat strong { font-family: var(--mono); font-size: 32px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.tag b { color: var(--ink); }
+
+/* Lignes de réglage */
+.rows { display: flex; flex-direction: column; }
+.row-head, .row {
+  display: grid; grid-template-columns: minmax(140px, 1.1fr) minmax(0, 2fr) minmax(0, 2fr);
+  gap: 10px 22px; align-items: center;
+}
+.row-head { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-bottom: 8px; }
+.row { padding: 12px 0; border-top: 1px solid var(--line); }
+.group { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); font-weight: 600; padding: 16px 0 6px; }
+.name { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.name b { font-weight: 600; }
+.lock {
+  width: 34px; height: 34px; padding: 0; display: inline-grid; place-items: center; flex: none;
+  border-radius: 8px; color: var(--muted);
+}
+.lock svg { width: 16px; height: 16px; }
+.lock[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.row.locked .name b { color: var(--accent); }
+.ctl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ctl-top { display: flex; align-items: center; gap: 6px; }
+.ctl-label { display: none; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: auto; }
+.step { width: 38px; height: 38px; padding: 0; font-family: var(--mono); font-size: 18px; flex: none; }
+.num {
+  width: 72px; font: 700 18px var(--mono); text-align: center; font-variant-numeric: tabular-nums;
+  padding: 7px 4px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+
+@media (max-width: 720px) {
+  .row-head { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ctl-label { display: block; }
+}
+.note { font-size: 13px; color: var(--muted); max-width: 72ch; margin: 0; }
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px;
+  font-weight: 600; font-size: 14px;
+}
+textarea.fallback {
+  width: 100%; font: 12px var(--mono); min-height: 160px; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .num.flash { animation: flash .5s ease-out; }
+  @keyframes flash { from { background: var(--accent-soft); } to { background: var(--bg); } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Call of Duty Mobile · Battle Royale</div>
+    <h1>Générateur de sensi</h1>
+  </header>
+
+  <section class="panel" aria-label="Générer une sensibilité">
+    <div class="controls">
+      <div class="field">
+        <span class="field-label" id="lbl-style">Style de jeu</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-style">
+          <input type="radio" name="style" id="s-rush" value="rush" checked><label for="s-rush">Agressif</label>
+          <input type="radio" name="style" id="s-bal" value="bal"><label for="s-bal">Équilibré</label>
+          <input type="radio" name="style" id="s-snip" value="snip"><label for="s-snip">Sniper</label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="lbl-doigts">Doigts</span>
+        <div class="seg" role="radiogroup" aria-labelledby="lbl-doigts">
+          <input type="radio" name="doigts" id="d2" value="2"><label for="d2">2</label>
+          <input type="radio" name="doigts" id="d4" value="4"><label for="d4">3-4</label>
+          <input type="radio" name="doigts" id="d5" value="5" checked><label for="d5">5-6</label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="device">Appareil</label>
+        <select id="device">
+          <option value="ipad129" selected>iPad Pro 12,9″ / 13″</option>
+          <option value="ipad11">iPad Pro 11″ / iPad Air</option>
+          <option value="ipad">iPad 10,9″</option>
+          <option value="mini">iPad mini</option>
+          <option value="phonexl">Grand téléphone (6,7″)</option>
+          <option value="phone">Téléphone (6,1″)</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="gen" type="button">Générer une sensi</button>
+      <button id="slower" type="button">Tout −5 %</button>
+      <button id="faster" type="button">Tout +5 %</button>
+      <button id="reset" type="button">Annuler mes ajustements</button>
+      <button id="copy" type="button">Copier les valeurs</button>
+    </div>
+    <div id="copy-zone"></div>
+  </section>
+
+  <section class="summary" aria-live="polite">
+    <div class="stats">
+      <div class="stat"><span>Standard</span><strong id="sum-std">–</strong></div>
+      <div class="stat"><span>Point rouge</span><strong id="sum-red">–</strong></div>
+      <div class="stat"><span>Lunette 4x</span><strong id="sum-x4">–</strong></div>
+      <div class="stat"><span>Sniper</span><strong id="sum-snip">–</strong></div>
+    </div>
+    <div class="tag" id="sum-tag"></div>
+  </section>
+
+  <section class="panel" aria-label="Valeurs de sensibilité">
+    <h2>Ajuster les valeurs</h2>
+    <div class="rows" id="rows">
+      <div class="row-head"><span>Réglage</span><span>Caméra</span><span>Tir</span></div>
+    </div>
+  </section>
+
+  <p class="note">Les valeurs sont générées autour d'une base calculée pour ton appareil, ton nombre de doigts et ton style, avec une part de hasard à chaque génération. Le cadenas garde une ligne fixe quand tu génères à nouveau. Plage du jeu : 1 à 300. « Tir » est la sensibilité appliquée pendant que tu tires. Ce sont des points de départ, pas des réglages officiels : teste au champ de tir et ajuste.</p>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  // [clé, libellé, ratio caméra vs Standard, courte portée ?]
+  var ROWS = [
+    ["std", "Standard", 1.00, true],
+    ["ads", "Visée (ADS)", 0.88, true],
+    ["red", "Point rouge", 0.82, true],
+    ["holo", "Holographique", 0.80, true],
+    ["tac", "Lunette tactique", 0.72, true],
+    ["x3", "Lunette 3x", 0.56, false],
+    ["x4", "Lunette 4x", 0.46, false],
+    ["x6", "Lunette 6x", 0.34, false],
+    ["x8", "Lunette 8x", 0.27, false],
+    ["snip", "Lunette sniper", 0.40, false]
+  ];
+  // Facteur de distance de glissement par rapport à un téléphone de 6,1″ (base 100)
+  var DEVICES = {
+    ipad129: { name: "iPad Pro 12,9″", k: 1.28 },
+    ipad11:  { name: "iPad Pro 11″ / Air", k: 1.18 },
+    ipad:    { name: "iPad 10,9″", k: 1.16 },
+    mini:    { name: "iPad mini", k: 1.08 },
+    phonexl: { name: "Grand téléphone", k: 1.04 },
+    phone:   { name: "Téléphone", k: 1.00 }
+  };
+  var FINGERS = { "2": 0.95, "4": 1.0, "5": 1.06 };
+  var FINGER_NAMES = { "2": "2 doigts", "4": "3-4 doigts", "5": "5-6 doigts" };
+  var STYLES = {
+    rush: { name: "Agressif", k: 1.12, close: 1.05, far: 0.95 },
+    bal:  { name: "Équilibré", k: 1.00, close: 1.00, far: 1.00 },
+    snip: { name: "Sniper", k: 0.90, close: 0.95, far: 1.08 }
+  };
+  var MIN = 1, MAX = 300, STEP = 1;
+  var STORE = "codm-sensi-v1";
+
+  var state = { values: {}, generated: {}, locked: {}, meta: null };
+
+  function clamp(v) { return Math.max(MIN, Math.min(MAX, Math.round(v))); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function radio(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
+
+  function generate() {
+    var style = radio("style"), doigts = radio("doigts"), device = document.getElementById("device").value;
+    var s = STYLES[style];
+    var base = 100 * DEVICES[device].k * FINGERS[doigts] * s.k * rand(0.85, 1.15);
+    ROWS.forEach(function (r) {
+      var key = r[0];
+      if (state.locked[key] && state.values[key]) return;
+      var adj = key === "std" ? 1 : (r[3] ? s.close : s.far);
+      if (style === "snip" && key === "snip") adj *= 1.04;
+      var cam = base * r[2] * adj * (key === "std" ? 1 : rand(0.95, 1.05));
+      var fire = cam * rand(r[3] ? 0.88 : 0.84, r[3] ? 0.97 : 0.93);
+      state.values[key] = { cam: clamp(cam), fire: clamp(fire) };
+    });
+    state.generated = JSON.parse(JSON.stringify(state.values));
+    state.meta = { style: style, doigts: doigts, device: device };
+    syncAll(true);
+    save();
+  }
+
+  // Construction des lignes
+  var rowsHost = document.getElementById("rows");
+  var LOCK_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+
+  function control(key, kind, label) {
+    var id = key + "-" + kind;
+    return '<div class="ctl">' +
+      '<div class="ctl-top"><span class="ctl-label">' + label + '</span>' +
+      '<button class="step" type="button" data-key="' + key + '" data-kind="' + kind + '" data-d="-1" aria-label="' + label + ' moins 1">−</button>' +
+      '<input class="num" id="' + id + '-n" type="number" inputmode="numeric" min="1" max="300" data-key="' + key + '" data-kind="' + kind + '" aria-label="' + label + '">' +
+      '<button class="step" type="button" data-key="' + key + '" data-kind="' + kind + '" data-d="1" aria-label="' + label + ' plus 1">+</button></div>' +
+      '<input type="range" id="' + id + '-r" min="1" max="300" step="1" data-key="' + key + '" data-kind="' + kind + '" aria-label="' + label + ' curseur">' +
+      '</div>';
+  }
+
+  ROWS.forEach(function (r) {
+    if (r[0] === "std") rowsHost.insertAdjacentHTML("beforeend", '<div class="group">Courte portée</div>');
+    if (r[0] === "x3") rowsHost.insertAdjacentHTML("beforeend", '<div class="group">Lunettes</div>');
+    rowsHost.insertAdjacentHTML("beforeend",
+      '<div class="row" id="row-' + r[0] + '">' +
+        '<div class="name"><button class="lock" type="button" aria-pressed="false" data-lock="' + r[0] + '" aria-label="Verrouiller ' + r[1] + '" title="Garder cette ligne à la prochaine génération">' + LOCK_ICON + '</button><b>' + r[1] + '</b></div>' +
+        control(r[0], "cam", "Caméra") +
+        control(r[0], "fire", "Tir") +
+      '</div>');
+  });
+
+  function setValue(key, kind, v, flash) {
+    v = clamp(v);
+    state.values[key][kind] = v;
+    var n = document.getElementById(key + "-" + kind + "-n");
+    var r = document.getElementById(key + "-" + kind + "-r");
+    if (document.activeElement !== n) n.value = v;
+    r.value = v;
+    if (flash) { n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash"); }
+  }
+
+  function syncAll(flash) {
+    ROWS.forEach(function (r) {
+      var key = r[0];
+      setValue(key, "cam", state.values[key].cam, flash);
+      setValue(key, "fire", state.values[key].fire, flash);
+      var locked = !!state.locked[key];
+      document.getElementById("row-" + key).classList.toggle("locked", locked);
+      document.querySelector('[data-lock="' + key + '"]').setAttribute("aria-pressed", String(locked));
+    });
+    summary();
+  }
+
+  function summary() {
+    document.getElementById("sum-std").textContent = state.values.std.cam;
+    document.getElementById("sum-red").textContent = state.values.red.cam;
+    document.getElementById("sum-x4").textContent = state.values.x4.cam;
+    document.getElementById("sum-snip").textContent = state.values.snip.cam;
+    var m = state.meta;
+    document.getElementById("sum-tag").innerHTML = m
+      ? "<b>" + STYLES[m.style].name + "</b> · " + FINGER_NAMES[m.doigts] + " · " + DEVICES[m.device].name
+      : "";
+  }
+
+  rowsHost.addEventListener("click", function (e) {
+    var step = e.target.closest(".step");
+    if (step) {
+      var k = step.dataset.key, kind = step.dataset.kind;
+      setValue(k, kind, state.values[k][kind] + Number(step.dataset.d) * STEP);
+      summary(); save();
+      return;
+    }
+    var lock = e.target.closest(".lock");
+    if (lock) {
+      var key = lock.dataset.lock;
+      state.locked[key] = !state.locked[key];
+      syncAll(false); save();
+    }
+  });
+  rowsHost.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t.dataset.key) return;
+    if (t.type === "number" && t.value === "") return;
+    setValue(t.dataset.key, t.dataset.kind, Number(t.value));
+    summary(); save();
+  });
+  rowsHost.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.type === "number") { setValue(t.dataset.key, t.dataset.kind, Number(t.value) || MIN); t.value = state.values[t.dataset.key][t.dataset.kind]; summary(); save(); }
+  });
+
+  function scaleAll(f) {
+    ROWS.forEach(function (r) {
+      if (state.locked[r[0]]) return;
+      state.values[r[0]].cam = clamp(state.values[r[0]].cam * f);
+      state.values[r[0]].fire = clamp(state.values[r[0]].fire * f);
+    });
+    syncAll(true); save();
+  }
+
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(function () { t.hidden = true; }, 1600);
+  }
+
+  function asText() {
+    var m = state.meta;
+    var lines = ["Sensi CODM Battle Royale" + (m ? " — " + STYLES[m.style].name + ", " + FINGER_NAMES[m.doigts] + ", " + DEVICES[m.device].name : ""), "Réglage : caméra / tir"];
+    ROWS.forEach(function (r) { lines.push(r[1] + " : " + state.values[r[0]].cam + " / " + state.values[r[0]].fire); });
+    return lines.join("\n");
+  }
+
+  document.getElementById("gen").addEventListener("click", generate);
+  document.getElementById("slower").addEventListener("click", function () { scaleAll(0.95); });
+  document.getElementById("faster").addEventListener("click", function () { scaleAll(1.05); });
+  document.getElementById("reset").addEventListener("click", function () {
+    state.values = JSON.parse(JSON.stringify(state.generated));
+    syncAll(true); save(); toast("Valeurs de la génération rétablies");
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = asText(), zone = document.getElementById("copy-zone");
+    function fallback() {
+      zone.innerHTML = '<textarea class="fallback" readonly aria-label="Valeurs à copier"></textarea>';
+      var ta = zone.firstChild; ta.value = text; ta.focus(); ta.select();
+      toast("Sélectionne le texte et copie-le");
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { zone.innerHTML = ""; toast("Valeurs copiées"); }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  function save() {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE) || "null");
+      if (s && s.values && s.values.std && s.meta) {
+        state = s;
+        var st = document.querySelector('input[name="style"][value="' + s.meta.style + '"]');
+        var d = document.querySelector('input[name="doigts"][value="' + s.meta.doigts + '"]');
+        if (st) st.checked = true;
+        if (d) d.checked = true;
+        if (DEVICES[s.meta.device]) document.getElementById("device").value = s.meta.device;
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  if (load()) syncAll(false); else generate();
+})();
+</script>
+</body>
+</html>
