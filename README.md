@@ -27,6 +27,7 @@ npm run dev                    → http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | vérification TypeScript |
 | `npm run format` | formatage Prettier |
+| `npm run bench` | banc d'essai de l'extraction IA (voir [`bench/README.md`](bench/README.md)) |
 
 ## Structure
 

@@ -1,0 +1,12 @@
+{
+  "_note": "Prix en dollars US par million de tokens. À vérifier sur les pages officielles avant de s'y fier. Modèle absent = coût non estimé.",
+  "_sources": {
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing (tarifs relevés le 2026-12-03)",
+    "gemini": "https://ai.google.dev/gemini-api/docs/pricing (à compléter)"
+  },
+  "models": {
+    "claude-opus-5-5": { "input": 4, "output": 20 },
+    "claude-sonnet-5-5": { "input": 2, "output": 10 },
+    "claude-haiku-5-5": { "input": 0.1, "output": 0.5 }
+  }
+}

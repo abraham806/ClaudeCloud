@@ -183,3 +183,37 @@ export const MatchResultSchema = z
     }
   });
 export type MatchResult = z.infer<typeof MatchResultSchema>;
+
+/**
+ * Same shape as ExtractionResultSchema, with every field required and no defaults:
+ * this is the JSON schema imposed on the AI (structured output). The answer is still
+ * validated afterwards with validateExtraction (golden rule #2).
+ */
+export const ExtractionWireSchema = z.object({
+  screens: z.array(
+    z.object({
+      index: z.number().int(),
+      screen_type: z.enum(["ranking", "details", "other"]),
+      notes: z.string(),
+    }),
+  ),
+  teams: z.array(
+    z.object({
+      placement: z.number().int().nullable(),
+      matched_team_id: z.string().nullable(),
+      displayed_team_kills: z.number().int().nullable(),
+      displayed_points: z.number().nullable(),
+      incomplete: z.boolean(),
+      players: z.array(
+        z.object({
+          raw_name: z.string(),
+          matched_player_id: z.string().nullable(),
+          name_confidence: z.number(),
+          kills: z.number().int().nullable(),
+          source_screens: z.array(z.number().int()),
+        }),
+      ),
+    }),
+  ),
+  warnings: z.array(z.string()),
+});

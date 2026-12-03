@@ -1,0 +1,34 @@
+{
+  "teams": [
+    {
+      "team_id": "t_raptors",
+      "placement": 1,
+      "players": [
+        { "name": "𝕏_𝓡𝓪𝓹𝓽𝓸𝓻", "player_id": "p_raptor", "kills": 5 },
+        { "name": "ツＳＥＮ★", "player_id": "p_sen", "kills": 2 },
+        { "name": "乂Ғ尺乂", "player_id": "p_fr", "kills": 1 },
+        { "name": "ᴳᵒᵈ×Killer", "player_id": "p_god", "kills": 3 }
+      ]
+    },
+    {
+      "team_id": "t_lions",
+      "placement": 2,
+      "players": [
+        { "name": "꧁ᴮᴼˢˢ亗Ndiaye꧂", "player_id": "p_boss", "kills": 4 },
+        { "name": "ᴷⁱⁿᵍ_Simba", "player_id": "p_lion", "kills": 2 },
+        { "name": "Moussa10", "player_id": "p_moussa", "kills": 0 },
+        { "name": "Ibou_SN", "player_id": "p_ibou", "kills": 1 }
+      ]
+    },
+    {
+      "team_id": "t_dakar",
+      "placement": 3,
+      "players": [
+        { "name": "Кіllеr", "player_id": "p_killer", "kills": 2 },
+        { "name": "AwaQueen", "player_id": "p_awa", "kills": 1 },
+        { "name": "Modou77", "player_id": "p_modou", "kills": 0 },
+        { "name": "Pape_Remplaçant", "player_id": null, "kills": 1 }
+      ]
+    }
+  ]
+}

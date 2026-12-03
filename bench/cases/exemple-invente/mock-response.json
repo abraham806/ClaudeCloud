@@ -1,0 +1,110 @@
+{
+  "screens": [{ "index": 0, "screen_type": "ranking", "notes": "Capture inventée" }],
+  "teams": [
+    {
+      "placement": 1,
+      "matched_team_id": "t_raptors",
+      "displayed_team_kills": 11,
+      "displayed_points": null,
+      "incomplete": false,
+      "players": [
+        {
+          "raw_name": "𝕏_𝓡𝓪𝓹𝓽𝓸𝓻",
+          "matched_player_id": "p_raptor",
+          "name_confidence": 0.9,
+          "kills": 3,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "ツＳＥＮ★",
+          "matched_player_id": "p_sen",
+          "name_confidence": 0.95,
+          "kills": 2,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "乂F尺乂",
+          "matched_player_id": "p_fr",
+          "name_confidence": 0.7,
+          "kills": 1,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "ᴳᵒᵈ×Killer",
+          "matched_player_id": "p_god",
+          "name_confidence": 0.92,
+          "kills": 3,
+          "source_screens": [0]
+        }
+      ]
+    },
+    {
+      "placement": 2,
+      "matched_team_id": "t_dakar",
+      "displayed_team_kills": null,
+      "displayed_points": null,
+      "incomplete": false,
+      "players": [
+        {
+          "raw_name": "꧁ᴮᴼˢˢ亗Ndi�ye꧂",
+          "matched_player_id": "p_boss",
+          "name_confidence": 0.6,
+          "kills": 4,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "ᴷⁱⁿᵍ_Simba",
+          "matched_player_id": null,
+          "name_confidence": 0.85,
+          "kills": 2,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "Moussa10",
+          "matched_player_id": "p_moussa",
+          "name_confidence": 0.98,
+          "kills": 0,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "Ibou_SN",
+          "matched_player_id": "p_ibou",
+          "name_confidence": 0.97,
+          "kills": 1,
+          "source_screens": [0]
+        }
+      ]
+    },
+    {
+      "placement": 5,
+      "matched_team_id": "t_dakar",
+      "displayed_team_kills": null,
+      "displayed_points": null,
+      "incomplete": true,
+      "players": [
+        {
+          "raw_name": "Кіllеr",
+          "matched_player_id": "p_killer",
+          "name_confidence": 0.9,
+          "kills": 2,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "AwaQueen",
+          "matched_player_id": "p_awa",
+          "name_confidence": 0.96,
+          "kills": 1,
+          "source_screens": [0]
+        },
+        {
+          "raw_name": "Pape_Remplacant",
+          "matched_player_id": null,
+          "name_confidence": 0.8,
+          "kills": 1,
+          "source_screens": [0]
+        }
+      ]
+    }
+  ],
+  "warnings": ["Capture inventée : équipe 3 coupée en bas de l'écran."]
+}

@@ -1,0 +1,7 @@
+{
+  "tournamentName": "Coupe inventée",
+  "matchNumber": 1,
+  "mode": "squad",
+  "teamSize": 4,
+  "notes": "Cas inventé pour faire tourner le banc sans clé. La capture est fausse : à remplacer par de vrais cas."
+}

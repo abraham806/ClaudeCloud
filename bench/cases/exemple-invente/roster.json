@@ -1,0 +1,37 @@
+[
+  {
+    "id": "t_lions",
+    "name": "Lions de Mbao",
+    "players": [
+      {
+        "id": "p_boss",
+        "displayName": "꧁ᴮᴼˢˢ亗Ndiaye꧂",
+        "aliases": ["BOSS Ndiaye"],
+        "isSub": false
+      },
+      { "id": "p_lion", "displayName": "Lion🔥221", "aliases": [], "isSub": false },
+      { "id": "p_moussa", "displayName": "Moussa10", "aliases": [], "isSub": false },
+      { "id": "p_ibou", "displayName": "Ibou_SN", "aliases": [], "isSub": false }
+    ]
+  },
+  {
+    "id": "t_raptors",
+    "name": "Raptors",
+    "players": [
+      { "id": "p_raptor", "displayName": "𝕏_𝓡𝓪𝓹𝓽𝓸𝓻", "aliases": [], "isSub": false },
+      { "id": "p_sen", "displayName": "ツＳＥＮ★", "aliases": [], "isSub": false },
+      { "id": "p_fr", "displayName": "乂Ғ尺乂", "aliases": [], "isSub": false },
+      { "id": "p_god", "displayName": "ᴳᵒᵈ×Killer", "aliases": [], "isSub": false }
+    ]
+  },
+  {
+    "id": "t_dakar",
+    "name": "Dakar Kings",
+    "players": [
+      { "id": "p_killer", "displayName": "Killer", "aliases": [], "isSub": false },
+      { "id": "p_awa", "displayName": "AwaQueen", "aliases": [], "isSub": false },
+      { "id": "p_modou", "displayName": "Modou77", "aliases": [], "isSub": false },
+      { "id": "p_fatou", "displayName": "FatouX", "aliases": [], "isSub": false }
+    ]
+  }
+]

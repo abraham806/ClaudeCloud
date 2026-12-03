@@ -44,3 +44,6 @@ next-env.d.ts
 
 # bench: real captures that must not be shared
 bench/cases/**/private
+
+# bench reports (regenerated)
+bench/reports/

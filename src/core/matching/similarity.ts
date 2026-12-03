@@ -48,8 +48,12 @@ export function jaroWinkler(a: string, b: string, prefixScale = 0.1): number {
   return jaro + prefix * prefixScale * (1 - jaro);
 }
 
-/** Normalized Levenshtein similarity in [0, 1] (1 = identical), with `?` wildcards. */
-export function levenshteinSimilarity(a: string, b: string): number {
+/**
+ * Normalized Levenshtein similarity in [0, 1] (1 = identical), per code point.
+ * `?` is a wildcard unless `wildcards` is false (exact character-by-character comparison).
+ */
+export function levenshteinSimilarity(a: string, b: string, wildcards = true): number {
+  const eq = wildcards ? same : (x: string, y: string) => x === y;
   const s1 = [...a];
   const s2 = [...b];
   const maxLen = Math.max(s1.length, s2.length);
@@ -58,7 +62,7 @@ export function levenshteinSimilarity(a: string, b: string): number {
   for (let i = 1; i <= s1.length; i++) {
     const cur = [i];
     for (let j = 1; j <= s2.length; j++) {
-      const cost = same(s1[i - 1], s2[j - 1]) ? 0 : 1;
+      const cost = eq(s1[i - 1], s2[j - 1]) ? 0 : 1;
       cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
     }
     prev = cur;

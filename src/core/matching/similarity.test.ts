@@ -25,5 +25,6 @@ describe("levenshteinSimilarity", () => {
   });
   it("treats ? as a wildcard", () => {
     expect(levenshteinSimilarity("li?n221", "lion221")).toBe(1);
+    expect(levenshteinSimilarity("li?n221", "lion221", false)).toBeCloseTo(6 / 7);
   });
 });
