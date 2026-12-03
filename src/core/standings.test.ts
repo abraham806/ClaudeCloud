@@ -77,6 +77,7 @@ describe("computeStandings — basics", () => {
       placementPoints: 0,
       kills: 0,
       killPoints: 0,
+      penaltyPoints: 0,
       total: 0,
     });
     expect(c.total).toBe(4);
@@ -411,5 +412,59 @@ describe("computeStandings — solo mode", () => {
       ["乂Ғ尺乂", 34],
     ]);
     expect(s.mvps[0].name).toBe("ツＳＥＮ★");
+  });
+});
+
+describe("computeStandings — penalties and team-level kills", () => {
+  it("applies penalties to the total and reports them", () => {
+    const m = match(1, [
+      ["A", 1, 0],
+      ["B", 2, 0],
+    ]);
+    m.teams[0].penaltyPoints = 20;
+    const s = computeStandings(T(), simpleTeams("A", "B"), [m]);
+    const a = s.teams.find((t) => t.teamId === "A")!;
+    expect(a).toMatchObject({ placementPoints: 10, penaltyPoints: 20, total: -10 });
+    expect(a.perMatch[0].penaltyPoints).toBe(20);
+    expect(order(s)).toEqual(["B", "A"]);
+  });
+
+  it("team-level kills count for the team but never for a player or the MVP", () => {
+    const m: MatchResult = {
+      matchNumber: 1,
+      teams: [{ teamId: "A", placement: 1, players: [], unattributedKills: 9 }],
+    };
+    const s = computeStandings(T(), simpleTeams("A"), [m]);
+    expect(s.teams[0]).toMatchObject({ totalKills: 9, killPoints: 9, total: 19 });
+    expect(s.teams[0].players).toEqual([]);
+    expect(s.mvps).toEqual([]);
+  });
+});
+
+describe("computeStandings — teams that never played", () => {
+  it("are fully tied: shared rank, flagged as tied (regression: ∞ − ∞ = NaN)", () => {
+    const s = computeStandings(T(), simpleTeams("A", "Y", "Z", "W"), [match(1, [["A", 1, 0]])]);
+    expect(s.teams.map((t) => [t.teamId, t.rank, t.tied])).toEqual([
+      ["A", 1, false],
+      ["W", 2, true],
+      ["Y", 2, true],
+      ["Z", 2, true],
+    ]);
+  });
+
+  it("rank after a played team that is absent from the last match", () => {
+    const s = computeStandings(
+      T({ ...SMALL, tiebreakers: ["lastMatchPlacement"] }),
+      simpleTeams("A", "B"),
+      [
+        match(1, [
+          ["A", 1, 0],
+          ["B", 2, 4],
+        ]),
+        match(2, [["B", 3, 0]]),
+      ],
+    );
+    // A = 10, B = 6 + 4 + 4 = 14: no tie; check null handling does not throw
+    expect(s.teams[0].teamId).toBe("B");
   });
 });

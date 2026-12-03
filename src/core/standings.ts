@@ -9,6 +9,7 @@ export interface MatchLine {
   placementPoints: number;
   kills: number;
   killPoints: number;
+  penaltyPoints: number;
   total: number;
 }
 
@@ -31,6 +32,7 @@ export interface TeamStanding {
   teamName: string;
   placementPoints: number;
   killPoints: number;
+  penaltyPoints: number;
   totalKills: number;
   total: number;
   wins: number;
@@ -49,6 +51,14 @@ export interface Standings {
 
 const worst = (n: number | null) => (n === null ? Number.POSITIVE_INFINITY : n);
 
+/** Lower placement first; "never played" (null) last. Never NaN (∞ − ∞). */
+function comparePlacements(a: number | null, b: number | null): number {
+  if (a === b) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  return a - b;
+}
+
 /** Negative when `a` ranks before `b` on this criterion, 0 when equal. */
 function compareOn(c: Tiebreaker, a: TeamStanding, b: TeamStanding): number {
   switch (c) {
@@ -57,9 +67,9 @@ function compareOn(c: Tiebreaker, a: TeamStanding, b: TeamStanding): number {
     case "totalKills":
       return b.totalKills - a.totalKills;
     case "bestPlacement":
-      return worst(a.bestPlacement) - worst(b.bestPlacement);
+      return comparePlacements(a.bestPlacement, b.bestPlacement);
     case "lastMatchPlacement":
-      return worst(a.lastMatchPlacement) - worst(b.lastMatchPlacement);
+      return comparePlacements(a.lastMatchPlacement, b.lastMatchPlacement);
   }
 }
 
@@ -102,6 +112,7 @@ export function computeStandings(
       teamName: t.name,
       placementPoints: 0,
       killPoints: 0,
+      penaltyPoints: 0,
       totalKills: 0,
       total: 0,
       wins: 0,
@@ -129,6 +140,7 @@ export function computeStandings(
           placementPoints: 0,
           kills: 0,
           killPoints: 0,
+          penaltyPoints: 0,
           total: 0,
         });
         continue;
@@ -137,6 +149,7 @@ export function computeStandings(
       row.matchesPlayed++;
       row.placementPoints += p.placementPoints;
       row.killPoints += p.killPoints;
+      row.penaltyPoints += p.penaltyPoints;
       row.totalKills += p.kills;
       row.total += p.total;
       if (p.placement === 1) row.wins++;

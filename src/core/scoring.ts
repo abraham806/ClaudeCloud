@@ -33,22 +33,25 @@ export interface TeamMatchPoints {
   kills: number;
   placementPoints: number;
   killPoints: number;
+  penaltyPoints: number;
   total: number;
 }
 
-/** Points of every team present in one match. */
+/** Points of every team present in one match: placement + kills − penalty. */
 export function computeMatchPoints(match: MatchResult, scoring: Scoring): TeamMatchPoints[] {
   return match.teams.map((team) => {
-    const kills = team.players.reduce((sum, p) => sum + p.kills, 0);
+    const kills = team.players.reduce((sum, p) => sum + p.kills, 0) + (team.unattributedKills ?? 0);
     const placementPoints = placementPointsFor(team.placement, scoring);
     const killPoints = kills * scoring.killPoints;
+    const penaltyPoints = team.penaltyPoints ?? 0;
     return {
       teamId: team.teamId,
       placement: team.placement,
       kills,
       placementPoints,
       killPoints,
-      total: placementPoints + killPoints,
+      penaltyPoints,
+      total: placementPoints + killPoints - penaltyPoints,
     };
   });
 }

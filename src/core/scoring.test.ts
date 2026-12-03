@@ -97,8 +97,24 @@ describe("computeMatchPoints", () => {
       DEFAULT_SCORING,
     );
     expect(pts).toEqual([
-      { teamId: "a", placement: 1, kills: 6, placementPoints: 15, killPoints: 6, total: 21 },
-      { teamId: "b", placement: 12, kills: 0, placementPoints: 1, killPoints: 0, total: 1 },
+      {
+        teamId: "a",
+        placement: 1,
+        kills: 6,
+        placementPoints: 15,
+        killPoints: 6,
+        penaltyPoints: 0,
+        total: 21,
+      },
+      {
+        teamId: "b",
+        placement: 12,
+        kills: 0,
+        placementPoints: 1,
+        killPoints: 0,
+        penaltyPoints: 0,
+        total: 1,
+      },
     ]);
   });
 
@@ -117,5 +133,52 @@ describe("computeMatchPoints", () => {
       { ...DEFAULT_SCORING, killPoints: 2 },
     );
     expect(p.total).toBe(6);
+  });
+});
+
+describe("penalties and team-level kills", () => {
+  it("removes penalty points from the match total", () => {
+    const [p] = computeMatchPoints(
+      {
+        matchNumber: 1,
+        teams: [
+          {
+            teamId: "a",
+            placement: 1,
+            players: [{ rawName: "x", playerId: null, nameOnPoster: "x", kills: 3 }],
+            penaltyPoints: 40,
+            penaltyReason: "Ravager Launcher",
+          },
+        ],
+      },
+      DEFAULT_SCORING,
+    );
+    expect(p).toMatchObject({ placementPoints: 15, killPoints: 3, penaltyPoints: 40, total: -22 });
+  });
+
+  it("counts kills known only at team level", () => {
+    const [p] = computeMatchPoints(
+      {
+        matchNumber: 3,
+        teams: [{ teamId: "a", placement: 2, players: [], unattributedKills: 41 }],
+      },
+      { ...DEFAULT_SCORING, killPoints: 10 },
+    );
+    expect(p).toMatchObject({ kills: 41, killPoints: 410, total: 422 });
+  });
+
+  it("accepts penalty presets in the scoring", () => {
+    const r = ScoringSchema.safeParse({
+      ...DEFAULT_SCORING,
+      penaltyPresets: [
+        { label: "Arme interdite", points: 20 },
+        { label: "Ravager Launcher", points: 40 },
+      ],
+    });
+    expect(r.success).toBe(true);
+    expect(
+      ScoringSchema.safeParse({ ...DEFAULT_SCORING, penaltyPresets: [{ label: "x", points: -5 }] })
+        .success,
+    ).toBe(false);
   });
 });
