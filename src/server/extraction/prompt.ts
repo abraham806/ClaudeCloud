@@ -40,6 +40,7 @@ export function rosterForPrompt(roster: Team[]) {
   return roster.map((team) => ({
     team_id: team.id,
     team_name: team.name,
+    ...(team.lobbyLabel ? { lobby_label: team.lobbyLabel } : {}),
     players: team.players.map((p) => ({
       player_id: p.id,
       name: p.displayName,

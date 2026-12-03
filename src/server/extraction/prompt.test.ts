@@ -54,3 +54,17 @@ describe("rosterForPrompt", () => {
     });
   });
 });
+
+describe("prompt v2", () => {
+  const v2 = loadPrompt("v2");
+  it("loads and asks for the in-game team label", () => {
+    expect(v2.system).toContain("displayed_team_label");
+    expect(v2.system).toContain("DÉTAILS");
+    expect(buildUserText(v2, ctx, sampleRoster(), 2)).toContain("[image 0], [image 1]");
+  });
+  it("sends the lobby label in the roster when known", () => {
+    const roster = sampleRoster().map((t, i) => (i === 0 ? { ...t, lobbyLabel: "ÉQUIPE10" } : t));
+    expect(rosterForPrompt(roster)[0]).toMatchObject({ lobby_label: "ÉQUIPE10" });
+    expect(rosterForPrompt(roster)[1]).not.toHaveProperty("lobby_label");
+  });
+});
