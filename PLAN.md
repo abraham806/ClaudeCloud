@@ -111,7 +111,7 @@ But : choisir l'IA et ajuster le prompt sur de **vraies** captures avant de cons
 
 ## Phase 3 — MVP web
 
-Mobile-first, en français. Demander avant de créer le projet Supabase.
+Web pour PC d'abord (décision du 2026-12-03), en français. Demander avant de créer le projet Supabase. Avant de dessiner les écrans, s'inspirer des tendances d'interface d'apps comparables (Mobbin, 21st.dev).
 
 ### Base de données (Supabase)
 - `tournaments` (owner_id, nom, date, mode, team_size, max_subs, match_count, scoring jsonb, poster_name_source, status)
@@ -136,7 +136,7 @@ Mobile-first, en français. Demander avant de créer le projet Supabase.
 5. Classement en direct après chaque partie validée.
 6. Affiche (phase 4).
 
-**Terminé quand** : je peux faire un tournoi complet de 3 parties sur mon téléphone avec de vraies captures.
+**Terminé quand** : je peux faire un tournoi complet de 3 parties sur mon PC avec de vraies captures.
 
 ---
 

@@ -4,7 +4,7 @@
 Application qui transforme les captures d'écran de fin de partie de Call of Duty: Mobile (mode Battle Royale, salon personnalisé, jusqu'à 100 joueurs) en **classement de tournoi** puis en **affiche de résultats**.
 Un tournoi = une série de 3 parties (parfois 5). Il n'existe aucune API Activision pour CODM : la seule source de données, ce sont les captures.
 
-- Version 1 : application web (mobile-first : les organisateurs l'utilisent sur téléphone).
+- Version 1 : application web pour **PC** (décision du 2026-12-03 ; une version téléphone viendra plus tard).
 - Plus tard : app iOS + Android (Expo) et gestion complète du tournoi.
 - Le plan détaillé est dans `PLAN.md`. Le prompt d'extraction est dans `prompts/extraction-v1.md`.
 

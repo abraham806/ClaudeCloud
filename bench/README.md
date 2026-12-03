@@ -63,6 +63,30 @@ Les captures sont envoyées à l'IA dans l'ordre alphabétique des noms de fichi
 
 Il n'est pas nécessaire de lister les 25 équipes d'une partie dans `expected.json` : seules les équipes listées sont notées. Les lignes lues en plus sont comptées à part (« Lignes en trop »).
 
+## Un tournoi complet (dossier partagé)
+
+Les fichiers communs à toutes les parties peuvent être placés dans le dossier du tournoi :
+
+```
+bench/cases/private/tournoi-1/
+  roster.json          équipes (avec "lobbyLabel": "ÉQUIPE10") et joueurs
+  case.json            nom du tournoi, mode, joueurs par équipe
+  tournament.json      barème + classement officiel (pour vérifier le calcul)
+  partie-1/            captures + case.json ({ "matchNumber": 1 }) + expected.json
+  partie-2/            …
+  partie-3/            result.json : partie sans captures « Grade » (pas un cas du banc)
+```
+
+Dans `expected.json` / `result.json`, chaque équipe peut aussi avoir :
+- `"team_label": "ÉQUIPE10"` : l'étiquette affichée par le jeu ;
+- `"team_kills": 41` : le total de l'équipe quand les kills par joueur sont inconnus (écran « Détails » seul).
+
+Vérifier que `src/core` retrouve exactement le classement officiel :
+
+```
+npm run check:tournament -- bench/cases/private/tournoi-1
+```
+
 ## Ce que mesure le rapport
 
 | Mesure | Sens |
