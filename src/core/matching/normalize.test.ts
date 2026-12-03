@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CYRILLIC_LOOKALIKES, HARD_NAMES } from "../fixtures";
-import { canonical, comparableForm, hasUnreadable, normalizeName } from "./normalize";
+import { canonical, comparableForm, hasUnreadable, normalizeName, splitClanTag } from "./normalize";
 
 describe("normalizeName — difficult names", () => {
   it.each([
@@ -63,4 +63,23 @@ describe("comparableForm and canonical", () => {
     expect(canonical("BOSS   Ndiaye")).toBe("BOSS Ndiaye");
     expect(canonical(HARD_NAMES.raptor)).not.toBe("X_Raptor");
   });
+});
+
+describe("splitClanTag", () => {
+  it.each([
+    ["OF · DEATH_S", { tag: "of", core: "deaths" }],
+    ["GŁ · Stay.hard", { tag: "gl", core: "stayhard" }],
+    ["Ł · DNSuser", { tag: "l", core: "dnsuser" }],
+    ["DGSঔZenTaX", { tag: "dgs", core: "zentax" }],
+    ["MOR_BOUDIOUMAN", { tag: "mor", core: "boudiouman" }],
+  ])("%s → tag + core", (input, expected) => {
+    expect(splitClanTag(input)).toEqual(expected);
+  });
+
+  it.each(["MIKE_ROSS", "oldpapa.tk", "まJHONNY-sdt", "Ɣ_yashira", "ᐁSİNYOR1sT", "Killer", "亗亗"])(
+    "%s → no tag",
+    (input) => {
+      expect(splitClanTag(input)).toBeNull();
+    },
+  );
 });

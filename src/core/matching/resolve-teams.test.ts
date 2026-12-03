@@ -289,3 +289,68 @@ describe("resolveTeams — solo mode", () => {
     expect(r.teams[0].level).toBe("blocking");
   });
 });
+
+describe("resolveTeams — in-game team label (ÉQUIPE10)", () => {
+  const labelled: Team[] = sampleRoster().map((t, i) => ({
+    ...t,
+    lobbyLabel: ["ÉQUIPE10", "ÉQUIPE6", "ÉQUIPE1"][i],
+  }));
+
+  it("identifies a team by its label even when no player is recognized", () => {
+    const r = resolveTeams(
+      extraction([
+        xTeam(1, [xPlayer("Nobody1", 0), xPlayer("Nobody2", 1)], {
+          displayed_team_label: "ÉQUIPE6",
+        }),
+      ]),
+      labelled,
+    );
+    expect(r.teams[0]).toMatchObject({
+      teamId: "t_raptors",
+      status: "identified",
+      identifiedBy: "label",
+      level: "confirm",
+    });
+    expect(r.teams[0].players.map((p) => p.resolution.kind)).toEqual(["substitute", "substitute"]);
+    expect(r.blocking).toBe(false);
+  });
+
+  it("never confuses ÉQUIPE1 with ÉQUIPE10, and tolerates accents and spaces", () => {
+    const r = resolveTeams(
+      extraction([
+        xTeam(1, [xPlayer("Killer", 0)], { displayed_team_label: "EQUIPE 1" }),
+        xTeam(2, [xPlayer(HARD_NAMES.lion, 0)], { displayed_team_label: "Équipe10" }),
+      ]),
+      labelled,
+    );
+    expect(r.teams.map((t) => t.teamId)).toEqual(["t_dakar", "t_lions"]);
+  });
+
+  it("warns when the players clearly belong to another team than the label", () => {
+    const r = resolveTeams(
+      extraction([xTeam(1, lionsFull(), { displayed_team_label: "ÉQUIPE6" })]),
+      labelled,
+    );
+    expect(r.teams[0].teamId).toBe("t_raptors");
+    expect(r.issues.find((i) => i.code === "label_disagrees")).toMatchObject({
+      severity: "warning",
+    });
+  });
+
+  it("falls back to the players' vote for an unknown label", () => {
+    const r = resolveTeams(
+      extraction([xTeam(1, lionsFull(), { displayed_team_label: "ÉQUIPE99" })]),
+      labelled,
+    );
+    expect(r.teams[0]).toMatchObject({ teamId: "t_lions", identifiedBy: "players" });
+  });
+
+  it("mentions the unknown label when nothing matches", () => {
+    const r = resolveTeams(
+      extraction([xTeam(1, [xPlayer("Nobody", 0)], { displayed_team_label: "ÉQUIPE99" })]),
+      labelled,
+    );
+    expect(r.issues[0].message).toContain("ÉQUIPE99");
+    expect(r.blocking).toBe(true);
+  });
+});

@@ -7,7 +7,7 @@ import {
   type MatchKind,
   type NameCandidate,
 } from "./match-name";
-import { hasUnreadable } from "./normalize";
+import { comparableForm, hasUnreadable } from "./normalize";
 import { withDefaults, type MatchingOptions } from "./options";
 
 export type PlayerResolution =
@@ -44,6 +44,8 @@ export interface ResolvedTeam {
   placement: number | null;
   teamId: string | null;
   status: "identified" | "conflict" | "unknown";
+  /** How the team was identified: by its in-game label ("ÉQUIPE10") or by its recognized players. */
+  identifiedBy: "label" | "players" | null;
   /** Recognized players per roster team. */
   votes: Record<string, number>;
   aiTeamId: string | null;
@@ -56,6 +58,12 @@ export interface ResolvedMatch {
   issues: Issue[];
   /** True while at least one team still needs to be chosen by the organizer. */
   blocking: boolean;
+}
+
+/** Same in-game team label ("ÉQUIPE10" = "Equipe 10"); "ÉQUIPE1" never matches "ÉQUIPE10". */
+export function sameTeamLabel(a: string, b: string): boolean {
+  const x = comparableForm(a);
+  return x !== "" && x === comparableForm(b);
 }
 
 const LEVEL_ORDER: ReviewLevel[] = ["ok", "confirm", "blocking"];
@@ -95,7 +103,28 @@ export function resolveTeams(
 
     let status: ResolvedTeam["status"] = "unknown";
     let teamId: string | null = null;
-    if (ranked.length > 0) {
+    let identifiedBy: ResolvedTeam["identifiedBy"] = null;
+    const label = group.displayed_team_label ?? null;
+    const labelTeam = label
+      ? roster.find((t) => t.lobbyLabel && sameTeamLabel(t.lobbyLabel, label))
+      : undefined;
+
+    if (labelTeam) {
+      // The in-game label decides; players only confirm it.
+      status = "identified";
+      teamId = labelTeam.id;
+      identifiedBy = "label";
+      if (ranked.length > 0 && ranked[0][0] !== labelTeam.id && ranked[0][1] >= 2) {
+        issues.push({
+          code: "label_disagrees",
+          severity: "warning",
+          message: `Groupe ${teamIndex + 1} : « ${label} » est ${labelTeam.name}, mais ses joueurs ressemblent à ${
+            teamById.get(ranked[0][0])?.name ?? ranked[0][0]
+          }.`,
+          teamIndex,
+        });
+      }
+    } else if (ranked.length > 0) {
       if (ranked.length > 1 && ranked[0][1] === ranked[1][1]) {
         status = "conflict";
         issues.push({
@@ -110,6 +139,7 @@ export function resolveTeams(
       } else {
         status = "identified";
         teamId = ranked[0][0];
+        identifiedBy = "players";
         if (ranked.length > 1) {
           issues.push({
             code: "team_mixed",
@@ -123,7 +153,7 @@ export function resolveTeams(
       issues.push({
         code: "team_unknown",
         severity: "error",
-        message: `Groupe ${teamIndex + 1} : aucun joueur reconnu. Choisir l'équipe.`,
+        message: `Groupe ${teamIndex + 1} : aucun joueur reconnu${label ? ` et « ${label} » inconnu` : ""}. Choisir l'équipe.`,
         teamIndex,
       });
     }
@@ -266,6 +296,7 @@ export function resolveTeams(
       placement: group.placement,
       teamId,
       status,
+      identifiedBy,
       votes,
       aiTeamId: group.matched_team_id,
       level: status === "identified" ? maxLevel(players.map((p) => p.level)) : "blocking",

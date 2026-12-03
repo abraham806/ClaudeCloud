@@ -209,23 +209,24 @@ export function canonical(s: string): string {
   return s.normalize("NFC").trim().replace(/\s+/g, " ");
 }
 
+/** Skeleton fragment of one character ("" for decorations, "?" for unreadable). */
+function skeletonOf(ch: string): string {
+  if (ch === UNREADABLE) return WILDCARD;
+  const lower = ch.toLowerCase();
+  const mapped = UPPER_CONFUSABLES[ch] ?? CONFUSABLES[lower] ?? lower;
+  return mapped
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
 /**
  * Skeleton ("forme de base") of a name. Unreadable characters (�) become `?` wildcards.
  * Returns "" for names made only of symbols; see `comparableForm`.
  */
 export function normalizeName(s: string): string {
   let out = "";
-  for (const ch of s.normalize("NFKC")) {
-    if (ch === UNREADABLE) {
-      out += WILDCARD;
-      continue;
-    }
-    const lower = ch.toLowerCase();
-    const mapped = UPPER_CONFUSABLES[ch] ?? CONFUSABLES[lower] ?? lower;
-    // Strip accents (é → e) after mapping, then keep only ASCII letters and digits.
-    const stripped = mapped.normalize("NFD").replace(/\p{M}/gu, "");
-    out += stripped.replace(/[^a-z0-9]/g, "");
-  }
+  for (const ch of s.normalize("NFKC")) out += skeletonOf(ch);
   return out;
 }
 
@@ -246,4 +247,24 @@ export function comparableForm(s: string): string {
 
 export function hasUnreadable(s: string): boolean {
   return s.includes(UNREADABLE);
+}
+
+/** Longest clan tag handled (in skeleton letters): "OF", "GŁ", "DGS". */
+export const MAX_CLAN_TAG = 3;
+
+/**
+ * Splits a short clan tag from the name, at the first decoration between two readable parts:
+ * "OF · DEATH_S" → { tag: "of", core: "deaths" }, "DGSঔZenTaX" → { tag: "dgs", core: "zentax" }.
+ * Returns null when there is no such tag ("MIKE_ROSS", "oldpapa.tk": first part too long).
+ */
+export function splitClanTag(s: string): { tag: string; core: string } | null {
+  const frags = [...s.normalize("NFKC")].map(skeletonOf);
+  const first = frags.findIndex((f) => f !== "");
+  if (first < 0) return null;
+  let i = first;
+  while (i < frags.length && frags[i] !== "") i++;
+  const tag = frags.slice(first, i).join("");
+  const core = frags.slice(i).join("");
+  if (core === "" || tag.length > MAX_CLAN_TAG) return null;
+  return { tag, core };
 }

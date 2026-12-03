@@ -1,5 +1,5 @@
 import type { Team } from "../schemas";
-import { WILDCARD, canonical, comparableForm } from "./normalize";
+import { WILDCARD, canonical, comparableForm, splitClanTag } from "./normalize";
 import { withDefaults, type MatchingOptions } from "./options";
 import { jaroWinkler } from "./similarity";
 
@@ -32,6 +32,12 @@ export function scoreNames(
   if (a === b && !a.includes(WILDCARD)) return { score: SKELETON_SCORE, kind: "skeleton" };
   const readable = a.replaceAll(WILDCARD, "").length;
   if (readable < opts.minReadableChars) return { score: 0, kind: "similar" };
+  // Same clan tag ("OF · …"): compare what follows, or every member of a clan would look alike.
+  const ta = splitClanTag(raw);
+  const tb = splitClanTag(known);
+  if (ta && tb && ta.tag === tb.tag) {
+    return { score: Math.min(jaroWinkler(ta.core, tb.core), SIMILAR_CAP), kind: "similar" };
+  }
   return { score: Math.min(jaroWinkler(a, b), SIMILAR_CAP), kind: "similar" };
 }
 

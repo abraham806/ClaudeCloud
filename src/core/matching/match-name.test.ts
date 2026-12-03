@@ -100,3 +100,22 @@ describe("recognizedCandidate", () => {
     expect(recognizedCandidate([])).toBeNull();
   });
 });
+
+describe("scoreNames — clan tags", () => {
+  it("members of the same clan do not look alike because of the tag", () => {
+    expect(scoreNames("OF · DELFA", "OF · DEATH_S").score).toBeLessThan(0.85);
+    expect(scoreNames("GŁ · Shawarma", "GŁ · Stay.hard").score).toBeLessThan(0.75);
+    expect(scoreNames("DGSঔZenTaX", "DGSঔAZHØR.TT").score).toBeLessThan(0.75);
+  });
+
+  it("the same player is still recognized", () => {
+    expect(scoreNames("OF · DELFA", "OF · DELFA").kind).toBe("exact");
+    expect(scoreNames("OF·DELFA", "OF · DELFA").kind).toBe("skeleton");
+    expect(scoreNames("OF · DELF\uFFFD", "OF · DELFA").score).toBeGreaterThanOrEqual(0.85);
+    expect(scoreNames("OF · DELFAA", "OF · DELFA").score).toBeGreaterThanOrEqual(0.85);
+  });
+
+  it("a misread tag falls back to the whole name", () => {
+    expect(scoreNames("0F · DELFA", "OF · DELFA").score).toBeGreaterThanOrEqual(0.85);
+  });
+});

@@ -35,11 +35,20 @@ export const TiebreakerSchema = z.enum([
 ]);
 export type Tiebreaker = z.infer<typeof TiebreakerSchema>;
 
+/** A penalty the organizer can apply in one gesture (e.g. "Arme interdite" → 20 points). */
+export const PenaltyPresetSchema = z.object({
+  label: z.string().min(1),
+  points: z.number().positive(),
+});
+export type PenaltyPreset = z.infer<typeof PenaltyPresetSchema>;
+
 export const ScoringSchema = z
   .object({
     placementPoints: z.array(PlacementRuleSchema),
     killPoints: z.number().min(0),
     tiebreakers: z.array(TiebreakerSchema),
+    /** Penalties from the tournament rules, offered in the review screen. */
+    penaltyPresets: z.array(PenaltyPresetSchema).optional(),
   })
   .superRefine((s, ctx) => {
     const sorted = [...s.placementPoints].sort((a, b) => a.from - b.from);
@@ -99,6 +108,11 @@ export const TeamSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   tag: z.string().optional(),
+  /**
+   * Team label shown by the game in the custom room (e.g. "ÉQUIPE10"). Stable for a team
+   * during one tournament: the strongest signal to recognize it, even if every player renamed.
+   */
+  lobbyLabel: z.string().min(1).optional(),
   players: z.array(PlayerSchema),
 });
 export type Team = z.infer<typeof TeamSchema>;
@@ -123,6 +137,8 @@ export type ExtractedPlayer = z.infer<typeof ExtractedPlayerSchema>;
 
 export const ExtractedTeamSchema = z.object({
   placement: z.number().int().nullable(),
+  /** Team label read on screen (e.g. "ÉQUIPE10"); absent from prompt v1 answers. */
+  displayed_team_label: z.string().nullable().optional(),
   matched_team_id: z.string().nullable(),
   displayed_team_kills: z.number().int().nullable(),
   displayed_points: z.number().nullable(),
@@ -163,6 +179,14 @@ export const MatchTeamResultSchema = z.object({
   teamId: z.string().min(1),
   placement: z.number().int().min(1),
   players: z.array(MatchPlayerResultSchema),
+  /**
+   * Kills known for the team but not per player (e.g. only the "Détails" screen was captured).
+   * They count for the team, never for a player or the MVP.
+   */
+  unattributedKills: z.number().int().min(0).optional(),
+  /** Points removed by the organizer (tournament rules), with the reason shown on the review screen. */
+  penaltyPoints: z.number().min(0).optional(),
+  penaltyReason: z.string().optional(),
 });
 export type MatchTeamResult = z.infer<typeof MatchTeamResultSchema>;
 
@@ -200,6 +224,7 @@ export const ExtractionWireSchema = z.object({
   teams: z.array(
     z.object({
       placement: z.number().int().nullable(),
+      displayed_team_label: z.string().nullable(),
       matched_team_id: z.string().nullable(),
       displayed_team_kills: z.number().int().nullable(),
       displayed_points: z.number().nullable(),
