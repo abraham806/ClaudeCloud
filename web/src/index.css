@@ -556,3 +556,76 @@ select.inv-in { cursor: pointer; }
   .quick-link { flex-direction: column; text-align: center; font-size: 12px; padding: 0; border: 0; background: none; gap: 8px; }
   .quick-link .quick { width: 52px; height: 52px; border-radius: 12px; }
 }
+
+/* ==========================================================================
+   Animations — fluides, légères (transform / opacity), façon Apple.
+   Courbe de décélération longue et douce ; tout est coupé si le système
+   demande moins d'animations.
+   ========================================================================== */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Apparition au défilement (rejouée à chaque passage) */
+.reveal {
+  opacity: 0; transform: translate3d(0, 28px, 0) scale(0.985);
+  transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Changement de page : la nouvelle page glisse et ses blocs arrivent en cascade */
+.page-enter > * { animation: page-in 0.6s var(--ease-out) both; }
+.page-enter > *:nth-child(2) { animation-delay: 40ms; }
+.page-enter > *:nth-child(3) { animation-delay: 80ms; }
+.page-enter > *:nth-child(4) { animation-delay: 120ms; }
+.page-enter > *:nth-child(n + 5) { animation-delay: 160ms; }
+@keyframes page-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+/* Micro-interactions */
+.btn { transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.25s var(--ease-spring), box-shadow 0.25s; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn.dark:hover:not(:disabled) { box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--brand) 70%, transparent); }
+.nav a { transition: background 0.2s, color 0.2s, box-shadow 0.25s var(--ease-out); }
+.nav a svg { transition: transform 0.35s var(--ease-spring); }
+.nav a:hover svg { transform: scale(1.12); }
+.pill, .chip, .seg button, .tabs button { transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.theme-btn svg { transition: transform 0.5s var(--ease-spring); }
+.theme-btn:hover svg { transform: rotate(40deg) scale(1.08); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Halo qui suit la souris sur les cartes (ordinateur) */
+.spot { position: relative; border-radius: var(--radius); }
+.spot::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 9%, transparent), transparent 45%);
+}
+@media (hover: hover) {
+  .spot:hover::after { opacity: 1; }
+  .dash-slot.spot > .card, .lp-plan, .quick-link, .todo, .mod-item { transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.2s, background 0.2s; }
+  .dash-slot.spot:hover > .card, .lp-plan:hover, .quick-link:hover { transform: translate3d(0, -3px, 0); box-shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.35); }
+  .todo:hover { transform: translate3d(3px, 0, 0); }
+  .quick-link:hover .quick { transform: scale(1.06) rotate(-4deg); }
+  .quick { transition: transform 0.4s var(--ease-spring); }
+}
+
+/* Tableau de bord : barres qui montent, jauges qui se remplissent */
+.chart .bar { transform-origin: bottom; transition: transform 0.9s var(--ease-out); transition-delay: calc(150ms + var(--i, 0) * 45ms); }
+.reveal:not(.is-in) .chart .bar { transform: scaleY(0); }
+.hbar > div, .progress > div { transform-origin: left; transition: transform 1s var(--ease-out); transition-delay: calc(200ms + var(--b, 0) * 70ms); }
+.reveal:not(.is-in) .hbar > div, .reveal:not(.is-in) .progress > div { transform: scaleX(0); }
+.kpis .card { transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+@media (hover: hover) { .kpis .card:hover { transform: translate3d(0, -3px, 0); box-shadow: 0 14px 34px -18px rgba(15, 23, 42, 0.35); } }
+.card.glow { background-size: 100% 100%, 300% 300%; animation: glow-shift 8s linear infinite; }
+@keyframes glow-shift { 0% { background-position: 0 0, 0% 50%; } 50% { background-position: 0 0, 100% 50%; } 100% { background-position: 0 0, 0% 50%; } }
+
+/* Menu latéral mobile et feuille d'actions */
+.sheet { animation: sheet-up 0.45s var(--ease-out) both; }
+.sheet-backdrop, .drawer-backdrop { animation: fade-in 0.3s ease both; }
+@keyframes sheet-up { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.sidebar { transition: transform 0.45s var(--ease-out); }
+
+/* Moins d'animations demandé par le système : tout s'affiche directement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .reveal { opacity: 1; transform: none; }
+}

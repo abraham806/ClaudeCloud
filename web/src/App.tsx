@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth';
+import { useRevealObserver, useSpotlight } from './motion';
 import Layout from './Layout';
 import Landing from './pages/Landing';
 import AuthPage from './pages/AuthPage';
@@ -16,6 +17,8 @@ import InvoiceBeta from './pages/InvoiceBeta';
 
 export default function App() {
   const { user, loading } = useAuth();
+  useRevealObserver();
+  useSpotlight();
 
   if (loading) return <div className="center-screen muted">Chargement…</div>;
 

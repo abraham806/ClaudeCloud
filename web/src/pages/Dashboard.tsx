@@ -7,6 +7,7 @@ import { useAuth } from '../auth';
 import { StatusPill } from '../components';
 import { TYPE_LABEL, KIND_LABEL, initials, isoOf, money, monthShort, shortDate, signedMoney } from '../format';
 import { Icon } from '../icons';
+import { CountUp } from '../motion';
 import { PRESETS, type Period } from '../period';
 
 const RANGES: { label: string; get: () => Period }[] = [
@@ -82,10 +83,10 @@ export default function Dashboard() {
     switch (m.id) {
       case 'kpis': return (
         <section className="kpis">
-          <div className="card kpi"><span className="small muted">Ventes TTC</span><strong className="value num">{fmt(stats?.sales.total_ttc || 0)}</strong><span className="xs muted">{stats?.sales.count || 0} facture(s) et reçu(s)</span></div>
-          <div className="card kpi"><span className="small muted">Dépenses TTC</span><strong className="value num">{fmt(stats?.purchases.total_ttc || 0)}</strong><span className="xs muted">{stats?.purchases.count || 0} achat(s)</span></div>
-          <div className="card kpi hero glow"><span className="small muted">Solde</span><strong className="value num">{fmt(stats?.balance || 0)}</strong><span className="xs muted">Ventes − dépenses</span></div>
-          <div className="card kpi"><span className="small muted">TVA nette à reverser</span><strong className="value num">{fmt(stats?.vat_due || 0)}</strong><span className="xs muted">Collectée − déductible</span></div>
+          <div className="card kpi"><span className="small muted">Ventes TTC</span><strong className="value num"><CountUp value={stats?.sales.total_ttc || 0} format={fmt} /></strong><span className="xs muted">{stats?.sales.count || 0} facture(s) et reçu(s)</span></div>
+          <div className="card kpi"><span className="small muted">Dépenses TTC</span><strong className="value num"><CountUp value={stats?.purchases.total_ttc || 0} format={fmt} /></strong><span className="xs muted">{stats?.purchases.count || 0} achat(s)</span></div>
+          <div className="card kpi hero glow"><span className="small muted">Solde</span><strong className="value num"><CountUp value={stats?.balance || 0} format={fmt} /></strong><span className="xs muted">Ventes − dépenses</span></div>
+          <div className="card kpi"><span className="small muted">TVA nette à reverser</span><strong className="value num"><CountUp value={stats?.vat_due || 0} format={fmt} /></strong><span className="xs muted">Collectée − déductible</span></div>
         </section>
       );
       case 'quick': return canWrite ? (
@@ -111,7 +112,7 @@ export default function Dashboard() {
           <div className="card stack-sm goal">
             <div className="between">
               <div className="stack-sm" style={{ gap: 2 }}><h2>Objectif de ventes</h2><span className="small muted">{periodLabel}</span></div>
-              {goal > 0 && <strong className="num goal-pct">{pct} %</strong>}
+              {goal > 0 && <strong className="num goal-pct"><CountUp value={pct} format={(v) => `${v} %`} /></strong>}
             </div>
             {goal > 0 ? (
               <>
@@ -130,8 +131,8 @@ export default function Dashboard() {
           </div>
           <div>
             <div className="chart" role="img" aria-label="Graphique des ventes et dépenses par mois">
-              {months.map((mo) => (
-                <div className="col" key={mo.m} title={`${monthShort(mo.m)} — ventes ${fmt(mo.sales)}, dépenses ${fmt(mo.purchases)}`}>
+              {months.map((mo, i) => (
+                <div className="col" key={mo.m} style={{ '--i': i } as React.CSSProperties} title={`${monthShort(mo.m)} — ventes ${fmt(mo.sales)}, dépenses ${fmt(mo.purchases)}`}>
                   <div className="bar s" style={{ height: `${(mo.sales / max) * 100}%` }} />
                   <div className="bar p" style={{ height: `${(mo.purchases / max) * 100}%` }} />
                 </div>
@@ -195,9 +196,9 @@ export default function Dashboard() {
         <div className="card stack">
           <div className="stack-sm" style={{ gap: 2 }}><h2>Activité commerciale</h2><span className="small muted">{periodLabel}</span></div>
           <div className="mini-kpis">
-            <div><span className="xs muted">Ventes</span><strong className="num">{stats?.activity.sales_count ?? 0}</strong></div>
-            <div><span className="xs muted">Panier moyen</span><strong className="num">{fmt(stats?.activity.average || 0)}</strong></div>
-            <div><span className="xs muted">Clients différents</span><strong className="num">{stats?.activity.clients ?? 0}</strong></div>
+            <div><span className="xs muted">Ventes</span><strong className="num"><CountUp value={stats?.activity.sales_count ?? 0} format={String} /></strong></div>
+            <div><span className="xs muted">Panier moyen</span><strong className="num"><CountUp value={stats?.activity.average || 0} format={fmt} /></strong></div>
+            <div><span className="xs muted">Clients différents</span><strong className="num"><CountUp value={stats?.activity.clients ?? 0} format={String} /></strong></div>
           </div>
         </div>
       );
@@ -313,12 +314,15 @@ export default function Dashboard() {
             .filter((x) => x.el),
           (x) => x.m,
           cols,
-        ).map((row) => (
+        ).map((row, r) => (
           <div key={row.map((c) => c.items.map((x) => x.m.id).join('+')).join('-')} className="dash-row"
             style={{ gridTemplateColumns: row.map((c) => `minmax(0, ${c.span}fr)`).join(' ') }}>
-            {row.map((c) => (
+            {row.map((c, ci) => (
               <div key={c.items[0].m.id} className={`dash-cell ${c.items.length > 1 ? 'stacked' : ''}`}>
-                {c.items.map((x) => <div key={x.m.id} className="dash-slot">{x.el}</div>)}
+                {c.items.map((x, k) => (
+                  <div key={x.m.id} className={`dash-slot reveal ${x.m.id === 'kpis' || x.m.id === 'quick' ? '' : 'spot'}`}
+                    style={{ '--i': Math.min(r, 2) + ci + k } as React.CSSProperties}>{x.el}</div>
+                ))}
               </div>
             ))}
           </div>
@@ -347,8 +351,8 @@ function Ranking({ title, sub, rows, empty, accent }: {
     <div className="card stack">
       <div className="stack-sm" style={{ gap: 2 }}><h2>{title}</h2><span className="small muted">{sub}</span></div>
       {rows.length === 0 && <Empty>{empty}</Empty>}
-      {rows.map((r) => (
-        <div key={r.key} className="stack-sm" style={{ gap: 6 }}>
+      {rows.map((r, i) => (
+        <div key={r.key} className="stack-sm" style={{ gap: 6, '--b': i } as React.CSSProperties}>
           <div className="between small" style={{ flexWrap: 'nowrap' }}>
             <span className="ellipsis">{r.label}{r.hint && <span className="xs muted"> · {r.hint}</span>}</span>
             <span className="num muted nowrap">{r.text}</span>

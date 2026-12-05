@@ -24,7 +24,20 @@ function apply(choice: ThemeChoice) {
 
 const listeners = new Set<(c: ThemeChoice) => void>();
 
-export function setTheme(choice: ThemeChoice) {
+export function setTheme(choice: ThemeChoice, from?: { x: number; y: number }) {
+  // Bascule en cercle qui s'étend depuis le bouton (navigateurs compatibles View Transitions).
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+  if (from && doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const r = Math.hypot(Math.max(from.x, innerWidth - from.x), Math.max(from.y, innerHeight - from.y));
+    const t = doc.startViewTransition(() => setTheme(choice));
+    t.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${r}px at ${from.x}px ${from.y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' },
+      );
+    }).catch(() => {});
+    return;
+  }
   try {
     if (choice === 'system') localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, choice);
@@ -52,7 +65,8 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   const { dark } = useTheme();
   return (
     <button
-      type="button" className={`btn icon ${className}`} onClick={() => setTheme(dark ? 'light' : 'dark')}
+      type="button" className={`btn icon theme-btn ${className}`}
+      onClick={(e) => setTheme(dark ? 'light' : 'dark', { x: e.clientX, y: e.clientY })}
       aria-label={dark ? 'Passer en mode clair' : 'Passer en mode sombre'} title={dark ? 'Mode clair' : 'Mode sombre'}
     >
       <Icon name={dark ? 'sun' : 'moon'} />
@@ -67,7 +81,7 @@ export function ThemeSwitch() {
   return (
     <div className="seg theme-switch" role="radiogroup" aria-label="Thème">
       {opts.map(([v, l, i]) => (
-        <button key={v} type="button" role="radio" aria-checked={choice === v} className={choice === v ? 'on' : ''} onClick={() => setTheme(v)} title={l}>
+        <button key={v} type="button" role="radio" aria-checked={choice === v} className={choice === v ? 'on' : ''} onClick={(e) => setTheme(v, { x: e.clientX, y: e.clientY })} title={l}>
           <Icon name={i} size={14} /><span>{l}</span>
         </button>
       ))}

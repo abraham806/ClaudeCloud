@@ -90,7 +90,8 @@ export default function Layout() {
         </header>
         <main className="main">
           {DEMO && <DemoBanner />}
-          <Outlet />
+          {/* Transition douce à chaque changement de page. */}
+          <div key={location.pathname} className="page-enter"><Outlet /></div>
         </main>
       </div>
 
