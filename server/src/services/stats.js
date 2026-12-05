@@ -46,7 +46,7 @@ export async function getStats(db, companyId, { from, to }) {
   const saleWhere = dWhere.join(' AND ');
 
   // Meilleures ventes : produits / services les plus vendus (par désignation).
-  const topProducts = (await db.query(`SELECT MIN(l.description) AS name, SUM(l.quantity) AS quantity, SUM(l.total_ht) AS total,
+  const topProducts = (await db.query(`SELECT (array_agg(l.description ORDER BY l.total_ht DESC, l.id))[1] AS name, SUM(l.quantity) AS quantity, SUM(l.total_ht) AS total,
          COUNT(DISTINCT d.id) AS count
        FROM document_lines l JOIN documents d ON d.id = l.document_id
        WHERE ${saleWhere} GROUP BY lower(trim(l.description)) ORDER BY total DESC LIMIT 8`, params))
@@ -56,7 +56,7 @@ export async function getStats(db, companyId, { from, to }) {
   let trending = [];
   const prev = previousPeriod(from, to);
   if (prev) {
-    const rows = await db.query(`SELECT MIN(l.description) AS name,
+    const rows = await db.query(`SELECT (array_agg(l.description ORDER BY l.total_ht DESC, l.id))[1] AS name,
          SUM(CASE WHEN d.date >= @from AND d.date <= @to THEN l.total_ht ELSE 0 END) AS cur,
          SUM(CASE WHEN d.date >= @pfrom AND d.date <= @pto THEN l.total_ht ELSE 0 END) AS prev
        FROM document_lines l JOIN documents d ON d.id = l.document_id
