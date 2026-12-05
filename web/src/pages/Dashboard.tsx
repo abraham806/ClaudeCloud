@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, type CustomField, type Doc, type Stats } from '../api';
-import { resolveModules, type ModuleDef } from '../dashboard/modules';
+import { packRows, resolveModules, type ModuleDef } from '../dashboard/modules';
 import { useFields } from '../fields';
 import { useAuth } from '../auth';
 import { StatusPill } from '../components';
@@ -38,6 +38,19 @@ export default function Dashboard() {
   const canWrite = user?.role !== 'accountant';
   const fields = useFields();
   const modules = resolveModules(company?.dashboard).filter((m) => m.visible);
+  // Nombre de colonnes selon la largeur réellement disponible (pas seulement l'écran).
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [cols, setCols] = useState(3);
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      const w = e.contentRect.width;
+      setCols(w >= 900 ? 3 : w >= 560 ? 2 : 1);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const periodLabel = RANGES[range].label === 'Mois' ? 'Ce mois-ci' : RANGES[range].label === 'Année' ? 'Cette année' : 'Ce trimestre';
 
   useEffect(() => {
@@ -291,11 +304,25 @@ export default function Dashboard() {
 
       {error && <p className="error">{error}</p>}
 
-      <div className="dash">
-        {modules.map((m) => {
-          const el = render(m);
-          return el && <div key={m.id} className={`dash-cell ${m.size} ${m.id === 'dropzone' ? 'hide-mobile' : ''}`}>{el}</div>;
-        })}
+      <div className="dash" ref={gridRef}>
+        {packRows(
+          // Seulement les modules qui affichent quelque chose (le dépôt de fichier n'a pas de sens sur téléphone).
+          modules
+            .filter((m) => !(m.id === 'dropzone' && cols === 1))
+            .map((m) => ({ m, el: render(m) }))
+            .filter((x) => x.el),
+          (x) => x.m,
+          cols,
+        ).map((row) => (
+          <div key={row.map((c) => c.items.map((x) => x.m.id).join('+')).join('-')} className="dash-row"
+            style={{ gridTemplateColumns: row.map((c) => `minmax(0, ${c.span}fr)`).join(' ') }}>
+            {row.map((c) => (
+              <div key={c.items[0].m.id} className={`dash-cell ${c.items.length > 1 ? 'stacked' : ''}`}>
+                {c.items.map((x) => <div key={x.m.id} className="dash-slot">{x.el}</div>)}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
       {modules.length === 0 && (
         <div className="card empty">Aucun module affiché. <Link to="/app/parametres#tableau-de-bord">Choisir des modules</Link></div>
