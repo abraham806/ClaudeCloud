@@ -114,6 +114,9 @@ ALTER TABLE documents ADD COLUMN IF NOT EXISTS custom_values JSONB NOT NULL DEFA
 ALTER TABLE companies ADD COLUMN IF NOT EXISTS line_columns JSONB NOT NULL DEFAULT '[]';
 ALTER TABLE document_lines ADD COLUMN IF NOT EXISTS custom_values JSONB NOT NULL DEFAULT '{}';
 
+-- Tableau de bord personnalisé : modules affichés, leur ordre et leurs réglages.
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS dashboard JSONB;
+
 -- Compteurs de numérotation (FAC-2026-0001...) par entreprise et par année.
 CREATE TABLE IF NOT EXISTS sequences (
   company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,

@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { DashboardSettings } from '../dashboard/DashboardSettings';
 import { api, DEMO, type Company, type Role, type User } from '../api';
 import { useAuth } from '../auth';
 import { CURRENCIES, initials } from '../format';
@@ -11,6 +12,11 @@ const ROLE_LABEL: Record<Role, string> = { owner: 'Propriétaire', member: 'Coll
 
 export default function Settings() {
   const { company, setCompany, user, signOut } = useAuth();
+  const { hash } = useLocation();
+  // Lien direct vers une section (ex. #tableau-de-bord depuis l'accueil).
+  useEffect(() => {
+    if (hash) setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }, [hash]);
   const isOwner = user?.role === 'owner';
   const [form, setForm] = useState<Company>(company!);
   const [msg, setMsg] = useState<{ ok?: string; err?: string }>({});
@@ -80,6 +86,7 @@ export default function Settings() {
           <button className="btn block" onClick={signOut}><Icon name="logout" />Se déconnecter</button>
         </div>
       </div>
+      <DashboardSettings />
     </>
   );
 }

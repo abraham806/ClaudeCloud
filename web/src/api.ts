@@ -8,6 +8,7 @@ export interface Company {
   tax_id: string | null; rccm: string | null; currency: string; default_vat: number;
   accounting_plan: 'syscohada' | 'pcg'; invoice_footer: string | null;
   line_columns?: LineColumn[];
+  dashboard?: DashboardConfig | null;
 }
 export interface LineColumn { id: string; label: string; field_type: FieldType; options: string[] }
 export interface Line {
@@ -45,6 +46,18 @@ export interface Stats {
   monthly: { month: string; purchases: number; sales: number }[];
   by_category: { category: string; total: number; count: number }[];
   top_suppliers: { name: string; total: number; count: number }[];
+  top_products: { name: string; quantity: number; total: number; count: number }[];
+  trending: { name: string; current: number; previous: number; growth: number | null }[];
+  previous_period: { from: string; to: string } | null;
+  top_clients: { name: string; total: number; count: number }[];
+  by_payment: { method: string; total: number; count: number }[];
+  activity: { sales_count: number; clients: number; average: number };
+  by_field: { field_id: number; value: string; total: number; count: number }[];
+  receivables: { id: number; number: string | null; party_name: string; due_date: string | null; date: string; total_ttc: number; overdue: boolean }[];
+}
+export interface DashboardConfig {
+  modules: { id: string; visible: boolean }[];
+  options: { goal_amount?: number | null; field_id?: number | null };
 }
 export interface Party {
   name: string; kind: Kind; address: string | null; tax_id: string | null;
@@ -137,6 +150,7 @@ export const api = {
     request<void>('/auth/password', json('PUT', { current_password, new_password })),
 
   updateCompany: (data: Partial<Company>) => request<Company>('/company', json('PUT', data)),
+  saveDashboard: (config: DashboardConfig) => request<Company>('/company/dashboard', json('PUT', config)),
   saveLineColumns: (columns: LineColumn[]) => request<Company>('/company/line-columns', json('PUT', { columns })),
   categories: () => request<string[]>('/company/categories'),
   parties: (kind?: Kind) => request<Party[]>(`/company/parties${qs({ kind })}`),

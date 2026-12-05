@@ -83,6 +83,14 @@ export const lineColumnsSchema = z.object({
   columns: z.array(lineColumnSchema).max(10, '10 colonnes personnalisées maximum'),
 }).refine((d) => new Set(d.columns.map((c) => c.id)).size === d.columns.length, { message: 'Colonnes en double' });
 
+export const dashboardSchema = z.object({
+  modules: z.array(z.object({ id: z.string().regex(/^[a-z_]{2,40}$/), visible: z.boolean() })).max(60),
+  options: z.object({
+    goal_amount: z.coerce.number().min(0).max(1e13).optional().nullable(),
+    field_id: z.coerce.number().int().positive().optional().nullable(),
+  }).optional().default({}),
+});
+
 export const fieldOrderSchema = z.object({ ids: z.array(z.number().int().positive()).max(200) });
 
 export const statusSchema = z.object({ status: z.enum(['paid', 'unpaid']) });

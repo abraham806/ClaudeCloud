@@ -340,3 +340,34 @@ test('colonnes personnalisées des lignes de facture', async () => {
   assert.ok(col > 0);
   assert.equal(sheet.getRow(2).getCell(col).value, 'Grand');
 });
+
+test('tableau de bord : modules personnalisés et statistiques supplémentaires', async () => {
+  const reg = await request(app).post('/api/auth/register').send({
+    name: 'Ibou', email: 'ibou@example.com', password: 'motdepasse', company_name: 'Boutique Ibou',
+  });
+  const h = { Authorization: `Bearer ${reg.body.token}` };
+  const type = await request(app).post('/api/fields').set(h).send({ label: 'Type de client', field_type: 'select', options: ['Particulier', 'Entreprise'], applies_to: 'sale' });
+  const sale = (date, party, lines, extra = {}) => request(app).post('/api/documents').set(h).send({
+    kind: 'sale', doc_type: 'invoice', date, party_name: party, payment_method: 'Wave', status: 'unpaid',
+    lines: lines.map(([description, quantity, unit_price]) => ({ description, quantity, unit_price, vat_rate: 0 })), ...extra,
+  });
+  await sale('2026-04-10', 'Awa', [['Pagne wax', 2, 5000]]);
+  await sale('2026-05-03', 'Awa', [['Pagne wax', 5, 5000], ['Bazin', 1, 15000]], { custom_values: { [type.body.id]: 'Entreprise' } });
+  await sale('2026-05-20', 'Moussa', [['pagne wax ', 1, 5000]], { status: 'paid', due_date: '2026-05-01' });
+
+  const st = (await request(app).get('/api/reports/stats?from=2026-05-01&to=2026-05-31').set(h)).body;
+  assert.deepEqual(st.previous_period, { from: '2026-04-01', to: '2026-04-30' });
+  assert.deepEqual(st.top_products.map((p) => [p.name, p.quantity, p.total]), [['Pagne wax', 6, 30000], ['Bazin', 1, 15000]]);
+  assert.deepEqual(st.trending.map((p) => [p.name, p.growth]), [['Pagne wax', 200], ['Bazin', null]]);
+  assert.deepEqual(st.top_clients.map((c) => c.name), ['Awa', 'Moussa']);
+  assert.equal(st.by_payment[0].method, 'Wave');
+  assert.deepEqual(st.activity, { sales_count: 2, clients: 2, average: 22500 });
+  assert.deepEqual(st.by_field.map((f) => [f.field_id, f.value, f.total]), [[type.body.id, 'Entreprise', 40000]]);
+  assert.equal(st.receivables.length, 2);
+
+  const config = { modules: [{ id: 'top_products', visible: true }, { id: 'kpis', visible: false }], options: { goal_amount: 500000, field_id: type.body.id } };
+  const saved = await request(app).put('/api/company/dashboard').set(h).send(config);
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.body.dashboard, config);
+  assert.equal((await request(app).put('/api/company/dashboard').set(h).send({ modules: [{ id: 'DROP TABLE', visible: true }] })).status, 400);
+});
