@@ -1,19 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api, openBlob, saveBlob, shareBlob, type Doc, type DocInput } from '../api';
 import { useAuth } from '../auth';
 import { lineDetails } from '../fields';
 import { AttachmentThumb, FilePickers, StatusPill } from '../components';
 import { KIND_LABEL, TYPE_LABEL, frDate, money } from '../format';
 import { Icon } from '../icons';
+import { useBack } from '../hooks';
 
 export default function DocumentView() {
   const id = Number(useParams().id);
   const navigate = useNavigate();
+  const back = useBack('/app/pieces');
   const { company, user } = useAuth();
   const [doc, setDoc] = useState<Doc | null>(null);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [error, setError] = useState('');
+  // Justificatif refusé juste après l'enregistrement (la pièce, elle, est bien créée).
+  const uploadError = (useLocation().state as { uploadError?: string } | null)?.uploadError;
   const [busy, setBusy] = useState(false);
   const cur = company?.currency || 'XOF';
   const canWrite = user?.role !== 'accountant';
@@ -71,7 +75,7 @@ export default function DocumentView() {
     <>
       <header className="page-head">
         <div className="row" style={{ gap: 14, alignItems: 'flex-start' }}>
-          <button className="btn icon" onClick={() => navigate(-1)} aria-label="Retour"><Icon name="arrowLeft" /></button>
+          <button className="btn icon" onClick={back} aria-label="Retour"><Icon name="arrowLeft" /></button>
           <div className="stack-sm" style={{ gap: 4 }}>
             <span className="small muted">{KIND_LABEL[doc.kind]} · {TYPE_LABEL[doc.doc_type]} · <span className="num">{doc.number || 'sans numéro'}</span></span>
             <h1>{doc.party_name}</h1>
@@ -92,6 +96,9 @@ export default function DocumentView() {
       </header>
 
       {error && <p className="error" role="alert">{error}</p>}
+      {uploadError && !error && (
+        <p className="error" role="alert">Pièce enregistrée, mais le justificatif n’a pas pu être envoyé : {uploadError} Ajoutez-le ci-dessous.</p>
+      )}
 
       <div className="show-mobile card" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 8, padding: 14 }}>
         {[

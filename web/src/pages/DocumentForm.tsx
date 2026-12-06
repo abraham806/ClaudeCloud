@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { api, type Attachment, type DocInput, type DocType, type Kind, type Line, type Party } from '../api';
+import { api, MAX_UPLOAD_MB, type Attachment, type DocInput, type DocType, type Kind, type Line, type Party } from '../api';
 import { useAuth } from '../auth';
-import { CustomFieldInputs, fieldsFor, useFields } from '../fields';
-import { AttachmentThumb, FilePickers, InvoicePreview } from '../components';
+import { fieldsFor, useFields } from '../fields';
+import { CustomFieldInputs } from '../FieldInputs';
+import { AttachmentThumb, FilePickers, InvoicePreview, PageFallback } from '../components';
 import { DEFAULT_CATEGORIES, PAYMENT_METHODS, addDays, money, today } from '../format';
 import { Icon } from '../icons';
+import { useBack } from '../hooks';
 
 function lineTotals(l: Line) {
   const ht = Math.round((Number(l.quantity) || 0) * (Number(l.unit_price) || 0) * 100);
@@ -30,6 +32,7 @@ export default function DocumentForm() {
   const [search] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
+  const back = useBack('/app/pieces');
   const { company, user } = useAuth();
   const allFields = useFields();
   const editing = Boolean(id);
@@ -49,6 +52,8 @@ export default function DocumentForm() {
   const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [parties, setParties] = useState<Party[]>([]);
   const [error, setError] = useState('');
+  // En modification, le formulaire n'apparaît qu'une fois la pièce chargée (jamais de champs vides trompeurs).
+  const [loaded, setLoaded] = useState(!id);
   const [busy, setBusy] = useState(false);
   const wantsPhoto = search.get('photo') === '1';
 
@@ -69,6 +74,7 @@ export default function DocumentForm() {
         lines: d.lines?.length ? d.lines.map(({ description, quantity, unit_price, vat_rate, custom_values }) => ({ description, quantity, unit_price, vat_rate, custom_values })) : [],
       });
       setExisting(d.attachments || []);
+      setLoaded(true);
     }, (e) => setError(e.message));
   }, [id]);
 
@@ -141,7 +147,15 @@ export default function DocumentForm() {
         })),
       };
       const saved = editing ? await api.updateDocument(Number(id), payload) : await api.createDocument(payload);
-      if (files.length) await api.uploadAttachments(saved.id, files);
+      if (files.length) {
+        try {
+          await api.uploadAttachments(saved.id, files);
+        } catch (uploadErr) {
+          // La pièce est enregistrée : on l'ouvre (pas de doublon en réessayant) et on signale le fichier refusé.
+          navigate(`/app/pieces/${saved.id}`, { replace: true, state: { uploadError: (uploadErr as Error).message } });
+          return;
+        }
+      }
       navigate(`/app/pieces/${saved.id}`, { replace: true });
     } catch (err) {
       setError((err as Error).message);
@@ -153,11 +167,13 @@ export default function DocumentForm() {
     : sale ? { invoice: 'Nouvelle facture de vente', receipt: 'Nouveau reçu de vente', quote: 'Nouveau devis' }[doc.doc_type]
     : 'Nouvel achat';
 
+  if (!loaded) return error ? <p className="error" role="alert">{error}</p> : <PageFallback />;
+
   return (
     <>
       <header className="page-head">
         <div className="row" style={{ gap: 14 }}>
-          <button className="btn icon" onClick={() => navigate(-1)} aria-label="Retour"><Icon name="arrowLeft" /></button>
+          <button className="btn icon" onClick={back} aria-label="Retour"><Icon name="arrowLeft" /></button>
           <div>
             <h1 style={{ fontSize: '1.35rem' }}>{title}</h1>
             <p className="small muted">{sale ? 'Le numéro est attribué automatiquement à l’enregistrement.' : 'Photographiez le ticket ou joignez la facture du fournisseur.'}</p>
@@ -170,28 +186,32 @@ export default function DocumentForm() {
           <section className="card stack">
             {!editing && (
               <div className="seg" role="group" aria-label="Type d'opération">
-                <button type="button" className={!sale ? 'on' : ''} onClick={() => switchKind('purchase')}>Achat / dépense</button>
-                <button type="button" className={sale ? 'on' : ''} onClick={() => switchKind('sale')}>Vente</button>
+                <button aria-pressed={!sale} type="button" className={!sale ? 'on' : ''} onClick={() => switchKind('purchase')}>Achat / dépense</button>
+                <button aria-pressed={sale} type="button" className={sale ? 'on' : ''} onClick={() => switchKind('sale')}>Vente</button>
               </div>
             )}
             <div className="seg" role="group" aria-label="Type de pièce">
-              <button type="button" className={doc.doc_type === 'invoice' ? 'on' : ''} onClick={() => switchType('invoice')}>Facture</button>
-              <button type="button" className={doc.doc_type === 'receipt' ? 'on' : ''} onClick={() => switchType('receipt')}>{sale ? 'Reçu' : 'Reçu / ticket'}</button>
-              {sale && <button type="button" className={doc.doc_type === 'quote' ? 'on' : ''} onClick={() => switchType('quote')}>Devis</button>}
+              <button aria-pressed={doc.doc_type === 'invoice'} type="button" className={doc.doc_type === 'invoice' ? 'on' : ''} onClick={() => switchType('invoice')}>Facture</button>
+              <button aria-pressed={doc.doc_type === 'receipt'} type="button" className={doc.doc_type === 'receipt' ? 'on' : ''} onClick={() => switchType('receipt')}>{sale ? 'Reçu' : 'Reçu / ticket'}</button>
+              {sale && <button aria-pressed={doc.doc_type === 'quote'} type="button" className={doc.doc_type === 'quote' ? 'on' : ''} onClick={() => switchType('quote')}>Devis</button>}
             </div>
 
             {!sale && (
               <div className="stack-sm" style={{ padding: 14, border: `1px dashed ${wantsPhoto && !files.length ? 'var(--accent)' : 'var(--border-strong)'}`, borderRadius: 12 }}>
                 <strong className="small">Justificatif</strong>
-                <span className="xs muted">Photo du ticket, scan ou PDF de la facture (10 Mo max par fichier).</span>
+                <span className="xs muted">Photo du ticket, scan ou PDF de la facture ({MAX_UPLOAD_MB} Mo max par fichier, photos compressées automatiquement).</span>
                 <FilePickers onFiles={(f) => setFiles((x) => [...x, ...f])} />
                 {(previews.length > 0 || existing.length > 0) && (
                   <div className="thumbs">
                     {existing.map((a) => (
                       <AttachmentThumb key={a.id} docId={Number(id)} att={a} onRemove={async () => {
                         if (!confirm('Retirer ce justificatif ?')) return;
-                        await api.deleteAttachment(Number(id), a.id);
-                        setExisting((x) => x.filter((y) => y.id !== a.id));
+                        try {
+                          await api.deleteAttachment(Number(id), a.id);
+                          setExisting((x) => x.filter((y) => y.id !== a.id));
+                        } catch (e) {
+                          setError((e as Error).message);
+                        }
                       }} />
                     ))}
                     {previews.map((p, i) => (
@@ -260,8 +280,8 @@ export default function DocumentForm() {
               <h2>{quick ? 'Montant' : 'Lignes'}</h2>
               {!sale && (
                 <div className="seg" role="group" aria-label="Mode de saisie">
-                  <button type="button" className={quick ? 'on' : ''} onClick={() => { setQuick(true); applyQuick(quickTtc || String((totals.ht + totals.tva) / 100 || ''), quickRate); }}>Montant total</button>
-                  <button type="button" className={!quick ? 'on' : ''} onClick={() => setQuick(false)}>Détail</button>
+                  <button aria-pressed={quick} type="button" className={quick ? 'on' : ''} onClick={() => { setQuick(true); applyQuick(quickTtc || String((totals.ht + totals.tva) / 100 || ''), quickRate); }}>Montant total</button>
+                  <button aria-pressed={!quick} type="button" className={!quick ? 'on' : ''} onClick={() => setQuick(false)}>Détail</button>
                 </div>
               )}
             </div>
@@ -316,7 +336,7 @@ export default function DocumentForm() {
                 <span className="small strong">{sale ? 'Mode de paiement' : 'Payé par'}</span>
                 <div className="chips">
                   {PAYMENT_METHODS.map((m) => (
-                    <button type="button" key={m} className={`chip ${doc.payment_method === m ? 'on' : ''}`}
+                    <button aria-pressed={doc.payment_method === m} type="button" key={m} className={`chip ${doc.payment_method === m ? 'on' : ''}`}
                       onClick={() => set('payment_method', doc.payment_method === m ? '' : m)}>{m}</button>
                   ))}
                 </div>
@@ -326,7 +346,7 @@ export default function DocumentForm() {
               <span className="small strong">Catégorie</span>
               <div className="chips">
                 {categories.slice(0, 8).map((c) => (
-                  <button type="button" key={c} className={`chip ${doc.category === c ? 'on' : ''}`}
+                  <button aria-pressed={doc.category === c} type="button" key={c} className={`chip ${doc.category === c ? 'on' : ''}`}
                     onClick={() => set('category', doc.category === c ? '' : c)}>{c}</button>
                 ))}
               </div>
@@ -356,7 +376,7 @@ export default function DocumentForm() {
 
           {error && <p className="error" role="alert">{error}</p>}
           <div className="row sticky-actions" style={{ justifyContent: 'flex-end' }}>
-            <Link className="btn lg" to={-1 as unknown as string} onClick={(e) => { e.preventDefault(); navigate(-1); }}>Annuler</Link>
+            <button type="button" className="btn lg" onClick={back}>Annuler</button>
             <button className="btn dark lg grow" style={{ maxWidth: 360 }} disabled={busy}>
               {busy ? 'Enregistrement…' : editing ? 'Enregistrer les modifications' : sale ? 'Enregistrer' : 'Enregistrer l’achat'}
             </button>

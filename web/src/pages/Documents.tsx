@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, openBlob, type Doc, type DocQuery, type Kind } from '../api';
 import { useAuth } from '../auth';
 import { StatusPill } from '../components';
 import { DEFAULT_CATEGORIES, KIND_LABEL, TYPE_LABEL, frDate, initials, money, signedMoney, today } from '../format';
 import { Icon } from '../icons';
+import { useAsync } from '../hooks';
 import { PRESETS } from '../period';
 import PeriodPicker from './PeriodPicker';
 
@@ -60,25 +61,23 @@ export default function Documents({ kind }: { kind?: Kind }) {
   const [period, setPeriod] = useState(PRESETS[3].get());
   const [q, setQ] = useState('');
   const [offset, setOffset] = useState(0);
-  const [data, setData] = useState<{ items: Doc[]; total: number; sum_ttc: number } | null>(null);
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [focus, setFocus] = useState<Doc | null>(null);
-  const [reload, setReload] = useState(0);
-  const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
   const party = params.get('party') || undefined;
 
   const query = useMemo<DocQuery>(() => ({
     kind, ...period, q, party, offset, limit: PAGE, ...(tabs.find((t) => t.id === tab)?.query || {}),
   }), [kind, period, q, party, offset, tab, tabs]);
 
-  useEffect(() => {
-    const t = setTimeout(() => {
-      api.listDocuments(query).then((d) => { setData(d); setError(''); }, (e) => setError(e.message));
-    }, 150);
-    return () => clearTimeout(t);
-  }, [query, reload, locationKey]);
+  // Petit délai pendant la frappe ; une réponse dépassée par un nouveau filtre est ignorée.
+  const { data, error: loadError, loading, reload } = useAsync(() => api.listDocuments(query), [query, locationKey], { delay: 150 });
+  const error = actionError || loadError;
+  const setError = setActionError;
+  const filtered = !!q || !!party || tab !== 'all';
 
-  const change = (fn: () => void) => { fn(); setOffset(0); setSelected(new Set()); };
+  // Tout changement de filtre ou de page vide la sélection : on n'agit jamais sur des pièces hors de l'écran.
+  const change = (fn: () => void) => { setOffset(0); fn(); setSelected(new Set()); };
   const toggle = (id: number) => setSelected((s) => {
     const n = new Set(s);
     if (n.has(id)) n.delete(id); else n.add(id);
@@ -99,16 +98,25 @@ export default function Documents({ kind }: { kind?: Kind }) {
       await api.bulk(ids, action, category);
       setSelected(new Set());
       setFocus(null);
-      setReload((r) => r + 1);
+      reload();
     } catch (e) {
       setError((e as Error).message);
     }
   }
 
+  // Aperçu latéral : seule la dernière pièce cliquée s'affiche, même si une réponse précédente arrive après.
+  const focusRequest = useRef(0);
   async function openFocus(d: Doc) {
     if (window.matchMedia('(max-width: 1100px)').matches) return navigate(`/app/pieces/${d.id}`);
-    setFocus(await api.getDocument(d.id));
+    const n = ++focusRequest.current;
+    try {
+      const doc = await api.getDocument(d.id);
+      if (n === focusRequest.current) setFocus(doc);
+    } catch (e) {
+      setError((e as Error).message);
+    }
   }
+  const goTo = (o: number) => change(() => setOffset(o));
 
   const title = kind === 'purchase' ? 'Achats' : kind === 'sale' ? 'Ventes et devis' : 'Mes pièces';
   const partyLabel = kind === 'purchase' ? 'Fournisseur' : kind === 'sale' ? 'Client' : 'Tiers';
@@ -146,11 +154,11 @@ export default function Documents({ kind }: { kind?: Kind }) {
         </div>
       )}
 
-      <div className="tabs hide-mobile" role="tablist">
-        {tabs.map((t) => <button key={t.id} role="tab" aria-selected={tab === t.id} className={tab === t.id ? 'on' : ''} onClick={() => change(() => setTab(t.id))}>{t.label}</button>)}
+      <div className="tabs hide-mobile" role="group" aria-label="Filtrer">
+        {tabs.map((t) => <button key={t.id} aria-pressed={tab === t.id} className={tab === t.id ? 'on' : ''} onClick={() => change(() => setTab(t.id))}>{t.label}</button>)}
       </div>
-      <div className="chips show-mobile" style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
-        {tabs.map((t) => <button key={t.id} className={`chip ${tab === t.id ? 'on' : ''}`} onClick={() => change(() => setTab(t.id))}>{t.label}</button>)}
+      <div className="chips show-mobile scroll-x" role="group" aria-label="Filtrer">
+        {tabs.map((t) => <button key={t.id} aria-pressed={tab === t.id} className={`chip ${tab === t.id ? 'on' : ''}`} onClick={() => change(() => setTab(t.id))}>{t.label}</button>)}
       </div>
 
       <div className="row">
@@ -161,10 +169,10 @@ export default function Documents({ kind }: { kind?: Kind }) {
       </div>
       <PeriodPicker value={period} onChange={(p) => change(() => setPeriod(p))} />
 
-      {error && <p className="error">{error}</p>}
+      {error && <p className="error" role="alert">{error}</p>}
 
       <div className="split">
-        <div className="grow card flush">
+        <div className={`grow card flush ${loading && data ? 'is-refreshing' : ''}`} aria-busy={loading}>
           {selected.size > 0 && canWrite && (
             <div className="bulkbar">
               <strong>{selected.size} sélectionnée(s)</strong><span className="num dim">{money(selSum, cur)}</span>
@@ -188,7 +196,9 @@ export default function Documents({ kind }: { kind?: Kind }) {
               </thead>
               <tbody>
                 {data?.items.map((d) => (
-                  <tr key={d.id} className={`click ${focus?.id === d.id || selected.has(d.id) ? 'sel' : ''}`} onClick={() => openFocus(d)}>
+                  <tr key={d.id} className={`click ${focus?.id === d.id || selected.has(d.id) ? 'sel' : ''}`} onClick={() => openFocus(d)}
+                    tabIndex={0} aria-label={`Ouvrir ${d.party_name} ${d.number || ''}`}
+                    onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) openFocus(d); }}>
                     {canWrite && <td onClick={(e) => e.stopPropagation()}><input type="checkbox" aria-label="Sélectionner" checked={selected.has(d.id)} onChange={() => toggle(d.id)} /></td>}
                     <td className="num muted">{frDate(d.date)}</td>
                     {!kind && <td className="muted">{KIND_LABEL[d.kind]}</td>}
@@ -202,7 +212,8 @@ export default function Documents({ kind }: { kind?: Kind }) {
                     <td className="r num strong">{money(d.total_ttc, cur)}</td>
                   </tr>
                 ))}
-                {data && data.items.length === 0 && <tr><td colSpan={11} className="empty">Aucune pièce ne correspond.</td></tr>}
+                {!data && loading && <SkeletonRows cols={8} />}
+                {data && data.items.length === 0 && <tr><td colSpan={11} className="empty"><EmptyList filtered={filtered} kind={kind} canWrite={canWrite} /></td></tr>}
               </tbody>
             </table>
           </div>
@@ -226,15 +237,15 @@ export default function Documents({ kind }: { kind?: Kind }) {
                 ))}
               </div>
             ))}
-            {data && data.items.length === 0 && <p className="empty">Aucune pièce ne correspond.</p>}
+            {data && data.items.length === 0 && <div className="empty"><EmptyList filtered={filtered} kind={kind} canWrite={canWrite} /></div>}
           </div>
 
           {data && data.total > PAGE && (
             <div className="pager">
               <span>{offset + 1}–{Math.min(offset + PAGE, data.total)} sur {data.total}</span>
               <span className="row">
-                <button className="btn sm" disabled={offset === 0} onClick={() => setOffset(offset - PAGE)}>Précédent</button>
-                <button className="btn sm" disabled={offset + PAGE >= data.total} onClick={() => setOffset(offset + PAGE)}>Suivant</button>
+                <button className="btn sm" disabled={offset === 0} onClick={() => goTo(offset - PAGE)}>Précédent</button>
+                <button className="btn sm" disabled={offset + PAGE >= data.total} onClick={() => goTo(offset + PAGE)}>Suivant</button>
               </span>
             </div>
           )}
@@ -250,15 +261,29 @@ function FocusPanel({ doc, cur, onClose }: { doc: Doc; cur: string; onClose: () 
   const [preview, setPreview] = useState<{ url: string; pdf: boolean } | null>(null);
   const first = doc.attachments?.[0];
 
+  const [printError, setPrintError] = useState('');
+
+  // Aperçu de la pièce affichée : une réponse arrivée après un changement de pièce est jetée.
   useEffect(() => {
     let url: string | null = null;
+    let stale = false;
     const load = first ? api.attachment(doc.id, first.id) : api.documentPdf(doc.id);
     load.then((b) => {
+      if (stale) return;
       url = URL.createObjectURL(b);
       setPreview({ url, pdf: b.type === 'application/pdf' });
-    }, () => setPreview(null));
-    return () => { if (url) URL.revokeObjectURL(url); };
+    }, () => { if (!stale) setPreview(null); });
+    return () => { stale = true; setPreview(null); if (url) URL.revokeObjectURL(url); };
   }, [doc.id, first]);
+
+  async function print() {
+    setPrintError('');
+    try {
+      openBlob(await api.documentPdf(doc.id));
+    } catch (e) {
+      setPrintError((e as Error).message);
+    }
+  }
 
   return (
     <aside className="card side-panel">
@@ -283,9 +308,36 @@ function FocusPanel({ doc, cur, onClose }: { doc: Doc; cur: string; onClose: () 
         <dt className="strong" style={{ color: 'var(--text)' }}>Total TTC</dt><dd className="num strong">{money(doc.total_ttc, cur)}</dd>
       </dl>
       <div className="row">
-        <button className="btn grow" onClick={async () => openBlob(await api.documentPdf(doc.id))}><Icon name="printer" />Imprimer</button>
+        <button className="btn grow" onClick={print}><Icon name="printer" />Imprimer</button>
         <Link className="btn dark grow" to={`/app/pieces/${doc.id}`}>Ouvrir</Link>
       </div>
+      {printError && <p className="error" role="alert">{printError}</p>}
     </aside>
+  );
+}
+
+// Lignes grises animées pendant le premier chargement.
+function SkeletonRows({ cols, rows = 6 }: { cols: number; rows?: number }) {
+  return (
+    <>
+      {Array.from({ length: rows }, (_, i) => (
+        <tr key={i} aria-hidden="true">{Array.from({ length: cols }, (_, j) => <td key={j}><span className="skeleton" /></td>)}</tr>
+      ))}
+    </>
+  );
+}
+
+// Liste vide : « rien encore » (avec un raccourci) ou « aucun résultat pour ces filtres ».
+function EmptyList({ filtered, kind, canWrite }: { filtered: boolean; kind?: Kind; canWrite: boolean }) {
+  if (filtered) return <p>Aucune pièce ne correspond à ces filtres.</p>;
+  return (
+    <div className="stack-sm" style={{ alignItems: 'center' }}>
+      <p>Aucune pièce sur cette période.</p>
+      {canWrite && (
+        <Link className="btn sm dark" to={`/app/pieces/nouvelle?kind=${kind || 'purchase'}`}>
+          <Icon name="plus" />{kind === 'sale' ? 'Créer une facture' : 'Saisir un achat'}
+        </Link>
+      )}
+    </div>
   );
 }

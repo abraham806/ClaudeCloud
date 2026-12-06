@@ -1,28 +1,33 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth';
 import { useRevealObserver, useSpotlight } from './motion';
+import { lazy, Suspense } from 'react';
 import Layout from './Layout';
-import Landing from './pages/Landing';
 import AuthPage from './pages/AuthPage';
-import Dashboard from './pages/Dashboard';
-import Documents from './pages/Documents';
-import DocumentForm from './pages/DocumentForm';
-import DocumentView from './pages/DocumentView';
-import Attachments from './pages/Attachments';
-import Parties from './pages/Parties';
-import ExportPage from './pages/ExportPage';
-import Settings from './pages/Settings';
-import Variables from './pages/Variables';
-import InvoiceBeta from './pages/InvoiceBeta';
+import { PageFallback } from './components';
+
+// Chaque page est téléchargée à la première visite : premier affichage plus rapide.
+const Landing = lazy(() => import('./pages/Landing'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Documents = lazy(() => import('./pages/Documents'));
+const DocumentForm = lazy(() => import('./pages/DocumentForm'));
+const DocumentView = lazy(() => import('./pages/DocumentView'));
+const Attachments = lazy(() => import('./pages/Attachments'));
+const Parties = lazy(() => import('./pages/Parties'));
+const ExportPage = lazy(() => import('./pages/ExportPage'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Variables = lazy(() => import('./pages/Variables'));
+const InvoiceBeta = lazy(() => import('./pages/InvoiceBeta'));
 
 export default function App() {
   const { user, loading } = useAuth();
   useRevealObserver();
   useSpotlight();
 
-  if (loading) return <div className="center-screen muted">Chargement…</div>;
+  if (loading) return <div className="center-screen"><PageFallback /></div>;
 
   return (
+    <Suspense fallback={<div className="center-screen"><PageFallback /></div>}>
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/connexion" element={user ? <Navigate to="/app" replace /> : <AuthPage mode="login" />} />
@@ -45,5 +50,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   );
 }

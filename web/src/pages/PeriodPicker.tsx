@@ -10,7 +10,7 @@ export default function PeriodPicker({ value, onChange, withDates = true }: {
           const v = p.get();
           const active = v.from === value.from && v.to === value.to;
           return (
-            <button key={p.label} type="button" className={`chip ${active ? 'on' : ''}`} onClick={() => onChange(v)}>{p.label}</button>
+            <button aria-pressed={active} key={p.label} type="button" className={`chip ${active ? 'on' : ''}`} onClick={() => onChange(v)}>{p.label}</button>
           );
         })}
       </div>

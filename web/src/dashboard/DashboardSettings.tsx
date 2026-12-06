@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { api, type DashboardConfig } from '../api';
 import { useAuth } from '../auth';
 import { useFields } from '../fields';
@@ -17,9 +17,7 @@ export function DashboardSettings() {
   const [busy, setBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
 
-  useEffect(() => { setMsg({}); }, [mods, goal, fieldId]);
-
-  const change = (fn: () => void) => { fn(); setDirty(true); };
+  const change = (fn: () => void) => { fn(); setDirty(true); setMsg({}); };
   const toggle = (id: string) => change(() => setMods((x) => x.map((m) => (m.id === id ? { ...m, visible: !m.visible } : m))));
   const move = (i: number, d: -1 | 1) => change(() => setMods((x) => {
     const n = [...x];

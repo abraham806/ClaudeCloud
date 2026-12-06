@@ -629,3 +629,38 @@ select.inv-in { cursor: pointer; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ==== Qualité : chargement, focus, accessibilité ==== */
+/* Indicateur de chargement d'une page */
+.page-loading { display: flex; justify-content: center; gap: 6px; padding: 48px 0; }
+.page-loading span { width: 8px; height: 8px; border-radius: 999px; background: var(--brand); animation: dot-pulse 1s ease-in-out infinite; }
+.page-loading span:nth-child(2) { animation-delay: 0.15s; }
+.page-loading span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot-pulse { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: none; } }
+
+/* Squelettes (contenu en cours de chargement) */
+.skeleton { display: block; height: 12px; width: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--subtle) 25%, color-mix(in srgb, var(--subtle) 50%, var(--surface)) 50%, var(--subtle) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton.w25 { width: 25%; } .skeleton.w40 { width: 40%; height: 16px; } .skeleton.w55 { width: 55%; } .skeleton.w70 { width: 70%; }
+.skeleton.fill { position: absolute; inset: 0; height: auto; border-radius: 0; }
+.thumb.skeleton { height: 150px; }
+.skeleton-card { gap: 12px; min-height: 180px; }
+.skeleton-card.tall { min-height: 320px; }
+.skeleton-card.wide { min-height: 120px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* Liste en cours d'actualisation (filtre changé) : légèrement estompée */
+.is-refreshing { opacity: 0.6; transition: opacity 0.2s; }
+
+/* Focus visible au clavier : recherche, lignes cliquables, dépôt de fichier */
+.search:focus-within { border-color: var(--text-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.table tbody tr.click:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.table tbody tr.click:focus-visible td { background: var(--subtle); }
+.dropzone:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.nav a:focus-visible, .mitem:focus-visible, .todo:focus-visible, .quick-link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Bouton transparent qui ouvre un justificatif depuis sa miniature */
+.thumb .thumb-open { inset: 0; top: 0; right: 0; width: 100%; height: 100%; background: transparent; border-radius: 0; }
+/* Élément de liste mobile rendu par un bouton */
+.mitem-btn { background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font: inherit; color: inherit; width: 100%; cursor: pointer; }
+/* Rangée de puces défilant horizontalement */
+.scroll-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

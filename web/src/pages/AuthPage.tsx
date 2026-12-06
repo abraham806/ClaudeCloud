@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, DEMO } from '../api';
 import { useAuth } from '../auth';
 import { CURRENCIES } from '../format';
-import { ThemeToggle } from '../theme';
+import { ThemeToggle } from '../ThemeControls';
 import { LogoFull, LogoMark } from '../logo';
 import { RecoverFromGithub } from '../demo/Sync';
 

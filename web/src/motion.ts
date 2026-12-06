@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
+// Animations de la plateforme : légères (transform / opacity, accélérées par la carte graphique),
+// et désactivées si l'utilisateur a demandé à réduire les animations dans son système.
 // Animations de la plateforme : légères (transform / opacity, accélérées par la carte graphique),
 // et désactivées si l'utilisateur a demandé à réduire les animations dans son système.
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,14 +14,20 @@ export function useRevealObserver() {
       (entries) => entries.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)),
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     );
-    const seen = new WeakSet<Element>();
-    const scan = () => document.querySelectorAll('.reveal').forEach((el) => {
-      if (seen.has(el)) return;
-      seen.add(el);
-      io.observe(el);
+    // Seuls les éléments ajoutés ou retirés sont traités (pas tout le document à chaque rendu),
+    // et les éléments retirés ne sont plus suivis (pas de fuite mémoire d'une page à l'autre).
+    const each = (node: Node, fn: (el: Element) => void) => {
+      if (!(node instanceof Element)) return;
+      if (node.classList.contains('reveal')) fn(node);
+      node.querySelectorAll('.reveal').forEach(fn);
+    };
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    const mo = new MutationObserver((records) => {
+      for (const r of records) {
+        r.addedNodes.forEach((n) => each(n, (el) => io.observe(el)));
+        r.removedNodes.forEach((n) => each(n, (el) => io.unobserve(el)));
+      }
     });
-    scan();
-    const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
     return () => { io.disconnect(); mo.disconnect(); };
   }, []);
@@ -92,58 +100,4 @@ export function useTilt<T extends HTMLElement>(max = 6) {
     return () => { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerleave', onLeave); cancelAnimationFrame(raf); };
   }, [max]);
   return ref;
-}
-
-// Nombre qui défile jusqu'à sa valeur, à l'arrivée à l'écran et à chaque changement.
-export function CountUp({ value, format, duration = 900 }: { value: number; format: (v: number) => string; duration?: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
-  const from = useRef(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion()) { setShown(value); return; }
-    let raf = 0;
-    const run = () => {
-      const start = performance.now();
-      const a = from.current;
-      const step = (t: number) => {
-        const k = Math.min(1, (t - start) / duration);
-        const e = 1 - Math.pow(1 - k, 4); // décélération douce
-        if (k < 1) {
-          setShown(a + (value - a) * e);
-          raf = requestAnimationFrame(step);
-        } else {
-          setShown(value);
-          from.current = value;
-        }
-      };
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(step);
-    };
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) run();
-      else { cancelAnimationFrame(raf); from.current = 0; setShown(0); }
-    }, { threshold: 0.3 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [value, duration]);
-  return <span ref={ref}>{format(shown === value ? value : Math.round(shown))}</span>;
-}
-
-// Titre dont les mots montent un par un (« \n » = retour à la ligne).
-export function SplitWords({ text }: { text: string }) {
-  let n = 0;
-  return (
-    <>
-      {text.split('\n').map((line, i) => (
-        <span key={i} className="word-line">
-          {line.split(' ').map((w, j, arr) => (
-            <span key={j}>
-              <span className="word" style={{ '--w': n++ } as React.CSSProperties}>{w}</span>{j < arr.length - 1 ? ' ' : ''}
-            </span>
-          ))}
-        </span>
-      ))}
-    </>
-  );
 }

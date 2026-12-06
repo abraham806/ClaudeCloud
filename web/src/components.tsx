@@ -1,8 +1,13 @@
-import { useEffect, useState } from 'react';
-import { api, type Company, type CustomField, type Doc, type DocInput } from './api';
+import { useEffect, useRef, useState } from 'react';
+import { api, openBlob, type Company, type CustomField, type Doc, type DocInput } from './api';
 import { fieldText } from './fields';
 import { TYPE_LABEL, frDate, money } from './format';
 import { Icon } from './icons';
+
+// Indicateur de chargement d'une page (trois points animés).
+export function PageFallback() {
+  return <div className="page-loading" role="status" aria-label="Chargement"><span /><span /><span /></div>;
+}
 
 export function StatusPill({ doc }: { doc: Pick<Doc, 'status' | 'doc_type' | 'overdue'> }) {
   if (doc.doc_type === 'quote') return <span className="pill quote">Devis</span>;
@@ -15,27 +20,42 @@ export function AttachmentThumb({ docId, att, onRemove }: {
   docId: number; att: { id: number; mime_type: string; original_name: string }; onRemove?: () => void;
 }) {
   const [url, setUrl] = useState<string | null>(null);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Téléchargée seulement quand la miniature approche de l'écran (une galerie peut en contenir beaucoup).
   useEffect(() => {
-    if (!att.mime_type.startsWith('image/')) return;
+    const el = ref.current;
+    if (!el || visible) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { rootMargin: '200px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
+
+  useEffect(() => {
+    if (!visible || !att.mime_type.startsWith('image/')) return;
     let objectUrl: string | null = null;
+    let stale = false;
     api.attachment(docId, att.id).then((b) => {
+      if (stale) return;
       objectUrl = URL.createObjectURL(b);
       setUrl(objectUrl);
     }, () => {});
-    return () => { if (objectUrl) URL.revokeObjectURL(objectUrl); };
-  }, [docId, att.id, att.mime_type]);
+    return () => { stale = true; if (objectUrl) URL.revokeObjectURL(objectUrl); };
+  }, [visible, docId, att.id, att.mime_type]);
 
   async function open() {
-    const blob = await api.attachment(docId, att.id);
-    const u = URL.createObjectURL(blob);
-    window.open(u, '_blank');
+    try {
+      openBlob(await api.attachment(docId, att.id));
+    } catch { /* fichier indisponible : la miniature reste affichée */ }
   }
 
   return (
-    <div className="thumb" title={att.original_name}>
-      {url ? <img src={url} alt={att.original_name} /> : <span><Icon name="file" size={22} /><br />PDF</span>}
-      <button type="button" aria-label={`Ouvrir ${att.original_name}`} onClick={open}
-        style={{ inset: 0, width: '100%', height: '100%', background: 'transparent', borderRadius: 0, top: 0, right: 0 }} />
+    <div className="thumb" title={att.original_name} ref={ref}>
+      {url ? <img src={url} alt={att.original_name} decoding="async" />
+        : att.mime_type.startsWith('image/') ? <span className="skeleton fill" aria-hidden="true" />
+        : <span><Icon name="file" size={22} /><br />PDF</span>}
+      <button type="button" className="thumb-open" aria-label={`Ouvrir ${att.original_name}`} onClick={open} />
       {onRemove && <button type="button" aria-label="Retirer" onClick={onRemove}>×</button>}
     </div>
   );

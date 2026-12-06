@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import { api, type CustomValue, type DocInput, type DocType, type FieldType, type LineColumn, type Party } from '../api';
 import { useAuth } from '../auth';
-import { CustomFieldInputs, FIELD_TYPE_LABEL, fieldsFor, useFields } from '../fields';
+import { FIELD_TYPE_LABEL, fieldsFor, useFields } from '../fields';
+import { CustomFieldInputs } from '../FieldInputs';
 import { PAYMENT_METHODS, addDays, initials, money, today } from '../format';
 import { Icon } from '../icons';
 
@@ -15,7 +16,7 @@ interface Draft {
   vat: number; payment_method: string; notes: string; custom_values: Record<string, CustomValue>; rows: Row[];
 }
 
-const DRAFT_KEY = 'leukflow.invoice-draft';
+const draftKey = (companyId?: number) => `leukflow.invoice-draft.${companyId ?? 'x'}`;
 const uid = () => Math.random().toString(36).slice(2, 10).padEnd(8, '0');
 const newRow = (): Row => ({ key: uid(), description: '', quantity: '1', unit_price: '', values: {} });
 const num = (v: string) => Number(String(v).replace(/\s/g, '').replace(',', '.')) || 0;
@@ -28,9 +29,9 @@ function freshDraft(vat: number): Draft {
   };
 }
 
-function loadDraft(vat: number): Draft {
+function loadDraft(key: string, vat: number): Draft {
   try {
-    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    const d = JSON.parse(localStorage.getItem(key) || 'null');
     if (d?.rows?.length) return { ...freshDraft(vat), ...d };
   } catch { /* brouillon illisible : on repart de zéro */ }
   return freshDraft(vat);
@@ -44,7 +45,7 @@ export default function InvoiceBeta() {
   const cur = company?.currency || 'XOF';
   const columns = company?.line_columns || [];
   const docFields = fieldsFor(useFields(), 'sale');
-  const [draft, setDraft] = useState<Draft>(() => loadDraft(company?.default_vat ?? 18));
+  const [draft, setDraft] = useState<Draft>(() => loadDraft(draftKey(company?.id), company?.default_vat ?? 18));
   const [parties, setParties] = useState<Party[]>([]);
   const [editCols, setEditCols] = useState(false);
   const [error, setError] = useState('');
@@ -55,8 +56,8 @@ export default function InvoiceBeta() {
   useEffect(() => { api.parties('sale').then(setParties, () => {}); }, []);
   // Brouillon gardé dans le navigateur : rien n'est perdu en changeant de page.
   useEffect(() => {
-    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* stockage indisponible */ }
-  }, [draft]);
+    try { localStorage.setItem(draftKey(company?.id), JSON.stringify(draft)); } catch { /* stockage indisponible */ }
+  }, [draft, company?.id]);
   // Après l'ajout d'une ligne au clavier, le curseur va dans sa première case.
   useEffect(() => {
     if (!focusRow.current) return;
@@ -124,7 +125,7 @@ export default function InvoiceBeta() {
     setBusy(true);
     try {
       const saved = await api.createDocument(payload);
-      localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(draftKey(company?.id));
       navigate(`/app/pieces/${saved.id}`);
     } catch (e) {
       setError((e as Error).message);
@@ -173,7 +174,7 @@ export default function InvoiceBeta() {
             <h2 className="inv-title">{TITLES[draft.doc_type]}<span> de vente</span></h2>
             <div className="seg inv-type">
               {(['invoice', 'receipt', 'quote'] as DocType[]).map((t) => (
-                <button key={t} type="button" className={draft.doc_type === t ? 'on' : ''} onClick={() => set('doc_type', t)}>{TITLES[t]}</button>
+                <button aria-pressed={draft.doc_type === t} key={t} type="button" className={draft.doc_type === t ? 'on' : ''} onClick={() => set('doc_type', t)}>{TITLES[t]}</button>
               ))}
             </div>
           </div>
@@ -271,7 +272,7 @@ export default function InvoiceBeta() {
             <h3 className="inv-label">Paiement</h3>
             <div className="chips">
               {PAYMENT_METHODS.map((m) => (
-                <button type="button" key={m} className={`chip ${draft.payment_method === m ? 'on' : ''}`} onClick={() => set('payment_method', draft.payment_method === m ? '' : m)}>{m}</button>
+                <button aria-pressed={draft.payment_method === m} type="button" key={m} className={`chip ${draft.payment_method === m ? 'on' : ''}`} onClick={() => set('payment_method', draft.payment_method === m ? '' : m)}>{m}</button>
               ))}
             </div>
             {company?.invoice_footer

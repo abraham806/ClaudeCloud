@@ -20,7 +20,8 @@ export default function Variables() {
   const { user } = useAuth();
   const isOwner = user?.role === 'owner';
   const [fields, setFields] = useState<CustomField[] | null>(null);
-  const [editing, setEditing] = useState<{ id: number | null; data: FieldInput } | null>(null);
+  // `nonce` change à chaque ouverture : le formulaire repart de ses valeurs initiales.
+  const [editing, setEditing] = useState<{ id: number | null; data: FieldInput; nonce: number } | null>(null);
   const [error, setError] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -28,23 +29,33 @@ export default function Variables() {
 
   const open = (id: number | null, data: FieldInput) => {
     setError('');
-    setEditing({ id, data });
+    setEditing({ id, data, nonce: Date.now() });
     setTimeout(() => formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 0);
   };
 
   async function move(index: number, dir: -1 | 1) {
     if (!fields) return;
+    const before = fields;
     const next = [...fields];
     [next[index], next[index + dir]] = [next[index + dir], next[index]];
-    setFields(next);
-    setFields(await api.reorderFields(next.map((f) => f.id)));
+    setFields(next); // affichage immédiat, annulé si l'enregistrement échoue
+    try {
+      setFields(await api.reorderFields(next.map((f) => f.id)));
+    } catch (e) {
+      setFields(before);
+      setError((e as Error).message);
+    }
   }
 
   async function remove(f: CustomField) {
     if (!confirm(`Supprimer la variable « ${f.label} » ? Les valeurs déjà saisies sur vos pièces seront effacées.`)) return;
-    await api.deleteField(f.id);
-    setFields((x) => x?.filter((y) => y.id !== f.id) || null);
-    if (editing?.id === f.id) setEditing(null);
+    try {
+      await api.deleteField(f.id);
+      setFields((x) => x?.filter((y) => y.id !== f.id) || null);
+      if (editing?.id === f.id) setEditing(null);
+    } catch (e) {
+      setError((e as Error).message);
+    }
   }
 
   return (
@@ -126,6 +137,7 @@ export default function Variables() {
 
         {editing && (
           <FieldForm
+            key={editing.nonce}
             ref={formRef}
             initial={editing.data}
             isNew={editing.id === null}
@@ -152,7 +164,6 @@ function FieldForm({ initial, isNew, onCancel, onSave, ref }: {
   const [option, setOption] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  useEffect(() => { setData(initial); setError(''); }, [initial]);
   const set = <K extends keyof FieldInput>(k: K, v: FieldInput[K]) => setData((d) => ({ ...d, [k]: v }));
 
   const addOption = () => {
@@ -222,7 +233,7 @@ function FieldForm({ initial, isNew, onCancel, onSave, ref }: {
       <div className="field">S’applique aux
         <div className="seg">
           {(['all', 'sale', 'purchase'] as const).map((a) => (
-            <button key={a} type="button" className={data.applies_to === a ? 'on' : ''} onClick={() => set('applies_to', a)}>{APPLIES_LABEL[a]}</button>
+            <button aria-pressed={data.applies_to === a} key={a} type="button" className={data.applies_to === a ? 'on' : ''} onClick={() => set('applies_to', a)}>{APPLIES_LABEL[a]}</button>
           ))}
         </div>
       </div>

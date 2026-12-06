@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { api, DEMO } from './api';
 import { useAuth } from './auth';
 import { initials } from './format';
 import { Icon, type IconName } from './icons';
-import { ThemeSwitch, ThemeToggle } from './theme';
+import { ThemeSwitch, ThemeToggle } from './ThemeControls';
 import { LogoFull, LogoMark } from './logo';
-import { useGithubAutosave } from './demo/Sync';
+import { useGithubAutosave } from './demo/autosave';
+import { PageFallback } from './components';
 
 const NAV: { section?: string; to: string; label: string; icon: IconName; end?: boolean; badge?: 'missing' | 'beta' }[] = [
   { section: 'Général', to: '/app', label: 'Tableau de bord', icon: 'dashboard', end: true },
@@ -24,15 +25,30 @@ export default function Layout() {
   const { user, company, signOut } = useAuth();
   const location = useLocation();
   const [missing, setMissing] = useState(0);
-  const [sheet, setSheet] = useState(false);
-  const [drawer, setDrawer] = useState(false);
+  // Feuille d'actions et tiroir : ouverts pour une adresse donnée, donc fermés dès qu'on navigue.
+  const here = location.pathname + location.search;
+  const [sheetAt, setSheetAt] = useState<string | null>(null);
+  const [drawerAt, setDrawerAt] = useState<string | null>(null);
+  const sheet = sheetAt === here;
+  const drawer = drawerAt === here;
+  const setSheet = (open: boolean) => setSheetAt(open ? here : null);
+  const setDrawer = (open: boolean) => setDrawerAt(open ? here : null);
   const canWrite = user?.role !== 'accountant';
 
+  // Achats sans justificatif : une requête légère (un compteur), pas tout le calcul des statistiques.
   useEffect(() => {
-    api.stats().then((s) => setMissing(s.todo.missing_attachments), () => {});
+    let stale = false;
+    api.listDocuments({ kind: 'purchase', missing: true, limit: 1 }).then((r) => { if (!stale) setMissing(r.total); }, () => {});
+    return () => { stale = true; };
   }, [location.pathname]);
 
-  useEffect(() => { setSheet(false); setDrawer(false); }, [location.pathname, location.search]);
+  // Échap ferme le tiroir et la feuille d'actions.
+  useEffect(() => {
+    if (!sheet && !drawer) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setSheetAt(null); setDrawerAt(null); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [sheet, drawer]);
 
   return (
     <div className="shell">
@@ -91,7 +107,9 @@ export default function Layout() {
         <main className="main">
           {DEMO && <DemoBanner />}
           {/* Transition douce à chaque changement de page. */}
-          <div key={location.pathname} className="page-enter"><Outlet /></div>
+          <div key={location.pathname} className="page-enter">
+            <Suspense fallback={<PageFallback />}><Outlet /></Suspense>
+          </div>
         </main>
       </div>
 
@@ -107,7 +125,7 @@ export default function Layout() {
 
       {sheet && (
         <div className="sheet-backdrop" onClick={() => setSheet(false)}>
-          <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Nouvelle pièce">
+          <div className="sheet" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Nouvelle pièce">
             <div className="between" style={{ marginBottom: 4 }}>
               <h2>Nouvelle pièce</h2>
               <button className="btn ghost icon" onClick={() => setSheet(false)} aria-label="Fermer"><Icon name="x" /></button>

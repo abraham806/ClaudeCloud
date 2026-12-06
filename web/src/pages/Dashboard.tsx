@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { api, type CustomField, type Doc, type Stats } from '../api';
+import { api, type CustomField, type Doc } from '../api';
 import { packRows, resolveModules, type ModuleDef } from '../dashboard/modules';
 import { useFields } from '../fields';
 import { useAuth } from '../auth';
 import { StatusPill } from '../components';
 import { TYPE_LABEL, KIND_LABEL, initials, isoOf, money, monthShort, shortDate, signedMoney } from '../format';
 import { Icon } from '../icons';
-import { CountUp } from '../motion';
+import { CountUp } from '../MotionText';
+import { useAsync } from '../hooks';
 import { PRESETS, type Period } from '../period';
 
 const RANGES: { label: string; get: () => Period }[] = [
@@ -20,6 +21,12 @@ const RANGES: { label: string; get: () => Period }[] = [
   { label: 'Année', get: PRESETS[2].get },
 ];
 
+// Les 12 derniers mois (AAAA-MM), du plus ancien au mois en cours.
+function lastMonths() {
+  const d = new Date();
+  return Array.from({ length: 12 }, (_, i) => isoOf(new Date(d.getFullYear(), d.getMonth() - 11 + i, 1)).slice(0, 7));
+}
+
 // 12 derniers mois pour le graphique, quelle que soit la période choisie.
 const last12 = () => {
   const d = new Date();
@@ -31,10 +38,6 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const cur = company?.currency || 'XOF';
   const [range, setRange] = useState(0);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [year, setYear] = useState<Stats | null>(null);
-  const [recent, setRecent] = useState<Doc[]>([]);
-  const [error, setError] = useState('');
   const [over, setOver] = useState(false);
   const canWrite = user?.role !== 'accountant';
   const fields = useFields();
@@ -54,32 +57,36 @@ export default function Dashboard() {
   }, []);
   const periodLabel = RANGES[range].label === 'Mois' ? 'Ce mois-ci' : RANGES[range].label === 'Année' ? 'Cette année' : 'Ce trimestre';
 
-  useEffect(() => {
+  // Période choisie (une réponse dépassée par un nouveau choix est ignorée), 12 derniers mois et dernières pièces.
+  const { data: stats, error } = useAsync(() => {
     const p = RANGES[range].get();
-    api.stats(p.from, p.to).then(setStats, (e) => setError(e.message));
+    return api.stats(p.from, p.to);
   }, [range]);
-  useEffect(() => {
+  const { data: year } = useAsync(() => {
     const p = last12();
-    api.stats(p.from, p.to).then(setYear, () => {});
-    api.listDocuments({ limit: 8 }).then((r) => setRecent(r.items), () => {});
+    return api.stats(p.from, p.to);
   }, []);
+  const { data: recentPage } = useAsync(() => api.listDocuments({ limit: 8 }), []);
+  const recent: Doc[] = recentPage?.items || [];
+  const dropInput = useRef<HTMLInputElement>(null);
 
   const fmt = (v: number) => money(v, cur);
-  const months = (() => {
-    const d = new Date();
-    return Array.from({ length: 12 }, (_, i) => {
-      const m = isoOf(new Date(d.getFullYear(), d.getMonth() - 11 + i, 1)).slice(0, 7);
-      const row = year?.monthly.find((x) => x.month === m);
-      return { m, sales: row?.sales || 0, purchases: row?.purchases || 0 };
-    });
-  })();
+  const months = useMemo(() => lastMonths().map((m) => {
+    const row = year?.monthly.find((x) => x.month === m);
+    return { m, sales: row?.sales || 0, purchases: row?.purchases || 0 };
+  }), [year]);
   const max = Math.max(1, ...months.flatMap((m) => [m.sales, m.purchases]));
 
   const onDrop = (files: File[]) => {
     if (files.length) navigate('/app/pieces/nouvelle?kind=purchase', { state: { files } });
   };
 
+  // Modules qui affichent des données : squelette tant qu'elles ne sont pas arrivées (jamais un faux « tout va bien »).
+  const NEEDS: Record<string, boolean> = { quick: true, dropzone: true };
+  const ready = (id: string) => NEEDS[id] || (id === 'chart' ? !!year : id === 'recent' ? !!recentPage : !!stats);
+
   const render = (m: ModuleDef) => {
+    if (!ready(m.id)) return <SkeletonCard tall={m.id === 'chart' || m.id === 'recent'} wide={m.id === 'kpis'} />;
     switch (m.id) {
       case 'kpis': return (
         <section className="kpis">
@@ -273,6 +280,8 @@ export default function Dashboard() {
       case 'dropzone': return canWrite ? (
         <label
           className={`dropzone ${over ? 'over' : ''}`}
+          tabIndex={0}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dropInput.current?.click(); } }}
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
           onDragLeave={() => setOver(false)}
           onDrop={(e) => { e.preventDefault(); setOver(false); onDrop(Array.from(e.dataTransfer.files)); }}
@@ -280,7 +289,7 @@ export default function Dashboard() {
           <Icon name="upload" size={22} />
           <strong className="small">Déposez un justificatif</strong>
           <span className="xs muted">PDF ou photo : un nouvel achat est créé avec le fichier joint</span>
-          <input type="file" hidden multiple accept="application/pdf,image/*" onChange={(e) => onDrop(Array.from(e.target.files || []))} />
+          <input ref={dropInput} type="file" hidden multiple accept="application/pdf,image/*" onChange={(e) => onDrop(Array.from(e.target.files || []))} />
         </label>
       ) : null;
       default: return null;
@@ -296,7 +305,7 @@ export default function Dashboard() {
         </div>
         <div className="row">
           <div className="seg" role="group" aria-label="Période">
-            {RANGES.map((r, i) => <button key={r.label} className={range === i ? 'on' : ''} onClick={() => setRange(i)}>{r.label}</button>)}
+            {RANGES.map((r, i) => <button aria-pressed={range === i} key={r.label} className={range === i ? 'on' : ''} onClick={() => setRange(i)}>{r.label}</button>)}
           </div>
           {user?.role === 'owner' && <Link className="btn" to="/app/parametres#tableau-de-bord" title="Choisir les modules affichés"><Icon name="sliders" /><span className="hide-mobile">Personnaliser</span></Link>}
           {canWrite && <Link className="btn dark hide-mobile" to="/app/facture-beta"><Icon name="plus" />Nouvelle facture</Link>}
@@ -360,6 +369,16 @@ function Ranking({ title, sub, rows, empty, accent }: {
           <div className={`hbar ${accent ? 'accent' : ''}`}><div style={{ width: `${(r.value / top) * 100}%` }} /></div>
         </div>
       ))}
+    </div>
+  );
+}
+
+// Carte grise animée pendant le chargement d'un module.
+function SkeletonCard({ tall, wide }: { tall?: boolean; wide?: boolean }) {
+  return (
+    <div className={`card stack skeleton-card ${tall ? 'tall' : ''} ${wide ? 'wide' : ''}`} aria-hidden="true">
+      <span className="skeleton w40" /><span className="skeleton w25" />
+      <span className="skeleton" /><span className="skeleton w70" /><span className="skeleton w55" />
     </div>
   );
 }

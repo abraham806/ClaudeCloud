@@ -31,15 +31,14 @@ export default function ExportPage() {
 
   useEffect(() => {
     const p = { from: period.from, to: period.to, limit: 1 };
+    let stale = false;
     Promise.all([
-      api.listDocuments({ ...p, kind: 'purchase' }),
-      api.listDocuments({ ...p, kind: 'sale' }),
       api.listDocuments({ ...p, kind: 'purchase', missing: true }),
       api.stats(period.from, period.to),
-    ]).then(([pu, sa, mi, st]) => setCheck({
-      purchases: st.purchases.count, sales: st.sales.count, missing: mi.total,
-      total: pu.total + sa.total,
-    }), () => setCheck(null));
+    ]).then(([mi, st]) => {
+      if (!stale) setCheck({ purchases: st.purchases.count, sales: st.sales.count, missing: mi.total, total: st.purchases.count + st.sales.count });
+    }, () => { if (!stale) setCheck(null); });
+    return () => { stale = true; };
   }, [period]);
 
   const filename = `export-${format}-${period.from || 'debut'}_${period.to || 'fin'}.xlsx`;

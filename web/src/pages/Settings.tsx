@@ -5,7 +5,7 @@ import { api, DEMO, type Company, type Role, type User } from '../api';
 import { useAuth } from '../auth';
 import { CURRENCIES, initials } from '../format';
 import { Icon } from '../icons';
-import { ThemeSwitch } from '../theme';
+import { ThemeSwitch } from '../ThemeControls';
 import { DemoSyncCard } from '../demo/Sync';
 
 const ROLE_LABEL: Record<Role, string> = { owner: 'Propriétaire', member: 'Collaborateur', accountant: 'Comptable (lecture seule)' };
@@ -22,15 +22,18 @@ export default function Settings() {
   const [msg, setMsg] = useState<{ ok?: string; err?: string }>({});
   const set = (k: keyof Company) => (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value });
 
+  const [saving, setSaving] = useState(false);
   async function saveCompany(e: FormEvent) {
     e.preventDefault();
     setMsg({});
+    setSaving(true);
     try {
       setCompany(await api.updateCompany({ ...form, default_vat: Number(form.default_vat) }));
       setMsg({ ok: 'Paramètres enregistrés.' });
     } catch (err) {
       setMsg({ err: (err as Error).message });
     }
+    setSaving(false);
   }
 
   return (
@@ -63,9 +66,9 @@ export default function Settings() {
                 <textarea rows={3} value={form.invoice_footer || ''} onChange={set('invoice_footer')} />
               </label>
             </div>
-            {msg.ok && <p className="success">{msg.ok}</p>}
-            {msg.err && <p className="error">{msg.err}</p>}
-            {isOwner && <button className="btn dark" style={{ alignSelf: 'flex-start' }}>Enregistrer</button>}
+            {msg.ok && <p className="success" role="status">{msg.ok}</p>}
+            {msg.err && <p className="error" role="alert">{msg.err}</p>}
+            {isOwner && <button className="btn dark" style={{ alignSelf: 'flex-start' }} disabled={saving}>{saving ? 'Enregistrement…' : 'Enregistrer'}</button>}
           </fieldset>
         </form>
 
@@ -99,9 +102,11 @@ function Team({ isOwner, me }: { isOwner: boolean; me: User }) {
 
   useEffect(() => { api.users().then(setUsers, () => {}); }, []);
 
+  const [busy, setBusy] = useState(false);
   async function add(e: FormEvent) {
     e.preventDefault();
     setError('');
+    setBusy(true);
     try {
       const u = await api.addUser(form);
       setUsers((x) => [...x, u]);
@@ -110,6 +115,7 @@ function Team({ isOwner, me }: { isOwner: boolean; me: User }) {
     } catch (err) {
       setError((err as Error).message);
     }
+    setBusy(false);
   }
 
   return (
@@ -122,8 +128,12 @@ function Team({ isOwner, me }: { isOwner: boolean; me: User }) {
           {isOwner && u.role !== 'owner' && (
             <button className="btn ghost icon" aria-label={`Retirer ${u.name}`} onClick={async () => {
               if (!confirm(`Retirer l'accès de ${u.name} ?`)) return;
-              await api.deleteUser(u.id);
-              setUsers((x) => x.filter((y) => y.id !== u.id));
+              try {
+                await api.deleteUser(u.id);
+                setUsers((x) => x.filter((y) => y.id !== u.id));
+              } catch (err) {
+                setError((err as Error).message);
+              }
             }}><Icon name="trash" /></button>
           )}
         </div>
@@ -131,15 +141,15 @@ function Team({ isOwner, me }: { isOwner: boolean; me: User }) {
       {adding && (
         <form className="stack-sm" onSubmit={add} style={{ gap: 10, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
           <div className="seg">
-            <button type="button" className={form.role === 'accountant' ? 'on' : ''} onClick={() => setForm({ ...form, role: 'accountant' })}>Comptable</button>
-            <button type="button" className={form.role === 'member' ? 'on' : ''} onClick={() => setForm({ ...form, role: 'member' })}>Collaborateur</button>
+            <button aria-pressed={form.role === 'accountant'} type="button" className={form.role === 'accountant' ? 'on' : ''} onClick={() => setForm({ ...form, role: 'accountant' })}>Comptable</button>
+            <button aria-pressed={form.role === 'member'} type="button" className={form.role === 'member' ? 'on' : ''} onClick={() => setForm({ ...form, role: 'member' })}>Collaborateur</button>
           </div>
           <label className="field">Nom<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
           <label className="field">Email<input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
           <label className="field">Mot de passe provisoire<input type="text" required minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
           <span className="xs muted">{form.role === 'accountant' ? 'Le comptable consulte les pièces et télécharge les exports, sans rien modifier.' : 'Le collaborateur peut saisir et modifier les pièces.'}</span>
-          {error && <p className="error">{error}</p>}
-          <div className="row"><button type="button" className="btn grow" onClick={() => setAdding(false)}>Annuler</button><button className="btn dark grow">Créer l'accès</button></div>
+          {error && <p className="error" role="alert">{error}</p>}
+          <div className="row"><button type="button" className="btn grow" onClick={() => setAdding(false)}>Annuler</button><button className="btn dark grow" disabled={busy}>{busy ? 'Création…' : "Créer l'accès"}</button></div>
         </form>
       )}
     </section>
@@ -150,8 +160,11 @@ function Password() {
   const [cur, setCur] = useState('');
   const [next, setNext] = useState('');
   const [msg, setMsg] = useState<{ ok?: string; err?: string }>({});
+  const [busy, setBusy] = useState(false);
   async function submit(e: FormEvent) {
     e.preventDefault();
+    setMsg({});
+    setBusy(true);
     try {
       await api.changePassword(cur, next);
       setCur(''); setNext('');
@@ -159,15 +172,16 @@ function Password() {
     } catch (err) {
       setMsg({ err: (err as Error).message });
     }
+    setBusy(false);
   }
   return (
     <form className="card stack-sm" style={{ gap: 10 }} onSubmit={submit}>
       <h2>Mot de passe</h2>
       <label className="field">Actuel<input type="password" autoComplete="current-password" required value={cur} onChange={(e) => setCur(e.target.value)} /></label>
       <label className="field">Nouveau (8 caractères min.)<input type="password" autoComplete="new-password" required minLength={8} value={next} onChange={(e) => setNext(e.target.value)} /></label>
-      {msg.ok && <p className="success">{msg.ok}</p>}
-      {msg.err && <p className="error">{msg.err}</p>}
-      <button className="btn" style={{ alignSelf: 'flex-start' }}>Modifier</button>
+      {msg.ok && <p className="success" role="status">{msg.ok}</p>}
+      {msg.err && <p className="error" role="alert">{msg.err}</p>}
+      <button className="btn" style={{ alignSelf: 'flex-start' }} disabled={busy}>{busy ? 'Modification…' : 'Modifier'}</button>
     </form>
   );
 }

@@ -9,8 +9,8 @@ export default function Attachments() {
   const { company, user } = useAuth();
   const cur = company?.currency || 'XOF';
   const canWrite = user?.role !== 'accountant';
-  const [missing, setMissing] = useState<Doc[]>([]);
-  const [all, setAll] = useState<AttachmentRow[]>([]);
+  const [missing, setMissing] = useState<Doc[] | null>(null);
+  const [all, setAll] = useState<AttachmentRow[] | null>(null);
   const [error, setError] = useState('');
 
   const load = useCallback(() => {
@@ -40,9 +40,11 @@ export default function Attachments() {
       <section className="card flush">
         <div className="card-head">
           <h2>Achats sans justificatif</h2>
-          <span className={`pill ${missing.length ? 'late' : 'paid'}`}>{missing.length ? `${missing.length} à compléter` : 'Tout est en ordre'}</span>
+          {missing && <span className={`pill ${missing.length ? 'late' : 'paid'}`}>{missing.length ? `${missing.length} à compléter` : 'Tout est en ordre'}</span>}
         </div>
-        {missing.length === 0 ? (
+        {!missing ? (
+          <div className="stack-sm" style={{ padding: '8px 20px 20px' }} aria-hidden="true"><span className="skeleton" /><span className="skeleton w70" /></div>
+        ) : missing.length === 0 ? (
           <p className="empty">Chaque achat a son justificatif. Votre comptable vous remercie.</p>
         ) : (
           <div style={{ padding: '0 20px 8px' }}>
@@ -60,8 +62,9 @@ export default function Attachments() {
       </section>
 
       <section className="stack-sm" style={{ gap: 12 }}>
-        <h2>Tous les justificatifs <span className="muted small">({all.length})</span></h2>
-        {all.length === 0 ? <p className="small muted">Aucun fichier pour l'instant.</p> : (
+        <h2>Tous les justificatifs {all && <span className="muted small">({all.length})</span>}</h2>
+        {!all ? <div className="gallery" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className="thumb skeleton" />)}</div>
+          : all.length === 0 ? <p className="small muted">Aucun fichier pour l'instant.</p> : (
           <div className="gallery">
             {all.map((a) => (
               <div key={a.id} className="stack-sm" style={{ gap: 6 }}>

@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth';
 import { Icon, type IconName } from '../icons';
-import { ThemeToggle } from '../theme';
-import { SplitWords, useScrollProgress, useTilt } from '../motion';
+import { ThemeToggle } from '../ThemeControls';
+import { useScrollProgress, useTilt } from '../motion';
+import { SplitWords } from '../MotionText';
 import { LogoFull, LogoMark } from '../logo';
 import './landing.css';
 
@@ -37,6 +38,8 @@ const FAQ = [
   ['Mes données sont-elles en sécurité ?', 'Chaque entreprise ne voit que ses propres données. L’accès est protégé par mot de passe et vos justificatifs sont stockés avec vos pièces.'],
   ['Que se passe-t-il pour mes anciens carnets ?', 'Vous pouvez saisir vos anciennes pièces avec leur date d’origine et joindre la photo de chaque page ou ticket.'],
 ];
+
+const YEAR = new Date().getFullYear();
 
 const KPIS = [
   { l: 'Ventes TTC', v: '18 420 000 F', d: '+12 % ce mois', c: 'var(--green)' },
@@ -225,7 +228,7 @@ export default function Landing() {
       <footer className="lp-footer">
         <span className="brand" style={{ padding: 0, flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}><span className="hide-mobile"><LogoFull height={22} /></span><span className="show-mobile"><LogoMark size={30} /></span><span className="xs muted">Dakar, Sénégal</span></span>
         <span className="small muted">Contact : [EMAIL] · WhatsApp : [NUMÉRO]</span>
-        <span className="small muted">© {new Date().getFullYear()} LeukFlow</span>
+        <span className="small muted">© {YEAR} LeukFlow</span>
       </footer>
     </div>
   );

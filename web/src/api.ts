@@ -183,7 +183,7 @@ export const api = {
     for (const original of files) {
       const file = await compressImage(original);
       if (file.size > MAX_UPLOAD) {
-        throw new ApiError(`« ${file.name} » est trop lourd (4 Mo maximum). Réduisez le PDF ou prenez une photo.`, 413);
+        throw new ApiError(`« ${file.name} » est trop lourd (${MAX_UPLOAD_MB} Mo maximum). Réduisez le PDF ou prenez une photo.`, 413);
       }
       const form = new FormData();
       form.append('files', file);
@@ -211,7 +211,9 @@ export const api = {
     request<Blob>(`/reports/export${qs(params)}`),
 };
 
-const MAX_UPLOAD = 4 * 1024 * 1024;
+// Taille maximale d'un justificatif après compression (limite de l'hébergement).
+export const MAX_UPLOAD_MB = 4;
+const MAX_UPLOAD = MAX_UPLOAD_MB * 1024 * 1024;
 
 // Redimensionne les photos (2000 px max, JPEG) : plus léger à envoyer depuis un téléphone.
 export async function compressImage(file: File, maxSide = 2000, quality = 0.82): Promise<File> {
