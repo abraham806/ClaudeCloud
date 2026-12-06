@@ -1,6 +1,6 @@
 // Variables personnalisées : définies par chaque entreprise, renseignées sur ses pièces.
 
-const fail = (status, message) => Object.assign(new Error(message), { status });
+import { httpError as fail } from '../errors.js';
 
 export async function listFields(db, companyId) {
   return db.query('SELECT * FROM custom_fields WHERE company_id = $1 ORDER BY position, id', [companyId]);
@@ -50,12 +50,13 @@ export async function deleteField(db, companyId, id) {
   });
 }
 
+// Nouvel ordre des variables, en une requête.
 export async function reorderFields(db, companyId, ids) {
-  await db.tx(async (q) => {
-    for (const [i, id] of ids.entries()) {
-      await q.run('UPDATE custom_fields SET position = $1 WHERE id = $2 AND company_id = $3', [i, id, companyId]);
-    }
-  });
+  await db.run(
+    `UPDATE custom_fields f SET position = x.ord - 1
+     FROM unnest($1::int[]) WITH ORDINALITY AS x(id, ord) WHERE f.id = x.id AND f.company_id = $2`,
+    [ids, companyId],
+  );
   return listFields(db, companyId);
 }
 
@@ -102,7 +103,9 @@ function cleanValues(fields, raw = {}) {
       if (!Number.isFinite(n)) errors.push(`« ${f.label} » doit être un nombre`);
       else out[key] = n;
     } else if (f.field_type === 'date') {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v))) errors.push(`« ${f.label} » : date attendue au format AAAA-MM-JJ`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v)) || Number.isNaN(Date.parse(`${v}T00:00:00Z`)) || new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) !== String(v)) {
+        errors.push(`« ${f.label} » : date attendue au format AAAA-MM-JJ`);
+      }
       else out[key] = String(v);
     } else if (f.field_type === 'select') {
       if (!f.options.includes(String(v))) errors.push(`« ${f.label} » : choix non valide`);

@@ -3,7 +3,7 @@ import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import { config } from './config.js';
-import { requireAuth } from './auth.js';
+import { createRequireAuth } from './auth.js';
 import { authRoutes } from './routes/auth.js';
 import { companyRoutes } from './routes/company.js';
 import { documentRoutes } from './routes/documents.js';
@@ -17,7 +17,8 @@ export function createApp(db, storage) {
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
-  app.use('/api/auth', authRoutes(db));
+  const requireAuth = createRequireAuth(db);
+  app.use('/api/auth', authRoutes(db, requireAuth));
   app.use('/api/company', requireAuth, companyRoutes(db));
   app.use('/api/documents', requireAuth, documentRoutes(db, storage));
   app.use('/api/reports', requireAuth, reportRoutes(db));

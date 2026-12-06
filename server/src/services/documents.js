@@ -3,7 +3,7 @@ import { cleanCustomValues, cleanLineValues, describeCustomValues, listFields } 
 
 const PREFIXES = { 'sale:invoice': 'FAC', 'sale:receipt': 'REC', 'sale:quote': 'DEV' };
 
-const todayIso = () => new Date().toISOString().slice(0, 10);
+export const todayIso = () => new Date().toISOString().slice(0, 10);
 
 async function nextNumber(q, companyId, prefix, date) {
   const year = Number(date.slice(0, 4));
@@ -42,27 +42,46 @@ function serializeDocument(doc, lines, attachments, fields) {
   };
 }
 
+// Lignes de la pièce, écrites en une seule requête.
 async function writeLines(q, documentId, lines) {
   await q.run('DELETE FROM document_lines WHERE document_id = $1', [documentId]);
-  for (const [i, l] of lines.entries()) {
-    await q.run(
-      `INSERT INTO document_lines (document_id, position, description, quantity, unit_price, vat_rate, total_ht, total_tva,
-         custom_values)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, CAST(CAST($9 AS text) AS jsonb))`,
-      [documentId, i, l.description, l.quantity, l.unit_price, l.vat_rate, l.total_ht, l.total_tva,
-        JSON.stringify(l.custom_values || {})],
-    );
-  }
+  if (!lines.length) return;
+  await q.run(
+    `INSERT INTO document_lines (document_id, position, description, quantity, unit_price, vat_rate, total_ht, total_tva, custom_values)
+     SELECT $1, x.position, x.description, x.quantity, x.unit_price, x.vat_rate, x.total_ht, x.total_tva, COALESCE(x.custom_values, '{}')
+     FROM jsonb_to_recordset(CAST(CAST($2 AS text) AS jsonb)) AS x(position int, description text, quantity double precision,
+       unit_price bigint, vat_rate double precision, total_ht bigint, total_tva bigint, custom_values jsonb)`,
+    [documentId, JSON.stringify(lines.map((l, i) => ({
+      position: i, description: l.description, quantity: l.quantity, unit_price: l.unit_price, vat_rate: l.vat_rate,
+      total_ht: l.total_ht, total_tva: l.total_tva, custom_values: l.custom_values || {},
+    })))],
+  );
 }
 
-const prepare = (input) => computeTotals(input.lines.map((l) => ({ ...l, unit_price: toCents(l.unit_price) })));
+// Valeurs prêtes à écrire (création comme modification) : totaux, variables et lignes vérifiées.
+async function buildRow(q, companyId, input) {
+  const totals = computeTotals(input.lines.map((l) => ({ ...l, unit_price: toCents(l.unit_price) })));
+  return {
+    params: {
+      ...nullify(input),
+      custom_values: JSON.stringify(await cleanCustomValues(q, companyId, input.kind, input.custom_values)),
+      total_ht: totals.total_ht,
+      total_tva: totals.total_tva,
+      total_ttc: totals.total_ttc,
+    },
+    lines: await cleanLineValues(q, companyId, totals.lines),
+  };
+}
+
+// Les ventes sont numérotées automatiquement ; pour les achats on garde le n° du fournisseur.
+async function autoNumber(q, companyId, input) {
+  const prefix = PREFIXES[`${input.kind}:${input.doc_type}`];
+  return prefix ? nextNumber(q, companyId, prefix, input.date) : null;
+}
 
 export async function createDocument(db, user, input) {
   const id = await db.tx(async (q) => {
-    const totals = prepare(input);
-    const prefix = PREFIXES[`${input.kind}:${input.doc_type}`];
-    // Les ventes sont numérotées automatiquement ; pour les achats on garde le n° du fournisseur.
-    const number = input.number || (prefix ? await nextNumber(q, user.company_id, prefix, input.date) : null);
+    const { params, lines } = await buildRow(q, user.company_id, input);
     const row = await q.one(
       `INSERT INTO documents (company_id, kind, doc_type, number, date, due_date, party_name, party_address,
          party_tax_id, category, payment_method, status, notes, total_ht, total_tva, total_ttc, created_by, custom_values)
@@ -71,17 +90,13 @@ export async function createDocument(db, user, input) {
          CAST(CAST(@custom_values AS text) AS jsonb))
        RETURNING id`,
       {
-        ...nullify(input),
-        number,
+        ...params,
+        number: input.number || (await autoNumber(q, user.company_id, input)),
         company_id: user.company_id,
         created_by: user.id,
-        custom_values: JSON.stringify(await cleanCustomValues(q, user.company_id, input.kind, input.custom_values)),
-        total_ht: totals.total_ht,
-        total_tva: totals.total_tva,
-        total_ttc: totals.total_ttc,
       },
     );
-    await writeLines(q, row.id, await cleanLineValues(q, user.company_id, totals.lines));
+    await writeLines(q, row.id, lines);
     return row.id;
   });
   return getDocument(db, user.company_id, id);
@@ -89,27 +104,21 @@ export async function createDocument(db, user, input) {
 
 export async function updateDocument(db, user, id, input) {
   const found = await db.tx(async (q) => {
-    const existing = await q.one('SELECT number FROM documents WHERE id = $1 AND company_id = $2', [id, user.company_id]);
+    const existing = await q.one('SELECT number, kind, doc_type FROM documents WHERE id = $1 AND company_id = $2', [id, user.company_id]);
     if (!existing) return false;
-    const totals = prepare(input);
+    const { params, lines } = await buildRow(q, user.company_id, input);
+    // Changement de type (devis → facture, achat → vente…) : l'ancien numéro ne convient plus.
+    const retyped = existing.kind !== input.kind || existing.doc_type !== input.doc_type;
+    const number = input.number || (retyped ? await autoNumber(q, user.company_id, input) : existing.number);
     await q.run(
       `UPDATE documents SET kind=@kind, doc_type=@doc_type, number=@number, date=@date, due_date=@due_date,
          party_name=@party_name, party_address=@party_address, party_tax_id=@party_tax_id, category=@category,
          payment_method=@payment_method, status=@status, notes=@notes, total_ht=@total_ht, total_tva=@total_tva,
          total_ttc=@total_ttc, custom_values=CAST(CAST(@custom_values AS text) AS jsonb), updated_at=now()
        WHERE id=@id AND company_id=@company_id`,
-      {
-        ...nullify(input),
-        number: input.number || existing.number,
-        custom_values: JSON.stringify(await cleanCustomValues(q, user.company_id, input.kind, input.custom_values)),
-        id,
-        company_id: user.company_id,
-        total_ht: totals.total_ht,
-        total_tva: totals.total_tva,
-        total_ttc: totals.total_ttc,
-      },
+      { ...params, number, id, company_id: user.company_id },
     );
-    await writeLines(q, id, await cleanLineValues(q, user.company_id, totals.lines));
+    await writeLines(q, id, lines);
     return true;
   });
   return found ? getDocument(db, user.company_id, id) : null;
@@ -180,14 +189,58 @@ export async function documentsForExport(db, companyId, { from, to, kind } = {})
   return docs.map((d) => serializeDocument(d, byDoc.get(d.id) || [], undefined, fields));
 }
 
-// Supprime la pièce ; renvoie les fichiers à effacer du stockage (ou null si introuvable).
-export async function deleteDocument(db, companyId, id) {
-  const attachments = await db.query(
-    'SELECT stored_name FROM attachments WHERE document_id = $1 AND company_id = $2',
-    [id, companyId],
+// Supprime des pièces en une requête ; renvoie leur nombre et les fichiers à effacer du stockage.
+// (Le SELECT des justificatifs voit l'état d'avant suppression : rien ne peut s'intercaler.)
+export async function deleteDocuments(db, companyId, ids) {
+  const row = await db.one(
+    `WITH del AS (DELETE FROM documents WHERE company_id = $1 AND id = ANY($2::int[]) RETURNING id)
+     SELECT (SELECT COUNT(*) FROM del) AS count,
+       COALESCE((SELECT array_agg(a.stored_name) FROM attachments a WHERE a.document_id IN (SELECT id FROM del)), '{}') AS files`,
+    [companyId, ids],
   );
-  const { count } = await db.run('DELETE FROM documents WHERE id = $1 AND company_id = $2', [id, companyId]);
-  return count ? attachments.map((a) => a.stored_name) : null;
+  return { count: Number(row.count), files: row.files || [] };
+}
+
+// Une seule pièce : fichiers à effacer, ou null si introuvable.
+export async function deleteDocument(db, companyId, id) {
+  const { count, files } = await deleteDocuments(db, companyId, [id]);
+  return count ? files : null;
+}
+
+// Actions groupées de la liste : payé / non payé, catégorie, suppression.
+export async function bulkUpdate(db, companyId, { ids, action, category }) {
+  if (action === 'paid' || action === 'unpaid') return { count: await setStatus(db, companyId, ids, action), files: [] };
+  if (action === 'category') return { count: await setCategory(db, companyId, ids, category), files: [] };
+  return deleteDocuments(db, companyId, ids);
+}
+
+// --- Justificatifs -----------------------------------------------------------------
+
+export const ALLOWED_MIME = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']);
+
+export async function documentExists(db, companyId, id) {
+  return Boolean(await db.one('SELECT 1 FROM documents WHERE id = $1 AND company_id = $2', [id, companyId]));
+}
+
+export function findAttachment(db, companyId, documentId, attachmentId) {
+  return db.one('SELECT * FROM attachments WHERE id = $1 AND document_id = $2 AND company_id = $3', [attachmentId, documentId, companyId]);
+}
+
+// Enregistre les justificatifs déjà stockés, tous ensemble (tout ou rien).
+export async function addAttachments(db, companyId, documentId, files) {
+  await db.tx(async (q) => {
+    for (const f of files) {
+      await q.run(
+        'INSERT INTO attachments (company_id, document_id, stored_name, original_name, mime_type, size) VALUES ($1, $2, $3, $4, $5, $6)',
+        [companyId, documentId, f.stored, f.name, f.type, f.size],
+      );
+    }
+  });
+  return (await getDocument(db, companyId, documentId)).attachments;
+}
+
+export async function deleteAttachment(db, attachmentId) {
+  await db.run('DELETE FROM attachments WHERE id = $1', [attachmentId]);
 }
 
 export async function setStatus(db, companyId, ids, status) {
@@ -220,20 +273,18 @@ export async function convertQuote(db, user, id) {
   });
 }
 
-// Clients et fournisseurs, déduits des pièces saisies.
+// Clients et fournisseurs, déduits des pièces saisies (adresse et NINEA : les plus récents renseignés).
 export async function listParties(db, companyId, kind) {
   const rows = await db.query(
     `SELECT party_name AS name, kind,
-       (SELECT d2.party_address FROM documents d2 WHERE d2.company_id = d.company_id AND d2.party_name = d.party_name
-          AND d2.party_address IS NOT NULL AND d2.party_address != '' ORDER BY d2.date DESC LIMIT 1) AS address,
-       (SELECT d2.party_tax_id FROM documents d2 WHERE d2.company_id = d.company_id AND d2.party_name = d.party_name
-          AND d2.party_tax_id IS NOT NULL AND d2.party_tax_id != '' ORDER BY d2.date DESC LIMIT 1) AS tax_id,
+       (array_agg(party_address ORDER BY date DESC) FILTER (WHERE party_address IS NOT NULL AND party_address <> ''))[1] AS address,
+       (array_agg(party_tax_id ORDER BY date DESC) FILTER (WHERE party_tax_id IS NOT NULL AND party_tax_id <> ''))[1] AS tax_id,
        COUNT(*) AS count,
        SUM(CASE WHEN doc_type != 'quote' THEN total_ttc ELSE 0 END) AS total,
        SUM(CASE WHEN status = 'unpaid' AND doc_type != 'quote' THEN total_ttc ELSE 0 END) AS unpaid,
        MAX(date) AS last_date
-     FROM documents d WHERE company_id = @companyId ${kind ? 'AND kind = @kind' : ''}
-     GROUP BY company_id, party_name, kind ORDER BY last_date DESC`,
+     FROM documents WHERE company_id = @companyId ${kind ? 'AND kind = @kind' : ''}
+     GROUP BY party_name, kind ORDER BY last_date DESC`,
     { companyId, kind },
   );
   return rows.map((r) => ({ ...r, total: fromCents(r.total), unpaid: fromCents(r.unpaid) }));

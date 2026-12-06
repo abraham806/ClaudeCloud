@@ -117,6 +117,13 @@ ALTER TABLE document_lines ADD COLUMN IF NOT EXISTS custom_values JSONB NOT NULL
 -- Tableau de bord personnalisé : modules affichés, leur ordre et leurs réglages.
 ALTER TABLE companies ADD COLUMN IF NOT EXISTS dashboard JSONB;
 
+-- Index des requêtes fréquentes (liste, filtres, statistiques, tiers, justificatifs).
+CREATE INDEX IF NOT EXISTS idx_documents_company_kind_date ON documents(company_id, kind, date);
+CREATE INDEX IF NOT EXISTS idx_documents_company_party ON documents(company_id, party_name);
+CREATE INDEX IF NOT EXISTS idx_documents_unpaid ON documents(company_id, due_date) WHERE status = 'unpaid';
+CREATE INDEX IF NOT EXISTS idx_attachments_company ON attachments(company_id);
+CREATE INDEX IF NOT EXISTS idx_exports_company ON exports(company_id, id DESC);
+
 -- Compteurs de numérotation (FAC-2026-0001...) par entreprise et par année.
 CREATE TABLE IF NOT EXISTS sequences (
   company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,

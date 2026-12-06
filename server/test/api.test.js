@@ -371,3 +371,49 @@ test('tableau de bord : modules personnalisés et statistiques supplémentaires'
   assert.deepEqual(saved.body.dashboard, config);
   assert.equal((await request(app).put('/api/company/dashboard').set(h).send({ modules: [{ id: 'DROP TABLE', visible: true }] })).status, 400);
 });
+
+test('robustesse : accès révoqué, doublons, dates, bornes, renumérotation, justificatifs', async () => {
+  const reg = await request(app).post('/api/auth/register').send({
+    name: 'Khady', email: 'khady@example.com', password: 'motdepasse', company_name: 'Atelier Khady',
+  });
+  const h = { Authorization: `Bearer ${reg.body.token}` };
+
+  // Un collaborateur supprimé perd l'accès immédiatement, même avec un jeton encore valide.
+  const m = await request(app).post('/api/users').set(h).send({ name: 'Ali', email: 'ali@example.com', password: 'motdepasse', role: 'member' });
+  const login = await request(app).post('/api/auth/login').send({ email: 'ali@example.com', password: 'motdepasse' });
+  const hm = { Authorization: `Bearer ${login.body.token}` };
+  assert.equal((await request(app).get('/api/documents').set(hm)).status, 200);
+  assert.equal((await request(app).delete(`/api/users/${m.body.id}`).set(h)).status, 204);
+  assert.equal((await request(app).get('/api/documents').set(hm)).status, 401);
+
+  // Inscriptions simultanées avec le même email : une seule réussit, les autres reçoivent 409.
+  const same = { name: 'X', email: 'meme@example.com', password: 'motdepasse', company_name: 'X' };
+  const codes = (await Promise.all([1, 2, 3].map(() => request(app).post('/api/auth/register').send(same)))).map((r) => r.status).sort();
+  assert.deepEqual(codes, [201, 409, 409]);
+
+  // Dates impossibles refusées ; filtres de liste invalides ignorés au lieu d'une erreur 500.
+  const base = { kind: 'sale', doc_type: 'quote', date: '2026-02-28', party_name: 'Client', lines: [{ description: 'A', quantity: 1, unit_price: 100, vat_rate: 0 }] };
+  assert.equal((await request(app).post('/api/documents').set(h).send({ ...base, date: '2026-02-31' })).status, 400);
+  assert.equal((await request(app).get('/api/reports/stats?from=2026-13-45&to=2026-01-31').set(h)).status, 400);
+  assert.equal((await request(app).get('/api/documents?limit=-5&kind=a&kind=b').set(h)).status, 200);
+  assert.equal((await request(app).get('/api/documents/99999999999').set(h)).status, 404);
+  assert.equal((await request(app).post('/api/documents').set(h).send({ ...base, lines: [{ description: 'A', quantity: 1e9, unit_price: 1e11 }] })).status, 400);
+  assert.equal((await request(app).get('/api/reports/export?format=inconnu').set(h)).status, 400);
+
+  // Un devis transformé en facture par modification reçoit un numéro de facture.
+  const quote = await request(app).post('/api/documents').set(h).send(base);
+  assert.match(quote.body.number, /^DEV-/);
+  const edited = await request(app).put(`/api/documents/${quote.body.id}`).set(h).send({ ...base, doc_type: 'invoice', status: 'unpaid' });
+  assert.match(edited.body.number, /^FAC-/);
+
+  // Justificatif servi sans interprétation possible ; suppression groupée avec ses fichiers.
+  const up = await request(app).post(`/api/documents/${quote.body.id}/attachments`).set(h)
+    .attach('files', Buffer.from('%PDF-1.4 test'), { filename: 'ticket.pdf', contentType: 'application/pdf' });
+  assert.equal(up.status, 201);
+  const file = await request(app).get(`/api/documents/${quote.body.id}/attachments/${up.body[0].id}`).set(h);
+  assert.equal(file.headers['x-content-type-options'], 'nosniff');
+  const other = await request(app).post('/api/documents').set(h).send(base);
+  const bulk = await request(app).post('/api/documents/bulk').set(h).send({ ids: [quote.body.id, other.body.id], action: 'delete' });
+  assert.equal(bulk.body.count, 2);
+  assert.equal((await request(app).get(`/api/documents/${quote.body.id}`).set(h)).status, 404);
+});

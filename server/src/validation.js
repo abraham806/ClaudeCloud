@@ -1,7 +1,13 @@
 import { z } from 'zod';
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date attendue au format AAAA-MM-JJ');
+import { EXPORT_FORMATS } from './services/excel.js';
+
+// Vraie date du calendrier (refuse 2026-02-31) au format AAAA-MM-JJ.
+const isoDate = z.iso.date({ error: 'Date attendue au format AAAA-MM-JJ' });
 const optionalText = z.string().trim().max(500).optional().nullable();
+// Identifiant de ligne en base (entier Postgres).
+export const MAX_ID = 2_147_483_647;
+const dbId = z.number().int().positive().max(MAX_ID);
 
 export const registerSchema = z.object({
   name: z.string().trim().min(1, 'Nom requis').max(120),
@@ -20,7 +26,7 @@ export const companySchema = z.object({
   name: z.string().trim().min(1).max(200),
   address: optionalText,
   phone: optionalText,
-  email: optionalText,
+  email: z.union([z.literal(''), z.email('Email de l’entreprise invalide')]).optional().nullable(),
   tax_id: optionalText,
   rccm: optionalText,
   currency: z.string().trim().length(3).toUpperCase(),
@@ -31,8 +37,8 @@ export const companySchema = z.object({
 
 export const lineSchema = z.object({
   description: z.string().trim().min(1, 'Désignation requise').max(500),
-  quantity: z.coerce.number().positive('Quantité > 0'),
-  unit_price: z.coerce.number().min(0, 'Prix unitaire ≥ 0'),
+  quantity: z.coerce.number().positive('Quantité > 0').max(1e9, 'Quantité trop grande'),
+  unit_price: z.coerce.number().min(0, 'Prix unitaire ≥ 0').max(1e11, 'Prix unitaire trop grand'),
   vat_rate: z.coerce.number().min(0).max(100).default(0),
   custom_values: z.record(z.string(), z.unknown()).optional().default({}),
 });
@@ -54,6 +60,8 @@ export const documentSchema = z.object({
   lines: z.array(lineSchema).min(1, 'Au moins une ligne est requise').max(200),
 }).refine((d) => !(d.kind === 'purchase' && d.doc_type === 'quote'), {
   message: 'Un devis est forcément une vente',
+}).refine((d) => d.lines.reduce((s, l) => s + l.quantity * l.unit_price, 0) < 1e13, {
+  message: 'Montant total trop élevé',
 });
 
 export const FIELD_TYPES = ['text', 'number', 'date', 'select', 'checkbox'];
@@ -87,16 +95,16 @@ export const dashboardSchema = z.object({
   modules: z.array(z.object({ id: z.string().regex(/^[a-z_]{2,40}$/), visible: z.boolean() })).max(60),
   options: z.object({
     goal_amount: z.coerce.number().min(0).max(1e13).optional().nullable(),
-    field_id: z.coerce.number().int().positive().optional().nullable(),
+    field_id: z.coerce.number().int().positive().max(MAX_ID).optional().nullable(),
   }).optional().default({}),
 });
 
-export const fieldOrderSchema = z.object({ ids: z.array(z.number().int().positive()).max(200) });
+export const fieldOrderSchema = z.object({ ids: z.array(dbId).max(200) });
 
 export const statusSchema = z.object({ status: z.enum(['paid', 'unpaid']) });
 
 export const bulkSchema = z.object({
-  ids: z.array(z.number().int().positive()).min(1).max(500),
+  ids: z.array(dbId).min(1).max(500),
   action: z.enum(['paid', 'unpaid', 'category', 'delete']),
   category: z.string().trim().max(500).optional(),
 });
@@ -118,6 +126,29 @@ export const periodSchema = z.object({
   to: z.union([isoDate, z.literal('')]).optional().transform((v) => v || undefined),
   kind: z.enum(['purchase', 'sale']).optional(),
 });
+
+// Filtres de la liste des pièces (paramètres d'URL) : valeurs inconnues ignorées, pagination bornée.
+const flag = z.literal('1').optional().catch(undefined).transform(Boolean);
+export const listQuerySchema = z.object({
+  from: isoDate.optional().catch(undefined),
+  to: isoDate.optional().catch(undefined),
+  kind: z.enum(['purchase', 'sale']).optional().catch(undefined),
+  status: z.enum(['paid', 'unpaid']).optional().catch(undefined),
+  doc_type: z.enum(['invoice', 'receipt', 'quote']).optional().catch(undefined),
+  q: z.string().trim().max(200).optional().catch(undefined).transform((v) => v || undefined),
+  party: z.string().max(200).optional().catch(undefined).transform((v) => v || undefined),
+  missing: flag,
+  overdue: flag,
+  limit: z.coerce.number().int().min(1).max(200).catch(50),
+  offset: z.coerce.number().int().min(0).max(10_000_000).catch(0),
+});
+
+export const exportSchema = periodSchema.extend({
+  format: z.enum(Object.keys(EXPORT_FORMATS)).default('standard'),
+});
+
+// Paramètre d'URL « :id » numérique et dans les bornes d'un entier Postgres.
+export const isDbId = (value) => /^\d{1,10}$/.test(value) && Number(value) <= MAX_ID;
 
 export function parse(schema, data) {
   const result = schema.safeParse(data);
