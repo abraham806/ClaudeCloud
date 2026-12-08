@@ -1,0 +1,1 @@
+import{D as e}from"./index-Biiu3DTP.js";var t=new Date().getFullYear(),n=[{label:`Ce mois`,get:()=>e(0)},{label:`Mois dernier`,get:()=>e(-1)},{label:`Cette année`,get:()=>({from:`${t}-01-01`,to:`${t}-12-31`})},{label:`Tout`,get:()=>({from:``,to:``})}];export{n as t};
