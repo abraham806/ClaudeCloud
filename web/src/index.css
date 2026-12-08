@@ -664,3 +664,10 @@ select.inv-in { cursor: pointer; }
 .mitem-btn { background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; font: inherit; color: inherit; width: 100%; cursor: pointer; }
 /* Rangée de puces défilant horizontalement */
 .scroll-x { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+
+/* Plus d'air entre le grand titre d'une page et son contenu (onglets, filtres, cartes) */
+.page-head { margin-bottom: 14px; }
+@media (max-width: 860px) { .page-head { margin-bottom: 8px; } }
+/* Le conteneur de transition de page garde l'espacement entre les blocs de la page. */
+.page-enter { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+@media (max-width: 860px) { .page-enter { gap: 16px; } }
