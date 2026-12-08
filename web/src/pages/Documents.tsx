@@ -55,6 +55,8 @@ export default function Documents({ kind }: { kind?: Kind }) {
   const cur = company?.currency || 'XOF';
   const canWrite = user?.role !== 'accountant';
   const tabs = TABS[kind || 'all'];
+  // Onglet Achats : tableau allégé, sans les colonnes Catégorie et Justificatif.
+  const showExtra = kind !== 'purchase';
   const initialTab = params.get('overdue') ? 'overdue' : params.get('missing') ? 'missing' : 'all';
 
   const [tab, setTab] = useState(initialTab);
@@ -190,7 +192,7 @@ export default function Documents({ kind }: { kind?: Kind }) {
                 <tr>
                   {canWrite && <th style={{ width: 20 }}><input type="checkbox" aria-label="Tout sélectionner" checked={allChecked}
                     onChange={() => setSelected(allChecked ? new Set() : new Set(data?.items.map((d) => d.id)))} /></th>}
-                  <th>Date</th>{!kind && <th>Type</th>}<th>{partyLabel}</th><th>N°</th><th>Catégorie</th><th>Justif.</th><th>Statut</th>
+                  <th>Date</th>{!kind && <th>Type</th>}<th>{partyLabel}</th><th>N°</th>{showExtra && <><th>Catégorie</th><th>Justif.</th></>}<th>Statut</th>
                   {!focus && <><th className="r">HT</th><th className="r">TVA</th></>}<th className="r">TTC</th>
                 </tr>
               </thead>
@@ -204,15 +206,17 @@ export default function Documents({ kind }: { kind?: Kind }) {
                     {!kind && <td className="muted">{KIND_LABEL[d.kind]}</td>}
                     <td style={{ fontWeight: 500 }}>{d.party_name}</td>
                     <td className="num muted">{d.number || '—'} <span className="xs">{TYPE_LABEL[d.doc_type]}</span></td>
-                    <td>{d.category ? <span className="pill soft">{d.category}</span> : ''}</td>
-                    <td className="muted">{d.attachment_count ? <Icon name="clip" /> : d.doc_type === 'quote' ? '' : '—'}</td>
+                    {showExtra && <>
+                      <td>{d.category ? <span className="pill soft">{d.category}</span> : ''}</td>
+                      <td className="muted">{d.attachment_count ? <Icon name="clip" /> : d.doc_type === 'quote' ? '' : '—'}</td>
+                    </>}
                     <td><StatusPill doc={d} /></td>
                     {!focus && <><td className="r num muted">{money(d.total_ht, cur)}</td>
                     <td className="r num muted">{money(d.total_tva, cur)}</td></>}
                     <td className="r num strong">{money(d.total_ttc, cur)}</td>
                   </tr>
                 ))}
-                {!data && loading && <SkeletonRows cols={8} />}
+                {!data && loading && <SkeletonRows cols={showExtra ? 8 : 6} />}
                 {data && data.items.length === 0 && <tr><td colSpan={11} className="empty"><EmptyList filtered={filtered} kind={kind} canWrite={canWrite} /></td></tr>}
               </tbody>
             </table>
