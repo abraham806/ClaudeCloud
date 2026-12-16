@@ -124,7 +124,7 @@ export function MouvementForm({ kind, action, articles, dossiers = [], postes = 
             <legend className="label mb-1.5">Motif</legend>
             <div className="flex flex-wrap gap-2">
               {MOTIFS.map((m) => (
-                <label key={m.v} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-line bg-white px-3.5 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
+                <label key={m.v} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[4px] border border-line bg-white px-3.5 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
                   <input type="radio" name="motif" value={m.v} defaultChecked={(v.motif ?? "production") === m.v} className="accent-ink" />
                   {m.l}
                 </label>
@@ -142,7 +142,7 @@ export function MouvementForm({ kind, action, articles, dossiers = [], postes = 
       </div>
 
       {state?.error ? (
-        <p role="alert" className="rounded-xl bg-crit-bg px-4 py-3 text-sm font-semibold text-crit">
+        <p role="alert" className="rounded-[4px] bg-crit-bg px-4 py-3 text-sm font-medium text-crit">
           {state.error}
         </p>
       ) : null}

@@ -19,7 +19,7 @@ export function ComptageForm({ action, id, name, emplacement, feuillesParRame, u
     <form action={formAction} className="flex flex-wrap items-end gap-4 border-t border-line-2 py-4">
       <input type="hidden" name="id" value={id} />
       <div className="flex min-w-56 flex-1 flex-col gap-1">
-        <span className="font-semibold">{name}</span>
+        <span className="font-medium">{name}</span>
         <span className="text-sm text-muted">{emplacement ?? "Emplacement non renseigné"}</span>
       </div>
       <QtyInput name="compte" label="Quantité comptée" feuillesParRame={feuillesParRame} unitLabel={unitLabel} />

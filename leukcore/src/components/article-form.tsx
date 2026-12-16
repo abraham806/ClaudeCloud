@@ -199,16 +199,16 @@ export function ArticleForm({ action, initial, emplacements, fournisseurs, submi
         <span className="text-sm text-muted">Le délai sert à calculer la date « commander avant ».</span>
       </fieldset>
 
-      <label className="flex items-start gap-3 rounded-xl border border-line p-4 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
+      <label className="flex items-start gap-3 rounded-[4px] border border-line p-4 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
         <input type="checkbox" name="validationAuto" defaultChecked={v ? v.validationAuto === "on" : !!initial.validationAuto} className="mt-1 size-4 accent-ink" />
         <span className="flex flex-col gap-0.5">
-          <span className="font-semibold">Validation automatique</span>
+          <span className="font-medium">Validation automatique</span>
           <span className="text-sm text-muted-2">Pour les petits consommables : la demande de l&apos;atelier passe directement à « prête ».</span>
         </span>
       </label>
 
       {state?.error ? (
-        <p role="alert" className="rounded-xl bg-crit-bg px-4 py-3 text-sm font-semibold text-crit">
+        <p role="alert" className="rounded-[4px] bg-crit-bg px-4 py-3 text-sm font-medium text-crit">
           {state.error}
         </p>
       ) : null}

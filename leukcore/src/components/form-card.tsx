@@ -30,12 +30,12 @@ export function ActionForm({
           {pending ? "Enregistrement…" : submitLabel}
         </button>
         {state?.ok ? (
-          <span role="status" className={`${okMono ? "mono " : ""}rounded-lg bg-ok-bg px-3 py-2 text-sm font-medium text-ok`}>
+          <span role="status" className={`${okMono ? "mono " : ""}rounded-[4px] bg-ok-bg px-3 py-2 text-sm font-medium text-ok`}>
             {state.ok}
           </span>
         ) : null}
         {state?.error ? (
-          <span role="alert" className="text-sm font-semibold text-crit">
+          <span role="alert" className="text-sm font-medium text-crit">
             {state.error}
           </span>
         ) : null}

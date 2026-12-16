@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { FamilleTile } from "@/components/famille";
 import { fmtNum, fmtPct, fmtQtyText } from "@/lib/format";
 import { proposerProduit } from "./actions";
 
@@ -188,13 +189,13 @@ export function AtelierApp({ data }: { data: AtelierData }) {
   const dossier = data.dossiers.find((d) => d.id === dossierId) ?? null;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-3.5">
       <div
         role="status"
-        className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-3.5 font-semibold ${online ? "bg-ok-bg text-ok" : "bg-cmyk text-ink"}`}
+        className={`flex flex-wrap items-center justify-between gap-3 rounded-[6px] px-[18px] py-3 text-[15px] ${online ? "card" : "bg-cmyk text-ink"}`}
       >
         <span className="flex items-center gap-2.5">
-          <WifiIcon off={!online} />
+          {online ? <span aria-hidden="true" className="size-2 rounded-full bg-cyan" /> : <WifiIcon off />}
           {online
             ? queue.length
               ? `Connecté, envoi de ${queue.length} sortie${queue.length > 1 ? "s" : ""}…`
@@ -202,13 +203,13 @@ export function AtelierApp({ data }: { data: AtelierData }) {
             : `Hors connexion : ${queue.length} sortie${queue.length > 1 ? "s" : ""} gardée${queue.length > 1 ? "s" : ""} sur la tablette, envoi dès le retour du réseau`}
         </span>
         {queue.length ? (
-          <button type="button" className="btn btn-ink" disabled={sending} onClick={() => void flush()}>
+          <button type="button" className="btn btn-outline !min-h-11" disabled={sending} onClick={() => void flush()}>
             {sending ? "Envoi…" : "Réessayer l'envoi"}
           </button>
         ) : null}
       </div>
 
-      <div role="tablist" aria-label="Action" className="flex gap-2 rounded-2xl bg-white p-1.5 ring-1 ring-line">
+      <div role="tablist" aria-label="Action" className="card grid grid-cols-2 gap-1 p-1">
         {(
           [
             ["sortie", "Déclarer une sortie"],
@@ -223,14 +224,14 @@ export function AtelierApp({ data }: { data: AtelierData }) {
             aria-controls={`panel-${k}`}
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`btn !min-h-[56px] flex-1 text-[17px] ${tab === k ? "btn-ink" : "bg-transparent"}`}
+            className={`btn !min-h-[56px] text-lg ${tab === k ? "btn-ink" : "bg-transparent"}`}
           >
             {l}
           </button>
         ))}
       </div>
 
-      <div className="flex flex-wrap items-start gap-5">
+      <div className="flex flex-wrap items-start gap-3.5">
         <section id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`} className="card min-w-0 flex-[2_1_520px] p-6">
           {tab === "sortie" ? (
             <SortieForm data={data} dossierId={dossierId} setDossierId={setDossierId} onSend={enqueue} notice={notice} clearNotice={() => setNotice(null)} />
@@ -238,7 +239,7 @@ export function AtelierApp({ data }: { data: AtelierData }) {
             <ProduitForm online={online} />
           )}
         </section>
-        <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
+        <div className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5">
           {dossier ? <DossierCard d={dossier} objectif={data.gacheObjectif} /> : null}
           <MesDemandes demandes={data.demandes} queue={queue} />
         </div>
@@ -323,7 +324,7 @@ function SortieForm({
 
   return (
     <div className="flex flex-col gap-6">
-      <label className="flex flex-col gap-2 text-base font-semibold">
+      <label className="flex flex-col gap-2 text-base font-medium">
         Dossier de fabrication
         <select value={dossierId} onChange={(e) => setDossierId(e.target.value)} className="field !min-h-[60px] text-[17px] font-normal">
           {data.dossiers.map((d) => (
@@ -336,7 +337,7 @@ function SortieForm({
       </label>
 
       <div className="flex flex-col gap-2">
-        <span className="text-base font-semibold">Article</span>
+        <span className="text-base font-medium">Article</span>
         <div className="flex flex-wrap gap-2.5">
           <button type="button" className="btn btn-ink !min-h-[60px] px-5 text-base" onClick={() => setScanning(true)}>
             <ScanIcon />
@@ -363,11 +364,11 @@ function SortieForm({
               aria-controls="resultats"
             />
             {results.length ? (
-              <ul id="resultats" className="absolute inset-x-0 top-full z-10 mt-1.5 flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-lg">
+              <ul id="resultats" className="absolute inset-x-0 top-full z-10 mt-1.5 flex flex-col overflow-hidden rounded-[4px] border border-line bg-white shadow-[0_12px_32px_-12px_rgba(22,23,26,.25)]">
                 {results.map((a) => (
                   <li key={a.id}>
-                    <button type="button" onClick={() => pick(a)} className="flex min-h-14 w-full flex-col items-start justify-center px-4 py-2 text-left hover:bg-cmyk-tint focus-visible:bg-cmyk-tint">
-                      <span className="font-semibold">{a.name}</span>
+                    <button type="button" onClick={() => pick(a)} className="flex min-h-14 w-full flex-col items-start justify-center px-4 py-2 text-left hover:bg-paper-3 focus-visible:bg-paper-3">
+                      <span className="font-medium">{a.name}</span>
                       <span className="text-sm text-muted">
                         {a.stockText} en stock{a.emplacement ? `, ${a.emplacement}` : ""}
                       </span>
@@ -379,12 +380,16 @@ function SortieForm({
           </div>
         </div>
         {article ? (
-          <div className="flex items-center gap-4 rounded-2xl bg-cmyk-tint p-4 ring-1 ring-cmyk-soft">
-            <div className="flex flex-1 flex-col gap-1">
-              <span className="text-lg font-bold">{article.name}</span>
-              <span className="text-sm text-muted-2">{article.emplacement ?? "Emplacement non renseigné"}</span>
-              <span className="mono text-sm">{article.stockText} en stock</span>
+          <div className="flex flex-wrap items-center gap-4 rounded-[4px] border border-line bg-white p-3.5">
+            <FamilleTile famille={article.famille} size={56} />
+            <div className="flex min-w-0 flex-1 flex-col gap-[3px]">
+              <span className="text-lg font-medium">{article.name}</span>
+              <span className="text-sm text-muted">{article.emplacement ?? "Emplacement non renseigné"}</span>
             </div>
+            <span className="flex flex-col items-end gap-0.5">
+              <span className="text-[12.5px] text-muted">en stock</span>
+              <span className="mono text-lg">{article.stockText}</span>
+            </span>
             <button type="button" className="btn btn-outline" onClick={() => setArticleId(null)}>
               Changer
             </button>
@@ -394,7 +399,7 @@ function SortieForm({
 
       <div className="flex flex-wrap items-end gap-5">
         <div className="flex flex-col gap-2">
-          <span id="q-lbl" className="text-base font-semibold">
+          <span id="q-lbl" className="text-base font-medium">
             Quantité
           </span>
           <div role="group" aria-labelledby="q-lbl" className="flex items-center gap-2">
@@ -408,20 +413,20 @@ function SortieForm({
               onChange={(e) => setQty(e.target.value.replace(/[^0-9.,]/g, ""))}
               className="field mono !min-h-[60px] !w-28 text-center text-2xl"
             />
-            <button type="button" aria-label="Ajouter 1" onClick={() => step(1)} className="btn btn-outline !min-h-[60px] !w-[60px] text-2xl">
+            <button type="button" aria-label="Ajouter 1" onClick={() => step(1)} className="btn btn-primary !min-h-[60px] !w-[60px] text-2xl">
               +
             </button>
           </div>
         </div>
         {isPaper ? (
-          <div role="group" aria-label="Unité" className="flex rounded-2xl bg-paper-2 p-1.5">
+          <div role="group" aria-label="Unité" className="flex gap-0.5 rounded-[4px] bg-neutral-bg p-[3px]">
             {(["rame", "feuille"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
                 aria-pressed={mode === m}
                 onClick={() => setMode(m)}
-                className={`btn !min-h-[52px] px-5 text-base ${mode === m ? "btn-ink" : "bg-transparent"}`}
+                className={`btn !min-h-[50px] rounded-[3px] px-5 text-base ${mode === m ? "!bg-paper shadow-[0_1px_2px_rgba(22,23,26,.08)]" : "bg-transparent"}`}
               >
                 {m === "rame" ? "Rames" : "Feuilles"}
               </button>
@@ -438,7 +443,7 @@ function SortieForm({
       </div>
 
       <div className="flex flex-col gap-2">
-        <span id="m-lbl" className="text-base font-semibold">
+        <span id="m-lbl" className="text-base font-medium">
           Motif
         </span>
         <div role="radiogroup" aria-labelledby="m-lbl" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -449,7 +454,7 @@ function SortieForm({
               role="radio"
               aria-checked={motif === m.v}
               onClick={() => setMotif(m.v)}
-              className={`btn !min-h-[56px] text-base ${motif === m.v ? "btn-primary ring-2 ring-ink" : "btn-outline"}`}
+              className={`btn !min-h-[56px] text-base ${motif === m.v ? "btn-ink" : "btn-outline"}`}
             >
               {m.l}
             </button>
@@ -458,7 +463,7 @@ function SortieForm({
       </div>
 
       {error ? (
-        <p role="alert" className="rounded-xl bg-crit-bg px-4 py-3 font-semibold text-crit">
+        <p role="alert" className="rounded-[4px] bg-crit-bg px-4 py-3 font-medium text-crit">
           {error}
         </p>
       ) : null}
@@ -467,7 +472,7 @@ function SortieForm({
         Envoyer au magasin
       </button>
       {notice ? (
-        <p role="status" className={`rounded-xl px-4 py-3 font-semibold ${notice.tone === "ok" ? "bg-ok-bg text-ok" : "bg-crit-bg text-crit"}`}>
+        <p role="status" className={`rounded-[4px] px-4 py-3 font-medium ${notice.tone === "ok" ? "bg-ok-bg text-ok" : "bg-crit-bg text-crit"}`}>
           {notice.text}
         </p>
       ) : null}
@@ -487,12 +492,12 @@ function ProduitForm({ online }: { online: boolean }) {
   return (
     <form ref={formRef} action={action} className="flex flex-col gap-6">
       <p className="text-muted-2">Un produit manque dans la liste ? Proposez-le : le magasinier le vérifie, lui donne un emplacement et imprime son étiquette.</p>
-      <label className="flex flex-col gap-2 text-base font-semibold">
+      <label className="flex flex-col gap-2 text-base font-medium">
         Nom du produit
         <input name="name" required placeholder="Ex. couché mat 170 g" className="field !min-h-[60px] text-[17px] font-normal" />
       </label>
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-base font-semibold">Famille</legend>
+        <legend className="mb-2 text-base font-medium">Famille</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {[
             ["papier", "Papier"],
@@ -510,17 +515,17 @@ function ProduitForm({ online }: { online: boolean }) {
       <div className="flex flex-wrap gap-4">
         {famille === "papier" ? (
           <>
-            <label className="flex w-40 flex-col gap-2 text-base font-semibold">
+            <label className="flex w-40 flex-col gap-2 text-base font-medium">
               Format (cm)
               <input name="format" placeholder="70×100" className="field mono !min-h-[60px] font-normal" />
             </label>
-            <label className="flex w-36 flex-col gap-2 text-base font-semibold">
+            <label className="flex w-36 flex-col gap-2 text-base font-medium">
               Grammage (g)
               <input name="grammage" inputMode="numeric" className="field mono !min-h-[60px] font-normal" />
             </label>
           </>
         ) : null}
-        <label className="flex min-w-48 flex-1 flex-col gap-2 text-base font-semibold">
+        <label className="flex min-w-48 flex-1 flex-col gap-2 text-base font-medium">
           Unité
           <select name="unite" key={famille} defaultValue={famille === "papier" ? "rame500" : famille === "encre" ? "kg" : "piece"} className="field !min-h-[60px] font-normal">
             <option value="rame500">Rame de 500 f.</option>
@@ -533,7 +538,7 @@ function ProduitForm({ online }: { online: boolean }) {
         </label>
       </div>
       {state?.error ? (
-        <p role="alert" className="rounded-xl bg-crit-bg px-4 py-3 font-semibold text-crit">
+        <p role="alert" className="rounded-[4px] bg-crit-bg px-4 py-3 font-medium text-crit">
           {state.error}
         </p>
       ) : null}
@@ -541,7 +546,7 @@ function ProduitForm({ online }: { online: boolean }) {
         {pending ? "Envoi…" : online ? "Proposer au magasin" : "Connexion nécessaire pour proposer"}
       </button>
       {state?.ok ? (
-        <p role="status" className="rounded-xl bg-ok-bg px-4 py-3 font-semibold text-ok">
+        <p role="status" className="rounded-[4px] bg-ok-bg px-4 py-3 font-medium text-ok">
           {state.ok}
         </p>
       ) : null}
@@ -552,29 +557,32 @@ function ProduitForm({ online }: { online: boolean }) {
 function DossierCard({ d, objectif }: { d: Dossier; objectif: number }) {
   const over = d.feuillesPrevues > 0 && d.gache > objectif;
   return (
-    <section aria-labelledby="of-titre" className="card-dark on-dark flex flex-col gap-3 p-6">
-      <h2 id="of-titre" className="flex flex-col gap-1 text-lg font-bold">
-        <span className="mono text-sm font-medium text-cmyk">{d.numero}</span>
+    <section aria-labelledby="of-titre" className="card flex flex-col gap-3 p-[22px]">
+      <h2 id="of-titre" className="flex flex-col gap-1 text-lg font-medium">
+        <span className="mono text-[13px] font-normal text-muted">{d.numero}</span>
         {d.titre}, {fmtNum(d.quantite)} ex.
       </h2>
       {d.feuillesPrevues ? (
         <>
-          <div className="flex justify-between border-t border-ink-2 pt-3">
-            <span className="text-on-dark">Papier prévu</span>
+          <div className="flex justify-between border-t border-line-2 pt-3">
+            <span className="text-muted-2">Papier prévu</span>
             <span className="mono">{fmtNum(d.feuillesPrevues)} f.</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-on-dark">Déjà sorti</span>
+            <span className="text-muted-2">Déjà sorti</span>
             <span className="mono">{fmtNum(d.papierConsomme)} f.</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-on-dark">Gâche du dossier</span>
-            <span className={`mono font-semibold ${over ? "text-cmyk" : ""}`}>{fmtPct(d.gache)}</span>
+            <span className="text-muted-2">Gâche du dossier</span>
+            <span className={`chip mono !text-base ${over ? "chip-crit" : "chip-ok"}`}>
+              {fmtPct(d.gache)}
+              <span className="sr-only-lk">{over ? ", au-dessus de l'objectif" : ", dans l'objectif"}</span>
+            </span>
           </div>
-          <span className="text-sm text-on-dark">Objectif fixé par le responsable : {fmtPct(objectif)}</span>
+          <span className="text-[13px] text-muted">Objectif fixé par le responsable : {fmtPct(objectif)}</span>
         </>
       ) : (
-        <span className="text-sm text-on-dark">Pas de papier prévu sur ce dossier.</span>
+        <span className="text-[13px] text-muted">Pas de papier prévu sur ce dossier.</span>
       )}
     </section>
   );
@@ -584,8 +592,8 @@ function MesDemandes({ demandes, queue }: { demandes: Demande[]; queue: QueueIte
   const sent = new Set(demandes.map((d) => d.clientId));
   const waiting = queue.filter((q) => !sent.has(q.clientId));
   return (
-    <section aria-labelledby="h-titre" className="card p-6">
-      <h2 id="h-titre" className="mb-1 text-lg font-bold">
+    <section aria-labelledby="h-titre" className="card p-[22px]">
+      <h2 id="h-titre" className="mb-1 text-lg font-medium">
         Mes demandes du jour
       </h2>
       {waiting.length === 0 && demandes.length === 0 ? <p className="py-2 text-muted">Aucune demande pour l&apos;instant.</p> : null}
@@ -605,15 +613,15 @@ function Ligne({ article, time, status, step }: { article: string; time?: string
   return (
     <div className="flex flex-col gap-2 border-t border-line-2 py-3 first-of-type:border-t-0">
       <div className="flex justify-between gap-3">
-        <span className="font-semibold">{article}</span>
+        <span className="font-medium">{article}</span>
         {time ? <span className="mono text-sm text-muted">{time}</span> : null}
       </div>
       <div aria-hidden="true" className="flex gap-[3px]">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`h-1.5 flex-1 rounded-[3px] ${step >= 0 && i <= step ? "bg-ink" : step === -2 ? "bg-cmyk-soft" : "bg-line"}`} />
+          <span key={i} className={`h-1 flex-1 rounded-[2px] ${step >= 0 && i <= step ? (step === 3 ? "bg-cyan" : "bg-ink") : step === -2 ? "bg-cmyk" : "bg-track"}`} />
         ))}
       </div>
-      <span className={`text-sm ${step === 2 ? "font-semibold" : "text-muted-2"}`}>{status}</span>
+      <span className={`text-sm ${step === 2 ? "font-medium" : "text-muted-2"}`}>{status}</span>
     </div>
   );
 }
@@ -675,12 +683,12 @@ function ScanDialog({ onClose, onCode }: { onClose: () => void; onCode: (code: s
   }, []);
 
   return (
-    <dialog ref={ref} onClose={onClose} aria-labelledby="scan-titre" className="m-auto w-[min(560px,92vw)] rounded-3xl bg-white p-6 backdrop:bg-ink/70">
+    <dialog ref={ref} onClose={onClose} aria-labelledby="scan-titre" className="m-auto w-[min(560px,92vw)] rounded-[6px] bg-white p-6 backdrop:bg-ink/70">
       <div className="flex flex-col gap-4">
-        <h2 id="scan-titre" className="text-xl font-bold">
+        <h2 id="scan-titre" className="text-xl font-medium">
           Scanner l&apos;étiquette
         </h2>
-        {message ? <p className="text-muted-2">{message}</p> : <video ref={video} muted playsInline className="aspect-[4/3] w-full rounded-2xl bg-ink object-cover" />}
+        {message ? <p className="text-muted-2">{message}</p> : <video ref={video} muted playsInline className="aspect-[4/3] w-full rounded-[6px] bg-ink object-cover" />}
         <button type="button" className="btn btn-outline !min-h-[56px]" onClick={onClose}>
           Fermer
         </button>

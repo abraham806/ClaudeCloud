@@ -49,7 +49,7 @@ async function Liste() {
   return (
     <>
       <section aria-labelledby="todo-titre" className="card px-6 pb-2 pt-5">
-        <h2 id="todo-titre" className="text-[19px] font-bold">
+        <h2 id="todo-titre" className="text-[19px] font-medium">
           À compter ({todo.length})
         </h2>
         {todo.length === 0 ? (
@@ -70,7 +70,7 @@ async function Liste() {
       </section>
       {done.length ? (
         <section aria-labelledby="done-titre" className="card px-6 pb-2 pt-5">
-          <h2 id="done-titre" className="text-[19px] font-bold">Déjà comptés</h2>
+          <h2 id="done-titre" className="text-[19px] font-medium">Déjà comptés</h2>
           {done.map((c) => (
             <div key={c.id} className="flex flex-wrap justify-between gap-3 border-t border-line-2 py-3">
               <span>{c.name}</span>

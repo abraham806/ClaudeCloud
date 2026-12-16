@@ -24,7 +24,7 @@ export function LoginPanel() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div role="tablist" aria-label="Type de connexion" className="flex gap-1 rounded-xl border border-line bg-white p-1">
+      <div role="tablist" aria-label="Type de connexion" className="grid grid-cols-2 gap-0.5 rounded-[4px] bg-neutral-bg p-[3px]">
         {(["bureau", "atelier"] as const).map((m) => (
           <button
             key={m}
@@ -32,7 +32,7 @@ export function LoginPanel() {
             role="tab"
             aria-selected={mode === m}
             onClick={() => setMode(m)}
-            className={`btn flex-1 ${mode === m ? "btn-ink" : "bg-transparent"}`}
+            className={`btn !min-h-[38px] rounded-[3px] ${mode === m ? "!bg-paper shadow-[0_1px_2px_rgba(22,23,26,.08)]" : "bg-transparent"}`}
           >
             {m === "bureau" ? "Bureau" : "Atelier"}
           </button>
@@ -40,7 +40,7 @@ export function LoginPanel() {
       </div>
       <label className="label">
         Imprimerie
-        <span className="flex items-center rounded-xl border-[1.5px] border-[#c9c9c2] bg-white pr-3 focus-within:border-ink">
+        <span className="flex items-center rounded-[4px] border border-line-3 bg-white pr-3 focus-within:border-ink">
           <input
             name="slug-visible"
             value={slug}
@@ -49,9 +49,9 @@ export function LoginPanel() {
             autoCapitalize="none"
             spellCheck={false}
             placeholder="mon-imprimerie"
-            className="min-h-[2.875rem] w-full rounded-xl bg-transparent px-3.5 text-[15px] font-normal outline-none"
+            className="min-h-[2.875rem] w-full rounded-[4px] bg-transparent px-3.5 text-[15px] font-normal outline-none"
           />
-          <span className="mono text-sm text-muted">.leukcore.app</span>
+          <span className="mono text-[12.5px] text-muted">.leukcore.app</span>
         </span>
       </label>
       {mode === "bureau" ? <BureauForm slug={slug} /> : <AtelierForm slug={slug} />}
@@ -62,7 +62,7 @@ export function LoginPanel() {
 function ErrorText({ state }: { state: LoginState }) {
   if (!state.error) return null;
   return (
-    <p role="alert" className="rounded-lg bg-crit-bg px-3.5 py-3 text-[15px] font-semibold text-crit">
+    <p role="alert" className="rounded-[4px] bg-crit-bg px-3.5 py-3 text-[15px] font-medium text-crit">
       {state.error}
     </p>
   );
@@ -120,14 +120,14 @@ function AtelierForm({ slug }: { slug: string }) {
       <input type="hidden" name="slug" value={slug} />
       <input type="hidden" name="pin" value={pin} />
       <div className="flex flex-col items-center gap-3">
-        <span id="pin-label" className="text-base font-semibold">
+        <span id="pin-label" className="text-base font-medium">
           Votre code PIN
         </span>
         <div role="status" aria-labelledby="pin-label" aria-live="polite" className="flex gap-3">
           {[0, 1, 2, 3].map((i) => (
             <span
               key={i}
-              className={`size-[18px] rounded-full border-2 border-ink ${i < pin.length ? "bg-ink" : "bg-transparent"}`}
+              className={`size-3.5 rounded-full shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${i < pin.length ? "bg-ink" : "bg-transparent"}`}
             />
           ))}
           <span className="sr-only-lk">{pin.length} chiffres saisis sur 4</span>
@@ -140,14 +140,14 @@ function AtelierForm({ slug }: { slug: string }) {
             type="button"
             onClick={() => press(k)}
             aria-label={k === "C" ? "Effacer" : k === "←" ? "Retirer un chiffre" : k}
-            className={`btn min-h-16 rounded-2xl text-2xl ${k === "C" || k === "←" ? "bg-paper-2" : "border-[1.5px] border-line bg-white"}`}
+            className={`btn mono min-h-[54px] text-xl !font-normal ${k === "C" || k === "←" ? "bg-neutral-bg" : "border border-line-3 bg-white"}`}
           >
             {k}
           </button>
         ))}
       </div>
       <ErrorText state={state} />
-      {pending ? <p className="text-center font-semibold">Ouverture du poste…</p> : null}
+      {pending ? <p className="text-center font-medium">Ouverture du poste…</p> : null}
     </form>
   );
 }

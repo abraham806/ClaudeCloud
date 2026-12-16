@@ -36,9 +36,9 @@ export function QtyInput({ name = "quantite", feuillesParRame, unitLabel, defaul
           className={`field mono !w-36 ${size === "lg" ? "!min-h-14 text-2xl" : ""}`}
         />
         {paper ? (
-          <div role="radiogroup" aria-label="Unité" className="flex rounded-xl border border-line bg-white p-[3px]">
+          <div role="radiogroup" aria-label="Unité" className="flex rounded-[4px] border border-line bg-white p-[3px]">
             {(["rame", "feuille"] as const).map((m) => (
-              <label key={m} className={`cursor-pointer rounded-[9px] px-3 py-2 text-sm font-semibold ${mode === m ? "bg-ink text-paper" : "text-ink"}`}>
+              <label key={m} className={`cursor-pointer rounded-[9px] px-3 py-2 text-sm font-medium ${mode === m ? "bg-ink text-paper" : "text-ink"}`}>
                 <input type="radio" name="mode" value={m} checked={mode === m} onChange={() => setMode(m)} className="sr-only-lk" />
                 {m === "rame" ? "Rames" : "Feuilles"}
               </label>

@@ -19,7 +19,7 @@ export function LigneForm({ action, id, quantite, feuillesParRame, unitLabel, la
   const rames = feuillesParRame ? quantite / feuillesParRame : null;
   if (!editing) {
     return (
-      <button type="button" className="text-sm font-semibold underline underline-offset-2" onClick={() => setEditing(true)}>
+      <button type="button" className="text-[13px] text-muted-2 underline underline-offset-2" onClick={() => setEditing(true)}>
         Modifier
       </button>
     );

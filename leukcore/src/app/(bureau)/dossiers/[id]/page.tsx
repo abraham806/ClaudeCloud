@@ -79,7 +79,7 @@ async function Dossier({ params }: { params: PageProps<"/dossiers/[id]">["params
         ))}
       </div>
       <section aria-labelledby="s-titre" className="card px-2.5 pb-2 pt-5">
-        <h2 id="s-titre" className="px-3 pb-2.5 text-[19px] font-bold">Sorties sur ce dossier</h2>
+        <h2 id="s-titre" className="px-3 pb-2.5 text-[19px] font-medium">Sorties sur ce dossier</h2>
         {mvts.length === 0 ? (
           <p className="px-3 pb-3 text-muted">Aucune sortie pour l&apos;instant.</p>
         ) : (

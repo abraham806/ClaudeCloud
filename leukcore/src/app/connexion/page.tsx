@@ -17,28 +17,28 @@ async function RedirectIfSignedIn() {
 
 export default function ConnexionPage() {
   return (
-    <div className="grid min-h-screen bg-paper md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="flex min-h-screen flex-wrap items-stretch gap-3.5 bg-paper-2 p-3.5">
       <Suspense fallback={null}>
         <RedirectIfSignedIn />
       </Suspense>
-      <section className="flex flex-col justify-between gap-10 bg-cmyk p-8 md:p-10">
+      <section className="flex min-w-0 flex-[1_1_420px] flex-col justify-between gap-10 rounded-[6px] bg-cmyk px-8 py-9 md:px-12 md:py-10">
         <Link href="/" className="self-start no-underline">
           <Logo />
         </Link>
         <div className="flex flex-col gap-4">
-          <h1 className="max-w-[12ch] text-5xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-6xl">
+          <h1 className="min-w-0 max-w-[10ch] text-[clamp(40px,4.4vw,64px)] font-medium leading-[0.98] tracking-[-0.045em] [overflow-wrap:break-word]">
             Bon retour à l&apos;atelier.
           </h1>
-          <p className="max-w-[36ch] text-lg">Chaque personne arrive directement sur l&apos;écran de son poste.</p>
+          <p className="max-w-[30ch] text-lg leading-snug">Chaque personne arrive directement sur l&apos;écran de son poste.</p>
         </div>
-        <CmykStrip />
+        <CmykStrip light />
       </section>
-      <section className="flex items-center justify-center p-6 md:p-10">
-        <div className="w-full max-w-[420px]">
+      <section aria-label="Se connecter" className="card flex min-w-0 flex-[1_1_420px] items-center justify-center px-6 py-10">
+        <div className="w-full max-w-[400px]">
           <LoginPanel />
-          <p className="mt-8 border-t border-line pt-5 text-sm text-muted-2">
+          <p className="mt-7 border-t border-line-2 pt-5 text-[13.5px] text-muted-2">
             Pas encore d&apos;espace ?{" "}
-            <Link href="/inscription" className="font-semibold text-ink underline">
+            <Link href="/inscription" className="font-medium text-ink underline">
               Créer celui de votre imprimerie
             </Link>
           </p>

@@ -41,6 +41,32 @@ export async function prepareCommande(_: ActionResult, form: FormData): Promise<
   return { ok: "Bon préparé" };
 }
 
+/** Prépare d'un coup les bons pour tout ce qui est à commander : un bon par fournisseur. */
+export async function prepareToutesCommandes(_: ActionResult, _form: FormData): Promise<ActionResult> {
+  const user = await requireUser([...ROLES]);
+  const items = (await reorderList(user.orgId, new Date())).filter((r) => !r.commandeEnCours);
+  if (!items.length) return { error: "Rien à commander pour le moment." };
+  const parFournisseur = new Map<string, typeof items>();
+  for (const it of items) {
+    const key = it.fournisseurId ?? "";
+    parFournisseur.set(key, [...(parFournisseur.get(key) ?? []), it]);
+  }
+  await db.transaction(async (tx) => {
+    for (const [fournisseurId, lignes] of parFournisseur) {
+      const numero = await nextCommandeNumero(user.orgId, tx);
+      const [cmd] = await tx
+        .insert(commandes)
+        .values({ orgId: user.orgId, numero, fournisseurId: fournisseurId || null, creeParId: user.userId })
+        .returning();
+      await tx.insert(commandeLignes).values(lignes.map((l) => ({ commandeId: cmd.id, articleId: l.articleId, quantite: l.quantiteConseillee })));
+      await logAction(user, "commande", `Bon ${numero} préparé : ${lignes.map((l) => `${l.name}, ${fmtQtyText(l, l.quantiteConseillee)}`).join(" ; ")}`, tx);
+    }
+  });
+  refresh();
+  const n = parFournisseur.size;
+  return { ok: n > 1 ? `${n} bons préparés` : "Bon préparé" };
+}
+
 export async function modifierLigne(_: ActionResult, form: FormData): Promise<ActionResult> {
   const user = await requireUser([...ROLES]);
   const [l] = await db

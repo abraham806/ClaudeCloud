@@ -38,18 +38,18 @@ async function Bon({ params }: { params: PageProps<"/commandes/[id]">["params"] 
       <article className="card mx-auto flex w-full max-w-[800px] flex-col gap-6 p-10 print:border-0 print:p-0">
         <header className="flex flex-wrap justify-between gap-6">
           <div className="flex flex-col gap-1">
-            <span className="text-2xl font-extrabold">{org.name}</span>
+            <span className="text-2xl font-medium">{org.name}</span>
             {org.whatsapp ? <span className="text-sm text-muted-2">WhatsApp {org.whatsapp}</span> : null}
           </div>
           <div className="flex flex-col items-end gap-1 text-right">
-            <span className="text-2xl font-bold">Bon de commande</span>
+            <span className="text-2xl font-medium">Bon de commande</span>
             <span className="mono text-lg">{c.numero}</span>
             <span className="text-sm text-muted-2">du {fmtDate(c.envoyeeAt ?? c.createdAt, org.timezone)}</span>
           </div>
         </header>
-        <div className="flex flex-col gap-1 rounded-xl bg-paper-2 p-4 print:border print:border-line">
+        <div className="flex flex-col gap-1 rounded-[4px] bg-paper-2 p-4 print:border print:border-line">
           <span className="text-sm text-muted">Fournisseur</span>
-          <span className="font-semibold">{c.fournisseur ?? "À compléter"}</span>
+          <span className="font-medium">{c.fournisseur ?? "À compléter"}</span>
           {c.contact ? <span className="text-sm">{c.contact}</span> : null}
         </div>
         <table className="table-lk">
@@ -80,7 +80,7 @@ async function Bon({ params }: { params: PageProps<"/commandes/[id]">["params"] 
         </table>
         <div className="flex justify-end gap-6 border-t border-line pt-4">
           <span className="text-muted-2">Total indicatif</span>
-          <span className="mono font-semibold">{fmtFcfa(total)}</span>
+          <span className="mono font-medium">{fmtFcfa(total)}</span>
         </div>
         <footer className="text-sm text-muted-2">
           Livraison souhaitée sous {fmtNum(c.delai ?? 7)} jours. Merci de rappeler le numéro {c.numero} sur le bon de livraison.

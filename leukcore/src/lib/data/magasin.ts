@@ -125,6 +125,7 @@ export async function receptionsAttendues(orgId: string) {
       attenduLe: commandes.attenduLe,
       fournisseur: fournisseurs.name,
       article: articles.name,
+      famille: articles.famille,
       quantite: commandeLignes.quantite,
       unite: articles.unite,
       feuillesParRame: articles.feuillesParRame,

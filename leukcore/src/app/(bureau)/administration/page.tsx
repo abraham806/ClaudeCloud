@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ActionButton } from "@/components/action-button";
 import { ActionForm, InviteFields } from "@/components/form-card";
+import { Icon } from "@/components/icons";
 import { LoadingBlock, PageHeader } from "@/components/page-header";
 import { alerteReglages, db, journal, postes, users } from "@/db";
 import { DEFAULT_ALERTS } from "@/lib/alerts";
@@ -67,36 +68,39 @@ async function Admin() {
 
   return (
     <>
-      <section aria-labelledby="ab-titre" className="card-dark on-dark flex flex-wrap items-center gap-x-10 gap-y-4 px-6 py-5">
-        <h2 id="ab-titre" className="text-[19px] font-bold">Abonnement {OFFRES[org.plan as OffreId]?.nom ?? org.plan}</h2>
+      <section aria-labelledby="ab-titre" className="card flex flex-wrap items-center gap-x-10 gap-y-4 px-[22px] py-[18px]">
+        <h2 id="ab-titre" className="flex items-center gap-2.5 text-[19px] font-medium tracking-[-0.01em]">
+          Abonnement <span className="tag">{OFFRES[org.plan as OffreId]?.nom ?? org.plan}</span>
+        </h2>
         <div className="flex min-w-[220px] flex-[1_1_260px] flex-col gap-2">
-          <div className="flex justify-between gap-3">
-            <span className="text-on-dark">Utilisateurs actifs</span>
+          <div className="flex justify-between gap-3 text-sm">
+            <span className="text-muted-2">Utilisateurs actifs</span>
             <span className="mono">
               {actifs} sur {org.maxUsers}
             </span>
           </div>
-          <div role="img" aria-label={`${actifs} utilisateurs sur ${org.maxUsers}`} className="h-2.5 rounded bg-ink-2">
-            <div className="h-2.5 rounded bg-cmyk" style={{ width: `${Math.min(100, (actifs / org.maxUsers) * 100)}%` }} />
-          </div>
+          <span aria-hidden="true" className="bar">
+            <span className="bar-fill bg-cmyk" style={{ width: `${Math.min(100, (actifs / org.maxUsers) * 100)}%` }} />
+          </span>
         </div>
-        <div className="flex flex-col gap-0.5">
-          <span className="text-sm text-on-dark">Postes atelier</span>
+        <div className="flex flex-col gap-0.5 text-sm">
+          <span className="text-[13px] text-muted">Postes atelier</span>
           <span className="mono">
             {tablettes} conducteur{tablettes > 1 ? "s" : ""}
           </span>
         </div>
-        <div className="flex flex-col gap-0.5">
-          <span className="text-sm text-on-dark">Adresse de connexion</span>
+        <div className="flex flex-col gap-0.5 text-sm">
+          <span className="text-[13px] text-muted">Adresse de connexion</span>
           <span className="mono">{org.slug}</span>
         </div>
-        <Link href="/#tarifs" className="rounded text-sm font-semibold underline-offset-4 hover:underline">
+        <Link href="/#tarifs" className="btn btn-sm">
           Voir les offres
+          <Icon name="chevron" size={15} />
         </Link>
       </section>
 
-      <section aria-labelledby="u-titre" className="card min-w-0 px-2.5 pb-2 pt-5">
-        <h2 id="u-titre" className="px-3 pb-2.5 text-[19px] font-bold">Utilisateurs</h2>
+      <section aria-labelledby="u-titre" className="card min-w-0 px-2.5 pb-2 pt-[18px]">
+        <h2 id="u-titre" className="px-3 pb-2.5 text-[19px] font-medium tracking-[-0.01em]">Utilisateurs</h2>
         <div className="overflow-x-auto">
           <table className="table-lk min-w-[820px]">
             <thead>
@@ -146,8 +150,8 @@ async function Admin() {
             </tbody>
           </table>
         </div>
-        <details className="mx-3 mb-3 mt-2 rounded-xl border border-line p-4 open:bg-paper-2">
-          <summary className="cursor-pointer font-semibold">Ajouter une personne</summary>
+        <details className="mx-3 mb-3 mt-2 rounded-[4px] border border-line p-4 open:bg-paper-2">
+          <summary className="cursor-pointer font-medium">Ajouter une personne</summary>
           <div className="mt-4">
             <ActionForm action={inviterUtilisateur} submitLabel="Créer l'accès" resetOnSuccess okMono>
               <InviteFields postes={activePostes.map((p) => ({ id: p.id, name: p.name }))} />
@@ -159,7 +163,7 @@ async function Admin() {
 
       <div className="flex flex-wrap items-start gap-4">
         <section id="alertes" aria-labelledby="al-titre" className="card min-w-0 flex-[1_1_440px] p-6">
-          <h2 id="al-titre" className="text-[19px] font-bold">Alertes</h2>
+          <h2 id="al-titre" className="text-[19px] font-medium">Alertes</h2>
           <p className="mb-3 text-sm text-muted">
             Envoyées au responsable{org.whatsapp ? `, WhatsApp ${org.whatsapp}` : ". Indiquez un numéro WhatsApp dans les réglages."}
           </p>
@@ -207,7 +211,7 @@ async function Admin() {
         </section>
 
         <section aria-labelledby="r-titre" className="card min-w-0 flex-[1_1_380px] p-6">
-          <h2 id="r-titre" className="mb-4 text-[19px] font-bold">Réglages de l&apos;imprimerie</h2>
+          <h2 id="r-titre" className="mb-4 text-[19px] font-medium">Réglages de l&apos;imprimerie</h2>
           <ActionForm action={enregistrerReglages} submitLabel="Enregistrer">
             <label className="label">
               Nom
@@ -239,7 +243,7 @@ async function Admin() {
 
       <div className="flex flex-wrap items-start gap-4">
         <section aria-labelledby="p-titre" className="card min-w-0 flex-[1_1_340px] p-6">
-          <h2 id="p-titre" className="mb-1 text-[19px] font-bold">Machines et postes</h2>
+          <h2 id="p-titre" className="mb-1 text-[19px] font-medium">Machines et postes</h2>
           <p className="mb-2 text-sm text-muted">Ils servent pour la gâche par machine et le poste de chaque tablette.</p>
           {posteRows.map((p) => (
             <div key={p.id} className={`flex items-center justify-between gap-3 border-t border-line-2 py-2.5 ${p.active ? "" : "opacity-60"}`}>
@@ -259,8 +263,8 @@ async function Admin() {
 
         <section aria-labelledby="j-titre" className="card min-w-0 flex-[2_1_560px] px-2.5 pb-2 pt-5">
           <div className="flex items-baseline justify-between gap-3 px-3 pb-2.5">
-            <h2 id="j-titre" className="text-[19px] font-bold">Journal des actions</h2>
-            <a href={`/api/export?type=journal&du=${isoDay(new Date(now.getTime() - 30 * 86400000), tz)}&au=${today}&format=xlsx`} className="text-sm font-semibold">
+            <h2 id="j-titre" className="text-[19px] font-medium">Journal des actions</h2>
+            <a href={`/api/export?type=journal&du=${isoDay(new Date(now.getTime() - 30 * 86400000), tz)}&au=${today}&format=xlsx`} className="text-sm font-medium">
               Exporter 30 jours
             </a>
           </div>

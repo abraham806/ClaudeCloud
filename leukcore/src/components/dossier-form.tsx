@@ -75,7 +75,7 @@ export function DossierForm({ action, postes, papiers, numeroSuggere }: Props) {
       ) : null}
       <p className="text-sm text-muted-2">La gâche du dossier compare ce papier prévu aux sorties réelles enregistrées sur ce dossier.</p>
       {state?.error ? (
-        <p role="alert" className="rounded-xl bg-crit-bg px-4 py-3 text-sm font-semibold text-crit">
+        <p role="alert" className="rounded-[4px] bg-crit-bg px-4 py-3 text-sm font-medium text-crit">
           {state.error}
         </p>
       ) : null}

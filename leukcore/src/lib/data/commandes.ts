@@ -30,6 +30,7 @@ export async function listCommandes(orgId: string, since: Date) {
           commandeId: commandeLignes.commandeId,
           quantite: commandeLignes.quantite,
           article: articles.name,
+          famille: articles.famille,
           ref: articles.ref,
           unite: articles.unite,
           feuillesParRame: articles.feuillesParRame,

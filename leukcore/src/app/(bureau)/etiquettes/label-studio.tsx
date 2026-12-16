@@ -37,7 +37,7 @@ export function LabelStudio({ articles, emplacements, preselect }: { articles: L
       <style>{support === "a4" ? "@page { size: A4; margin: 0 }" : "@page { size: 50mm 30mm; margin: 0 }"}</style>
       <section aria-label="Réglages" className="no-print card flex min-w-0 flex-[1_1_340px] flex-col gap-5 p-5">
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-semibold">Quoi étiqueter</legend>
+          <legend className="mb-2 font-medium">Quoi étiqueter</legend>
           <div className="grid grid-cols-2 gap-2">
             {(
               [
@@ -45,7 +45,7 @@ export function LabelStudio({ articles, emplacements, preselect }: { articles: L
                 ["emplacements", "Emplacements", "Allées, étagères, armoires"],
               ] as const
             ).map(([v, l, h]) => (
-              <label key={v} className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line p-3 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
+              <label key={v} className="flex cursor-pointer flex-col gap-0.5 rounded-[4px] border border-line p-3 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
                 <input
                   type="radio"
                   name="kind"
@@ -56,26 +56,26 @@ export function LabelStudio({ articles, emplacements, preselect }: { articles: L
                     setSelected(new Set());
                   }}
                 />
-                <span className="font-semibold">{l}</span>
+                <span className="font-medium">{l}</span>
                 <span className="text-sm text-muted">{h}</span>
               </label>
             ))}
           </div>
         </fieldset>
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-semibold">Support</legend>
+          <legend className="mb-2 font-medium">Support</legend>
           <div className="grid grid-cols-2 gap-2">
             {SUPPORTS.map((s) => (
-              <label key={s.v} className="flex cursor-pointer flex-col gap-0.5 rounded-xl border border-line p-3 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
+              <label key={s.v} className="flex cursor-pointer flex-col gap-0.5 rounded-[4px] border border-line p-3 has-[:checked]:border-ink has-[:checked]:bg-cmyk-tint">
                 <input type="radio" name="support" className="sr-only-lk" checked={support === s.v} onChange={() => setSupport(s.v)} />
-                <span className="font-semibold">{s.label}</span>
+                <span className="font-medium">{s.label}</span>
                 <span className="text-sm text-muted">{s.hint}</span>
               </label>
             ))}
           </div>
         </fieldset>
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 font-semibold">
+          <legend className="mb-2 font-medium">
             {kind === "articles" ? "Articles" : "Emplacements"} ({selected.size} choisi{selected.size > 1 ? "s" : ""})
           </legend>
           <div className="flex gap-2">
@@ -90,7 +90,7 @@ export function LabelStudio({ articles, emplacements, preselect }: { articles: L
               Aucun
             </button>
           </div>
-          <div className="flex max-h-80 flex-col overflow-y-auto rounded-xl border border-line-2">
+          <div className="flex max-h-80 flex-col overflow-y-auto rounded-[4px] border border-line-2">
             {visible.map((i) => (
               <label key={i.id} className="flex cursor-pointer items-center gap-3 border-b border-line-2 px-3 py-2.5 last:border-b-0 hover:bg-paper-2">
                 <input type="checkbox" checked={selected.has(i.id)} onChange={() => toggle(i.id)} className="size-4 accent-ink" />
@@ -103,7 +103,7 @@ export function LabelStudio({ articles, emplacements, preselect }: { articles: L
           </div>
         </fieldset>
         <div className="flex flex-wrap items-center gap-3">
-          <span id="c-lbl" className="font-semibold">
+          <span id="c-lbl" className="font-medium">
             Exemplaires de chaque
           </span>
           <div role="group" aria-labelledby="c-lbl" className="flex items-center gap-2">

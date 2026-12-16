@@ -77,14 +77,14 @@ async function Article({ params }: { params: PageProps<"/stock/articles/[id]">["
           />
         </div>
         <section aria-labelledby="m-titre" className="card min-w-0 flex-[1_1_300px] p-5">
-          <h2 id="m-titre" className="mb-1 text-[19px] font-bold">Derniers mouvements</h2>
+          <h2 id="m-titre" className="mb-1 text-[19px] font-medium">Derniers mouvements</h2>
           {recents.length === 0 ? (
             <p className="py-3 text-sm text-muted">Aucun mouvement pour l&apos;instant.</p>
           ) : (
             recents.map((m) => (
               <div key={m.id} className="flex justify-between gap-3 border-t border-line-2 py-3 first-of-type:border-t-0">
                 <span className="flex flex-col gap-0.5">
-                  <span className="font-semibold">
+                  <span className="font-medium">
                     {TYPE_LABEL[m.type]}
                     {m.dossier ? <span className="mono font-normal text-muted"> {m.dossier}</span> : null}
                   </span>
@@ -93,7 +93,7 @@ async function Article({ params }: { params: PageProps<"/stock/articles/[id]">["
                     {m.par ? `, ${m.par}` : ""}
                   </span>
                 </span>
-                <span className={`mono whitespace-nowrap ${m.quantite < 0 ? "" : "font-semibold"}`}>
+                <span className={`mono whitespace-nowrap ${m.quantite < 0 ? "" : "font-medium"}`}>
                   {m.quantite > 0 ? "+" : "−"}
                   {fmtQtyText(a, Math.abs(m.quantite))}
                 </span>

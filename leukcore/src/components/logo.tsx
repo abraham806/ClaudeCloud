@@ -1,8 +1,8 @@
-export function LogoMark({ size = 28 }: { size?: number }) {
+export function LogoMark({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
-      <rect width="30" height="30" rx="7" fill="var(--color-cmyk)" />
-      <path d="M10 8v14h11" stroke="#121212" strokeWidth="3.2" fill="none" />
+      <rect width="30" height="30" rx="4" fill="var(--color-ink)" />
+      <path d="M10 8v14h11" stroke="var(--color-cmyk)" strokeWidth="3.2" fill="none" />
     </svg>
   );
 }
@@ -11,22 +11,18 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className={`flex items-center gap-2.5 ${dark ? "text-paper" : "text-ink"}`}>
       <LogoMark />
-      <span className="text-[21px] font-extrabold tracking-[-0.025em]">LeukCore</span>
+      <span className="text-[17px] font-medium tracking-[-0.01em]">LeukCore</span>
     </span>
   );
 }
 
 /** Bande de contrôle CMJN, comme au bord d'une feuille imprimée. */
-export function CmykStrip({ className = "" }: { className?: string }) {
-  const swatches = ["#00AEEF", "#7FD6F7", "#EC008C", "#F57FC5", "var(--color-cmyk)", "#FFF57F", "#121212", "#8A8A84"];
+export function CmykStrip({ className = "", light = false }: { className?: string; light?: boolean }) {
+  const swatches = ["var(--color-cyan)", "var(--color-magenta)", light ? "var(--color-paper)" : "var(--color-cmyk)", "var(--color-ink)"];
   return (
-    <span aria-hidden="true" className={`flex gap-[3px] ${className}`}>
+    <span aria-hidden="true" className={`flex gap-1 ${className}`}>
       {swatches.map((c, i) => (
-        <span
-          key={i}
-          className="h-2 w-4 rounded-[2px]"
-          style={{ background: c, boxShadow: c === "#121212" ? "inset 0 0 0 1px #8A8A84" : undefined }}
-        />
+        <span key={i} className="h-2 w-[22px] rounded-[2px]" style={{ background: c }} />
       ))}
     </span>
   );

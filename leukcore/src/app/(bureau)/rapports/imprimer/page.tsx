@@ -35,7 +35,7 @@ async function Imprimer({ searchParams }: { searchParams: PageProps<"/rapports/i
       </div>
       <article className="card flex flex-col gap-4 p-8 print:border-0 print:p-0">
         <header className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-2xl font-extrabold">{r.title}</h1>
+          <h1 className="text-2xl font-medium">{r.title}</h1>
           <span className="text-muted-2">
             {org.name}, du {du.split("-").reverse().join("/")} au {au.split("-").reverse().join("/")}
           </span>

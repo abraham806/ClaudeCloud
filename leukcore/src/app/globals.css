@@ -1,32 +1,46 @@
 @import "tailwindcss";
 
-/* LeukCore : jaune primaire CMJN, noir d'imprimerie, papier. */
+/*
+  LeukCore v3 : tuiles calmes sur fond gris, encre presque noire,
+  jaune primaire CMJN en accent, cyan pour « tout va bien », magenta pour « attention ».
+*/
 @theme {
-  --color-ink: #121212;
-  --color-ink-2: #2c2c29;
-  --color-ink-3: #3a3a36;
-  --color-paper: #fafaf7;
-  --color-paper-2: #f4f4ef;
+  --color-ink: #16171a;
+  --color-ink-2: #26272b;
+  --color-ink-3: #45474d;
+  --color-paper: #f7f7f9;
+  --color-paper-2: #e7e8ec;
+  --color-paper-3: #ecedf0;
+  --color-white: #ffffff;
   --color-cmyk: #ffed00;
-  --color-cmyk-soft: #fff7c2;
+  --color-cmyk-ring: #b59d00;
+  --color-cmyk-soft: #fff6b8;
   --color-cmyk-tint: #fffbd6;
   --color-cyan: #00aeef;
+  --color-cyan-soft: #cfeffc;
   --color-magenta: #ec008c;
-  --color-line: #e2e2db;
-  --color-line-2: #ecece6;
-  --color-muted: #5c5c56;
-  --color-muted-2: #3d3d38;
-  --color-on-dark: #c9c9c2;
-  --color-ok: #1f5b2b;
-  --color-ok-bg: #e3f1e5;
-  --color-warn: #5a4a00;
-  --color-warn-bg: #fff7c2;
-  --color-crit: #8a1c12;
-  --color-crit-bg: #fde2df;
-  --color-neutral-bg: #e7e7e1;
+  --color-magenta-soft: #fbd3ea;
+  --color-grey-soft: #e2e3e7;
+  --color-line: #dedfe4;
+  --color-line-2: #e6e7ea;
+  --color-line-3: #cfd0d6;
+  --color-track: #dfe0e4;
+  --color-muted: #62656c;
+  --color-muted-2: #45474d;
+  --color-on-dark: #b9bbc2;
+  --color-ok: #00aeef;
+  --color-ok-bg: #cfeffc;
+  --color-warn: #ffed00;
+  --color-warn-bg: #fff6b8;
+  --color-crit: #ec008c;
+  --color-crit-bg: #fbd3ea;
+  --color-neutral-bg: #e6e7eb;
 
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-tile: 6px;
+  --radius-ctl: 4px;
 }
 
 html,
@@ -56,27 +70,32 @@ body {
     font-variant-numeric: tabular-nums;
   }
 
+  /* Boutons : coins presque carrés, graisse moyenne. */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0 1rem;
-    border-radius: 0.75rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border: 0;
+    border-radius: var(--radius-ctl);
+    background: transparent;
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
     line-height: 1.1;
     cursor: pointer;
     text-decoration: none;
     white-space: nowrap;
     transition:
       transform 100ms ease-out,
-      filter 120ms ease-out,
+      background-color 120ms ease-out,
       opacity 120ms ease-out;
   }
   .btn:hover {
-    filter: brightness(0.94);
+    background-color: var(--color-paper-3);
   }
   .btn:active {
     transform: scale(0.97);
@@ -91,79 +110,143 @@ body {
     background: var(--color-cmyk);
     color: var(--color-ink);
   }
+  .btn-primary:hover {
+    background: var(--color-cmyk);
+    opacity: 0.9;
+  }
   .btn-ink {
     background: var(--color-ink);
     color: var(--color-paper);
   }
   .btn-ink:hover {
-    filter: none;
+    background: var(--color-ink);
     opacity: 0.86;
   }
   .btn-outline {
-    background: #fff;
+    background: var(--color-paper);
     color: var(--color-ink);
-    border: 1.5px solid var(--color-ink);
+    border: 1px solid var(--color-line-3);
+  }
+  .btn-outline:hover {
+    background: var(--color-paper-3);
   }
   .btn-sm {
     min-height: 2.25rem;
     padding: 0 0.75rem;
-    font-size: 0.875rem;
-    border-radius: 0.625rem;
+    font-size: 0.8125rem;
   }
   .btn-lg {
-    min-height: 4.5rem;
+    min-height: 4.25rem;
     font-size: 1.25rem;
-    font-weight: 700;
-    border-radius: 1rem;
+    font-weight: 500;
+  }
+  /* Bouton pilule avec flèche cerclée, pour l'action principale d'une tuile. */
+  .btn-pill {
+    min-height: 2.75rem;
+    padding: 0 0.375rem 0 1.125rem;
+    gap: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-neutral-bg);
+  }
+  .btn-pill.btn-primary {
+    background: var(--color-cmyk);
+  }
+  .pill-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-cmyk);
+    flex: none;
   }
 
+  /* Tuiles. */
   .card {
-    background: #fff;
+    background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 1.125rem;
+    border-radius: var(--radius-tile);
   }
   .card-dark {
     background: var(--color-ink);
     color: var(--color-paper);
-    border-radius: 1.125rem;
+    border-radius: var(--radius-tile);
+  }
+  .inset {
+    background: var(--color-paper-3);
+    border-radius: var(--radius-ctl);
   }
 
+  /* États : un point de couleur et du texte, jamais la couleur seule. */
   .chip {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     font-size: 0.8125rem;
-    font-weight: 600;
-    padding: 0.25rem 0.5rem;
-    border-radius: 0.375rem;
+    font-weight: 400;
+    color: var(--color-ink);
     white-space: nowrap;
   }
-  .chip-ok {
-    background: var(--color-ok-bg);
-    color: var(--color-ok);
+  .chip::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-line-3);
   }
-  .chip-warn {
-    background: var(--color-warn-bg);
-    color: var(--color-warn);
+  .chip-ok::before {
+    background: var(--color-cyan);
   }
-  .chip-crit {
-    background: var(--color-crit-bg);
-    color: var(--color-crit);
+  .chip-warn::before {
+    background: var(--color-cmyk);
+    box-shadow: inset 0 0 0 1px var(--color-cmyk-ring);
   }
-  .chip-neutral {
-    background: var(--color-neutral-bg);
-    color: var(--color-ink-2);
+  .chip-crit::before {
+    background: var(--color-magenta);
   }
-  .chip-ink {
+  .chip-neutral::before {
+    background: var(--color-line-3);
+  }
+  .chip-ink::before {
     background: var(--color-ink);
-    color: var(--color-paper);
+  }
+  /* Étiquette pleine, pour un badge (« Conseillée »). */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-cmyk);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* Carré pastel avec initiales ou code (machines, familles, personnes). */
+  .av {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    background: var(--color-grey-soft);
   }
 
   .field {
     width: 100%;
-    min-height: 2.875rem;
-    padding: 0 0.875rem;
-    border: 1.5px solid #c9c9c2;
-    border-radius: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-line-3);
+    border-radius: var(--radius-ctl);
     background: #fff;
     color: var(--color-ink);
     font: inherit;
@@ -175,8 +258,8 @@ body {
   }
   .label {
     display: block;
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font-size: 0.84375rem;
+    font-weight: 500;
   }
   .label:has(> input, > select, > textarea) {
     display: flex;
@@ -191,23 +274,23 @@ body {
   }
   .table-lk th {
     text-align: left;
-    font-size: 0.8125rem;
-    font-weight: 500;
+    font-size: 0.78125rem;
+    font-weight: 400;
     color: var(--color-muted);
     padding: 0.625rem 0.75rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line-2);
     white-space: nowrap;
   }
   .table-lk td,
   .table-lk tbody th {
     padding: 0.75rem;
     border-bottom: 1px solid var(--color-line-2);
-    font-size: 0.9375rem;
-    vertical-align: top;
+    font-size: 0.875rem;
+    vertical-align: middle;
   }
   .table-lk tbody th {
     color: var(--color-ink);
-    font-weight: 600;
+    font-weight: 500;
   }
   .table-lk tbody tr:last-child td,
   .table-lk tbody tr:last-child th {
@@ -221,7 +304,7 @@ body {
   }
   .sub {
     display: block;
-    font-size: 0.8125rem;
+    font-size: 0.78125rem;
     font-weight: 400;
     color: var(--color-muted);
     margin-top: 0.2rem;
@@ -234,10 +317,64 @@ body {
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+
+  /* Barre fine avec repère (seuil, objectif). */
+  .bar {
+    position: relative;
+    display: block;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-track);
+  }
+  .bar > .bar-fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 2px;
+  }
+  .bar > .bar-tick {
+    position: absolute;
+    top: -4px;
+    width: 1.5px;
+    height: 14px;
+    background: var(--color-ink);
+  }
+
+  /* Menu à icônes : infobulle au survol et au clavier. */
+  .rail-link {
+    position: relative;
+  }
+  .rail-link::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease-out;
+    z-index: 20;
+  }
+  .rail-link:hover::after,
+  .rail-link:focus-visible::after {
+    opacity: 1;
+  }
+  @media (max-width: 767px) {
+    .rail-link::after {
+      display: none;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn {
+  .btn,
+  .rail-link::after {
     transition: none;
   }
   .btn:active {
@@ -264,7 +401,7 @@ body {
   grid-auto-rows: 37mm;
   align-content: start;
   background: #fff;
-  box-shadow: 0 1px 3px rgb(18 18 18 / 0.12);
+  box-shadow: 0 1px 2px rgb(22 23 26 / 0.08), 0 8px 24px rgb(22 23 26 / 0.08);
   transform-origin: top center;
 }
 .etq {
@@ -287,7 +424,7 @@ body {
   gap: 2mm;
 }
 .etq-roll {
-  box-shadow: 0 1px 3px rgb(18 18 18 / 0.12);
+  box-shadow: 0 1px 2px rgb(22 23 26 / 0.08), 0 8px 24px rgb(22 23 26 / 0.08);
   border-radius: 1mm;
 }
 .etq-qr {

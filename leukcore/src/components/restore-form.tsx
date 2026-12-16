@@ -18,15 +18,15 @@ export function RestoreForm({ action, id, date }: Props) {
     );
   }
   return (
-    <form action={formAction} role="alertdialog" aria-labelledby={`r-${id}`} className="flex w-[320px] flex-col gap-2 rounded-xl bg-cmyk-tint p-3 text-left ring-1 ring-cmyk-soft">
+    <form action={formAction} role="alertdialog" aria-labelledby={`r-${id}`} className="flex w-[320px] flex-col gap-2 rounded-[4px] bg-cmyk-tint p-3 text-left ring-1 ring-cmyk-soft">
       <input type="hidden" name="id" value={id} />
-      <span id={`r-${id}`} className="font-semibold">
+      <span id={`r-${id}`} className="font-medium">
         Revenir à la sauvegarde du {date} ?
       </span>
       <span className="whitespace-normal text-sm text-muted-2">
         Le stock, les dossiers, demandes et commandes saisis depuis seront retirés. Une copie de l&apos;état actuel est gardée avant.
       </span>
-      <label className="flex flex-col gap-1 text-sm font-semibold">
+      <label className="flex flex-col gap-1 text-sm font-medium">
         Tapez RESTAURER pour confirmer
         <input name="confirmation" autoComplete="off" className="field mono !min-h-10 !py-1.5" />
       </label>

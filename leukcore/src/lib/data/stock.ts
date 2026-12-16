@@ -55,14 +55,23 @@ export async function listArticles(orgId: string, opts: { famille?: Famille[]; s
 }
 
 export async function stockValue(orgId: string) {
-  const [row] = await db
+  const rows = await db
     .select({
-      total: sql<number>`coalesce(sum(${articles.stock} * ${articles.coutUnitaire}), 0)`.mapWith(Number),
-      papier: sql<number>`coalesce(sum(${articles.stock} * ${articles.coutUnitaire}) filter (where ${articles.famille} = 'papier'), 0)`.mapWith(Number),
+      famille: articles.famille,
+      valeur: sql<number>`coalesce(sum(${articles.stock} * ${articles.coutUnitaire}), 0)`.mapWith(Number),
     })
     .from(articles)
-    .where(and(eq(articles.orgId, orgId), eq(articles.statut, "actif")));
-  return row ?? { total: 0, papier: 0 };
+    .where(and(eq(articles.orgId, orgId), eq(articles.statut, "actif")))
+    .groupBy(articles.famille);
+  const total = rows.reduce((t, r) => t + r.valeur, 0);
+  const papier = rows.filter((r) => r.famille === "papier" || r.famille === "bobine").reduce((t, r) => t + r.valeur, 0);
+  const groupes = [
+    { label: "Papier", familles: ["papier", "bobine"] },
+    { label: "Encres et vernis", familles: ["encre", "vernis"] },
+    { label: "Plaques", familles: ["plaque"] },
+    { label: "Consommables", familles: ["consommable", "autre"] },
+  ].map((g) => ({ label: g.label, valeur: rows.filter((r) => g.familles.includes(r.famille)).reduce((t, r) => t + r.valeur, 0) }));
+  return { total, papier, groupes };
 }
 
 export type Reorder = {
@@ -78,7 +87,9 @@ export type Reorder = {
   commanderAvant: Date;
   urgence: "crit" | "warn" | "normal";
   commandeEnCours: string | null;
+  fournisseurId: string | null;
   fournisseur: string | null;
+  famille: StockRow["famille"];
   quantiteConseillee: number;
 };
 
@@ -134,7 +145,9 @@ export async function reorderList(orgId: string, now = new Date(), horizonDays =
       commanderAvant: avant,
       urgence: daysTo <= 3 ? "crit" : daysTo <= 7 ? "warn" : "normal",
       commandeEnCours: openMap.get(a.id) ?? null,
+      fournisseurId: a.fournisseurId,
       fournisseur: a.fournisseur,
+      famille: a.famille,
       quantiteConseillee: quantite,
     });
   }
