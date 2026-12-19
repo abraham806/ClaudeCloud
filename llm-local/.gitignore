@@ -1,0 +1,4 @@
+config.json
+Modelfile
+__pycache__/
+*.pyc
