@@ -7,48 +7,49 @@ const app = express();
 
 const features = [
   {
-    id: 'adaptive-models',
-    title: 'Adaptive Models',
-    description: 'Models that fine-tune themselves on your data and keep improving as your business changes.',
+    id: 'source-linking',
+    title: 'Source linking',
+    description: 'Connect databases, drives and apps once. Every answer cites the exact record it came from.',
+    icon: '🔗',
+  },
+  {
+    id: 'adaptive-reasoning',
+    title: 'Adaptive reasoning',
+    description: 'LinkonCore picks the right model for each question and shows its steps so you can check the work.',
     icon: '🧠',
   },
   {
-    id: 'realtime-insights',
-    title: 'Real-time Insights',
-    description: 'Stream events in and get predictions, anomaly alerts and summaries in under 100 ms.',
+    id: 'instant-workflows',
+    title: 'Instant workflows',
+    description: 'Turn a good answer into a scheduled report or alert without writing code.',
     icon: '⚡',
-  },
-  {
-    id: 'secure-by-design',
-    title: 'Secure by Design',
-    description: 'End-to-end encryption, SOC 2 controls and private deployments keep your data yours.',
-    icon: '🔒',
   },
 ];
 
+// Keep in sync with the static fallback in src/index.html.
 const pricing = [
   {
     id: 'starter',
     name: 'Starter',
     price: 0,
     period: 'month',
-    features: ['1 project', '10k API calls / month', 'Community support'],
+    features: ['2 connected sources', '500 questions per month', 'Community support'],
     highlighted: false,
   },
   {
-    id: 'pro',
-    name: 'Pro',
+    id: 'growth',
+    name: 'Growth',
     price: 49,
     period: 'month',
-    features: ['Unlimited projects', '1M API calls / month', 'Adaptive model tuning', 'Email support'],
+    features: ['15 connected sources', '10,000 questions per month', 'Scheduled reports and alerts', 'Email support'],
     highlighted: true,
   },
   {
-    id: 'enterprise',
-    name: 'Enterprise',
+    id: 'scale',
+    name: 'Scale',
     price: 199,
     period: 'month',
-    features: ['Everything in Pro', 'Unlimited API calls', 'Private deployment', 'Dedicated support & SLA'],
+    features: ['Unlimited sources', 'Unlimited questions', 'SSO and audit logs', 'Dedicated support'],
     highlighted: false,
   },
 ];

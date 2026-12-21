@@ -110,3 +110,10 @@ No Critical or High findings.
 - **B-5 Unknown non-API paths return Express's default HTML 404 (Backend Dev).** This is acceptable. A small plain-text or JSON 404 handler would be more consistent.
 - **B-6 Wrong item shape renders "undefined" and `$NaN` (Frontend Dev).** When the API returns objects missing fields, e.g. `[{},{},{}]`, the page shows "undefined / $NaN". Fix: validate that each item has a title or name, and a numeric price, before replacing the static content, and otherwise keep the fallback. This only matters if the API contract is broken.
 - **B-7 Google Fonts external dependency (Frontend Dev).** Advisory: self-host the fonts or accept the system fallback.
+
+---
+
+## Follow-up (lead, after this report)
+
+- **B-1 / BUG-7 fixed.** `src/server.js` now returns the same features and tiers as the static fallback in `src/index.html` (Starter / Growth / Scale). Re-checked in headless Chromium against a live server: the feature and pricing text is identical before and after the API data loads, with 0 page errors.
+- B-2 to B-7 remain open.
