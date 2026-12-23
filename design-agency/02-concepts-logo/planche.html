@@ -160,9 +160,9 @@ h3.tests-titre { font-weight: 800; font-stretch: 78%; font-size: 30px; margin: 4
 /* portière */
 .svan { background: #E4E0D6; padding: 0; }
 .svan svg.van { position: absolute; inset: 0; width: 100%; height: 100%; }
-.svan .lettrage { position: absolute; left: 68px; top: 54px; width: 150px; height: 116px; display: flex; align-items: center; justify-content: center; color: var(--bleu); --signal: var(--rose); }
+.svan .lettrage { position: absolute; left: 66px; top: 54px; width: 150px; height: 116px; display: flex; align-items: center; justify-content: center; color: var(--bleu); --signal: var(--rose); }
 .svan .lettrage .logo { width: 100%; max-height: 100%; }
-.svan .cote { position: absolute; left: 68px; top: 32px; width: 150px; font-family: var(--mono); font-size: 10px; color: var(--gris); text-align: center; border-bottom: 1px solid var(--gris); line-height: 1.2; padding-bottom: 2px; }
+.svan .cote { position: absolute; left: 66px; top: 32px; width: 150px; font-family: var(--mono); font-size: 10px; color: var(--gris); text-align: center; border-bottom: 1px solid var(--gris); line-height: 1.2; padding-bottom: 2px; }
 
 /* comparaison */
 table { width: 100%; border-collapse: collapse; background: var(--papier); font-size: 14.5px; }
@@ -170,6 +170,7 @@ th, td { text-align: left; padding: 11px 16px; border-bottom: 1px solid var(--fi
 thead th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); border-bottom: 1px solid var(--encre); }
 tbody th { font-weight: 600; width: 250px; }
 td.choix, th.choix { background: #FAF3F3; }
+.note-audit { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--gris); max-width: 860px; }
 
 .reco { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 26px; }
 .reco .grand { font-weight: 800; font-stretch: 75%; font-size: 40px; line-height: 1.05; margin-bottom: 16px; }
@@ -186,10 +187,10 @@ td.choix, th.choix { background: #FAF3F3; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <!-- simulation d’encrage pour le test du tampon : léger bougé du bord et encre irrégulière -->
   <filter id="encre" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="grain"/>
-    <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.4" xChannelSelector="R" yChannelSelector="G" result="bord"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" result="taches"/>
-    <feColorMatrix in="taches" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.95" result="masque"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="4" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="0.7" xChannelSelector="R" yChannelSelector="G" result="bord"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="taches"/>
+    <feColorMatrix in="taches" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.1 0 0 0 0.42" result="masque"/>
     <feComposite in="bord" in2="masque" operator="in"/>
   </filter>
 </svg>
@@ -198,22 +199,22 @@ td.choix, th.choix { background: #FAF3F3; }
 
 <header>
   <div class="entete">
-    <span class="etiq">Pignon · Étape 2 sur 4 · Pistes de logo</span>
-    <span class="etiq">Planche de recherche · 21 décembre 2026</span>
+    <span class="etiq">Pignon · Étape 2 sur 7 · Pistes de logo</span>
+    <span class="etiq">Planche de recherche · 23 décembre 2026</span>
   </div>
   <div class="titre">
     <h1>Trois façons d’écrire Pignon</h1>
     <div class="chapo">
-      <p>Un logotype, un bandeau d’enseigne, un symbole : trois types de marque, pas trois variantes d’une même idée. Chaque piste a d’abord été dessinée en noir, puis passée dans la palette de la stratégie, et mise à l’épreuve là où le logo vivra : un onglet de navigateur, un tampon de 25 mm, un sac kraft, une portière.</p>
+      <p>Un logotype, un bandeau d’enseigne, un symbole : trois types de marque, pas trois variantes d’une même idée. Chaque piste a d’abord été dessinée en noir, puis passée dans la palette de la stratégie, et mise à l’épreuve là où le logo vivra : un onglet de navigateur, un tampon de 25 mm, un sac kraft, une portière.</p>
       <p><strong>On recommande la piste B, le bandeau denté.</strong> Les raisons sont en bas de page. Les doutes aussi.</p>
     </div>
   </div>
   <div class="cahier">
     <div><span class="etiq">Une couleur</span>Chaque logo est complet en bleu de travail seul, ou en noir.</div>
-    <div><span class="etiq">Le rose</span>Un signal plat : un bout de filet, une dent, une contre-forme. Jamais plus de 6 % du logo.</div>
+    <div><span class="etiq">Le rose</span>Un signal plat : un bout de filet, une dent, une contre-forme. Jamais plus de 6 % du logo.</div>
     <div><span class="etiq">La dent</span>Un seul profil, droit, flancs à 20°. Jamais refermé en roue, ni en zigzag de couturière.</div>
     <div><span class="etiq">Pas d’image</span>Ni maison, ni vitrine, ni monument stéphanois. Le pignon-maison reste hors du logo.</div>
-    <div><span class="etiq">Les lettres</span>Redessinées d’après Archivo. Pas de script, pas de condensée de série.</div>
+    <div><span class="etiq">Les lettres</span>Composées en Archivo, approches retouchées ; seul le g de A est redessiné. Pas de script, pas de condensée de série.</div>
   </div>
 </header>
 
@@ -228,10 +229,10 @@ td.choix, th.choix { background: #FAF3F3; }
       <div class="vis"><svg class="logo" viewBox="0 0 635 408" role="img" aria-label="Piste A, le gn lié"><use href="#concept-a" width="635" height="408"/></svg></div>
       <div class="txt">
         <h3>Le gn lié</h3>
-        <p>Le nom seul. Le g et le n, qui font ensemble le son de « pignon », sont reliés par une barre : deux lettres, un seul trait.</p>
+        <p>Le nom seul. Le g et le n, qui ne font qu’un son, le [ɲ] de « pignon », sont reliés par une barre : deux lettres, un seul trait.</p>
       </div>
       <div class="mini">
-        <div><span class="fav"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg></span><span class="etiq">16 et 32 px</span></div>
+        <div><span class="fav"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg></span><span class="etiq">16 et 32 px</span></div>
         <div class="bleu"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a-sig" width="635" height="408"/></svg><span class="etiq">Inversé</span></div>
         <div class="kr"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a" width="635" height="408"/></svg><span class="etiq">Kraft</span></div>
         <div><span class="encre"><svg class="logo" viewBox="0 0 611 256" aria-hidden="true"><use href="#concept-a-mot" width="611" height="256"/></svg></span><span class="etiq">Tampon</span></div>
@@ -246,7 +247,7 @@ td.choix, th.choix { background: #FAF3F3; }
         <p>Le nom en réserve dans un bandeau dont le bord bas est une crémaillère droite. On lit le nom, puis le métier, puis la ville, comme une façade.</p>
       </div>
       <div class="mini">
-        <div><span class="fav"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg></span><span class="etiq">16 et 32 px</span></div>
+        <div><span class="fav"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg></span><span class="etiq">16 et 32 px</span></div>
         <div class="bleu"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b-sig" width="655" height="444"/></svg><span class="etiq">Inversé</span></div>
         <div class="kr"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b" width="655" height="444"/></svg><span class="etiq">Kraft</span></div>
         <div><span class="encre"><svg class="logo" viewBox="0 0 655 346" aria-hidden="true"><use href="#concept-b-compact" width="655" height="346"/></svg></span><span class="etiq">Tampon</span></div>
@@ -254,13 +255,13 @@ td.choix, th.choix { background: #FAF3F3; }
     </article>
     <article class="carte">
       <div class="haut"><span class="etiq">C · Symbole et logotype</span><span class="etiq">concept-c.svg</span></div>
-      <div class="vis"><svg class="logo" viewBox="0 0 708 312" role="img" aria-label="Piste C, le P-dent"><use href="#concept-c" width="708" height="312"/></svg></div>
+      <div class="vis"><svg class="logo" viewBox="0 0 708 312" role="img" aria-label="Piste C, le P denté"><use href="#concept-c" width="708" height="312"/></svg></div>
       <div class="txt">
-        <h3>Le P-dent</h3>
+        <h3>Le P denté</h3>
         <p>Un P dont la panse est une dent couchée : elle sort du fût comme une enseigne drapeau sort du mur. Le symbole tient seul, même à 16 pixels.</p>
       </div>
       <div class="mini">
-        <div><span class="fav"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg></span><span class="etiq">16 et 32 px</span></div>
+        <div><span class="fav"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg></span><span class="etiq">16 et 32 px</span></div>
         <div class="bleu"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c-sig" width="708" height="312"/></svg><span class="etiq">Inversé</span></div>
         <div class="kr"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c" width="708" height="312"/></svg><span class="etiq">Kraft</span></div>
         <div><span class="encre"><svg class="logo" viewBox="0 0 663 239" aria-hidden="true"><use href="#concept-c-compact" width="663" height="239"/></svg></span><span class="etiq">Tampon</span></div>
@@ -278,17 +279,17 @@ td.choix, th.choix { background: #FAF3F3; }
   </div>
   <div class="master">
     <span class="etiq">Master en noir · concept-a.svg</span>
-    <span class="etiq droite">Lettres redessinées d’après Archivo, largeur 70, graisse 800</span>
+    <span class="etiq droite">Archivo largeur 70, graisse 800, g redessiné</span>
     <svg class="logo" viewBox="0 0 635 408" role="img" aria-label="Piste A, le gn lié, en noir"><use href="#concept-a" width="635" height="408"/></svg>
   </div>
   <div class="argu">
     <div>
       <div class="rubrique"><span class="etiq">L’idée</span><p>Dans « Pignon », le g et le n se prononcent ensemble. On les a attachés. L’oreille du g d’Archivo disparaît, une barre posée sur la hauteur d’x la remplace et va s’appuyer sur le fût du n.</p></div>
-      <div class="rubrique"><span class="etiq">Ce que ça dit</span><p>Un son, un trait. C’est la paire la plus française du nom, celle qu’un Anglais prononce mal, et c’est là que la marque prend sa voix. Le reste du mot reste sage, ce qui rend la liaison visible.</p></div>
+      <div class="rubrique"><span class="etiq">Ce que ça dit</span><p>Un son, un trait. C’est la paire la plus française du nom, celle qu’un Anglais prononce mal, et c’est là que la marque prend sa voix. Les autres lettres restent sages, ce qui rend la liaison visible.</p></div>
       <div class="rubrique"><span class="etiq">Territoire</span><p>Le bandeau d’enseigne, sans le cadre : le nom, un filet, le métier, la ville, dans l’ordre d’une façade. La dentelure n’entre pas dans le logo, elle reste libre pour le reste de l’identité.</p></div>
       <div class="rubrique"><span class="etiq">Forces</span><p>La plus sobre des trois, et celle qui vieillira le moins. Elle se lit d’abord comme un nom. Elle passe partout où passe une ligne de texte : en-tête de devis, signature d’e-mail, gravure.</p></div>
-      <div class="rubrique"><span class="etiq">Risques</span><p>La liaison est un détail. En dessous de 24 px de haut on ne la voit plus : il reste un mot bien composé, sans signe à lui. Le favicon « gn » se lit à 32 px et se tasse à 16. Sans dent ni bandeau, cette piste compte sur le reste de l’identité pour être reconnue.</p></div>
-      <div class="rubrique"><span class="etiq">Notes de la DA</span><p>Mot dessiné sur mesure, sans script ni condensée de série, avec la paire « gn » comme détail propre. Ni maison ni roue. Le rose n’est que le bout du filet : 0,8 % du logo. Seul écart : pas de dentelure en signature.</p></div>
+      <div class="rubrique"><span class="etiq">Risques</span><p>La liaison est un détail. En dessous de 24 px de haut on ne la voit plus : il reste un mot bien composé, sans signe à lui. Le favicon « gn » se lit à 32 px et se tasse à 16. Sans dent ni bandeau, cette piste compte sur le reste de l’identité pour être reconnue.</p></div>
+      <div class="rubrique"><span class="etiq">Face à la direction créative</span><p>Mot composé en Archivo, sans script ni condensée de série, avec la paire « gn » redessinée comme seul détail propre. Ni maison ni roue. Le rose n’est que le bout du filet : 0,8 % du logo. Seul écart : pas de dentelure en signature.</p></div>
     </div>
     <div class="epure-cadre"><span class="etiq">Construction</span><svg class="epure" viewBox="0 0 560 300" role="img" aria-label="Construction de la piste A : l’oreille du g devient une barre qui rejoint le n"><defs><clipPath id="epure-a-clip"><rect x="108" y="0" width="239.71" height="300"/></clipPath></defs><line x1="0" y1="62" x2="560" y2="62" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><text x="6" y="57" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">capitale</text><line x1="0" y1="96.77" x2="560" y2="96.77" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><text x="6" y="91.77" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">hauteur d’x</text><line x1="0" y1="212" x2="560" y2="212" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><text x="6" y="207" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">ligne de base</text><path clip-path="url(#epure-a-clip)" fill="#111111" d="M0.79 212L0.79 61.78L58.96 61.78Q73.83 61.78 83.01 67.79Q92.19 73.81 96.35 84.85Q100.5 95.89 100.5 110.54Q100.5 125.63 95.91 137.11Q91.32 148.59 82.13 155.15Q72.95 161.71 58.96 161.71L35.34 161.71L35.34 212Z M35.34 133.5L51.52 133.5Q59.17 133.5 62.35 127.38Q65.52 121.26 65.52 111.64Q65.52 104.42 64.2 99.61Q62.89 94.8 59.61 92.5Q56.33 90.21 50.87 90.21L35.34 90.21Z M113.4 80.37L113.4 53.69L144.23 53.69L144.23 80.37Z M113.4 212L113.4 96.77L144.23 96.77L144.23 212Z M184.69 256.17Q175.94 256.17 169.27 252.34Q162.6 248.52 158.88 241.85Q155.17 235.18 155.17 227.09Q155.17 218.78 159.65 212.22Q164.13 205.66 171.13 201.94Q165.88 198.66 162.93 193.74Q159.98 188.82 159.98 182.7Q159.98 175.7 164.46 169.69Q168.94 163.68 177.69 161.05Q170.91 155.8 167.08 148.59Q163.26 141.37 163.26 132.19Q163.26 119.94 168.07 111.42Q172.88 102.89 182.06 98.52Q191.24 94.14 203.71 94.14Q208.3 94.14 212.13 94.69Q215.95 95.24 219.01 96.55L220.76 96.77L267.99 96.77L267.99 117.1L241.54 117.1Q244.16 123.66 244.16 131.53Q244.16 142.9 239.79 151.43Q235.41 159.96 227.21 164.66Q219.01 169.36 207.86 169.36L197.15 169.36Q192.34 169.36 189.71 171.22Q187.09 173.08 187.09 177.01Q187.09 180.73 189.82 182.59Q192.56 184.45 197.15 184.45L222.73 184.45Q237.82 184.45 245.47 194.07Q253.13 203.69 253.13 217.9Q253.13 228.4 248.75 237.04Q244.38 245.67 236.18 250.92Q227.98 256.17 216.17 256.17Z M196.27 235.18L211.14 235.18Q214.86 235.18 217.7 233.54Q220.55 231.9 222.08 228.95Q223.61 225.99 223.61 222.28Q223.61 216.37 220.33 212.87Q217.05 209.38 212.02 209.38L196.27 209.38Q191.24 209.38 187.86 212.87Q184.47 216.37 184.47 222.06Q184.47 227.96 187.86 231.57Q191.24 235.18 196.27 235.18Z M203.71 149.68Q209.39 149.68 211.91 145.42Q214.42 141.15 214.42 131.75Q214.42 122.35 211.91 118.09Q209.39 113.82 203.71 113.82Q198.24 113.82 195.62 118.09Q192.99 122.35 192.99 131.75Q192.99 137.87 194.09 141.92Q195.18 145.97 197.59 147.82Q199.99 149.68 203.71 149.68Z M261.43 212L261.43 96.77L288.11 96.77L289.86 110.98L290.95 110.98Q293.8 105.08 297.62 101.36Q301.45 97.64 306.59 95.89Q311.73 94.14 317.85 94.14Q327.25 94.14 333.15 97.75Q339.06 101.36 341.79 108.47Q344.52 115.57 344.52 126.29L344.52 212L313.69 212L313.69 134.59Q313.69 131.75 313.15 129.46Q312.6 127.16 311.51 125.52Q310.41 123.88 308.66 123.01Q306.92 122.13 304.51 122.13Q300.36 122.13 297.62 124.97Q294.89 127.82 293.58 132.95Q292.27 138.09 292.27 145.31L292.27 212Z M404.44 214.62Q389.57 214.62 379.62 208.28Q369.67 201.94 364.64 188.6Q359.61 175.27 359.61 154.27Q359.61 133.28 364.64 120.05Q369.67 106.83 379.62 100.48Q389.57 94.14 404.44 94.14Q419.31 94.14 429.26 100.48Q439.2 106.83 444.23 120.05Q449.26 133.28 449.26 154.27Q449.26 175.27 444.23 188.6Q439.2 201.94 429.26 208.28Q419.31 214.62 404.44 214.62Z M404.44 189.92Q409.25 189.92 412.09 187.4Q414.93 184.89 416.24 178.98Q417.56 173.08 417.56 163.24L417.56 145.53Q417.56 135.47 416.24 129.67Q414.93 123.88 412.09 121.37Q409.25 118.85 404.44 118.85Q399.63 118.85 396.67 121.37Q393.72 123.88 392.52 129.67Q391.32 135.47 391.32 145.53L391.32 163.24Q391.32 173.08 392.52 178.98Q393.72 184.89 396.67 187.4Q399.63 189.92 404.44 189.92Z M464.57 212L464.57 96.77L491.24 96.77L492.99 110.98L494.09 110.98Q496.93 105.08 500.76 101.36Q504.58 97.64 509.72 95.89Q514.86 94.14 520.98 94.14Q530.38 94.14 536.29 97.75Q542.19 101.36 544.93 108.47Q547.66 115.57 547.66 126.29L547.66 212L516.83 212L516.83 134.59Q516.83 131.75 516.28 129.46Q515.73 127.16 514.64 125.52Q513.55 123.88 511.8 123.01Q510.05 122.13 507.64 122.13Q503.49 122.13 500.76 124.97Q498.02 127.82 496.71 132.95Q495.4 138.09 495.4 145.31L495.4 212Z"/><path fill="none" stroke="#5E5A52" stroke-width="1.2" stroke-dasharray="4 3" d="M247.34 96.77L220.76 96.77L219.01 96.55Q223.61 93.05 226.23 87.8Q228.85 82.55 229.51 75.99L253.34 75.99Q253.34 85.4 250.72 91.19Q249.29 94.35 247.34 96.77Z"/><line x1="255.34" y1="79.99" x2="424" y2="30" stroke="#5E5A52" stroke-width="1"/><text x="428" y="26" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">oreille d’origine</text><text x="428" y="40" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">(Archivo), retirée</text><line x1="255.77" y1="106.93" x2="424" y2="136.77" stroke="#5E5A52" stroke-width="1"/><text x="428" y="140.77" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">barre de liaison</text><text x="428" y="154.77" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">posée sur l’x</text><text x="428" y="246" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">un son [ɲ],</text><text x="428" y="260" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">un seul trait</text></svg></div>
   </div>
@@ -302,9 +303,9 @@ td.choix, th.choix { background: #FAF3F3; }
     <div class="test">
       <div class="scene s16">
         <div class="navig"><div class="onglet"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg><span>Pignon, atelier de design graphique</span><i>×</i></div><div class="barre"></div></div>
-        <div class="loupes"><figure><canvas width="16" height="16" data-src="concept-a-favicon.svg"></canvas><figcaption>16 × 16 px réels, ×7</figcaption></figure><figure><div class="reel"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg></div><figcaption>16 et 32 px</figcaption></figure></div>
+        <div class="loupes"><figure><canvas width="16" height="16" data-src="concept-a-favicon.svg"></canvas><figcaption>16 × 16 px réels, ×7</figcaption></figure><figure><div class="reel"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-a-favicon"/></svg></div><figcaption>16 et 32 px</figcaption></figure></div>
       </div>
-      <div class="legende"><div class="ligne1"><h4>Favicon, 16 px</h4><span class="verdict v-juste">Juste</span></div><p>Le « gn » se lit à 32 px. À 16, le g se bouche et la barre se confond avec le n.</p></div>
+      <div class="legende"><div class="ligne1"><h4>Favicon, 16 px</h4><span class="verdict v-juste">Juste</span></div><p>Le « gn » se lit à 32 px. À 16, le g se bouche et la barre se confond avec le n.</p></div>
     </div>
     <div class="test">
       <div class="scene s1c"><div class="noir"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a" width="635" height="408"/></svg></div><div class="bleu1"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a" width="635" height="408"/></svg></div></div>
@@ -320,15 +321,15 @@ td.choix, th.choix { background: #FAF3F3; }
     </div>
     <div class="test">
       <div class="scene stampon">
-        <div class="papier-tampon"><span class="encre tampon-25"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a" width="635" height="408"/></svg></span><span class="encre tampon-25"><svg class="logo" viewBox="0 0 611 256" aria-hidden="true"><use href="#concept-a-mot" width="611" height="256"/></svg></span><span class="cote">25 mm, taille réelle</span></div>
+        <div class="papier-tampon"><span class="encre tampon-25"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a" width="635" height="408"/></svg></span><span class="encre tampon-25"><svg class="logo" viewBox="0 0 611 256" aria-hidden="true"><use href="#concept-a-mot" width="611" height="256"/></svg></span><span class="cote">25 mm, taille réelle</span></div>
         <div class="loupe-tampon"><div class="zoom encre tampon-25"><svg class="logo" viewBox="0 0 611 256" aria-hidden="true"><use href="#concept-a-mot" width="611" height="256"/></svg></div></div>
       </div>
-      <div class="legende"><div class="ligne1"><h4>Tampon de 25 mm</h4><span class="verdict v-ok">Nom seul</span></div><p>Le nom seul garde 6 mm de capitale. Le bloc complet bouche ses deux lignes : il lui faut 50 mm.</p></div>
+      <div class="legende"><div class="ligne1"><h4>Tampon de 25 mm</h4><span class="verdict v-ok">Nom seul</span></div><p>Le nom seul garde 6 mm de capitale. Le bloc complet bouche ses deux lignes : il lui faut 50 mm.</p></div>
     </div>
     <div class="test">
       <div class="scene svan">
-        <svg class="van" viewBox="0 0 377 232" aria-hidden="true"><rect y="206" width="377" height="26" fill="#CFCAC0"/><path d="M-10 26H318Q342 26 346 50L356 176Q357 194 340 194H-10Z" fill="#FBFBF9" stroke="#B9B4A9"/><rect x="-10" y="182" width="366" height="12" fill="#DEDAD1"/><path d="M56 32V182M232 32V182" stroke="#C9C4B9" stroke-width="1.5"/><rect x="218" y="96" width="8" height="24" rx="2" fill="#C9C4B9"/><circle cx="296" cy="196" r="36" fill="#E4E0D6"/><circle cx="296" cy="196" r="28" fill="#2A2B2E"/><circle cx="296" cy="196" r="11" fill="#8D8A84"/></svg>
-        <span class="cote">≈ 90 cm</span>
+        <svg class="van" viewBox="0 0 377 232" aria-hidden="true"><rect y="206" width="377" height="26" fill="#CFCAC0"/><path d="M-10 26H318Q342 26 346 50L356 176Q357 194 340 194H-10Z" fill="#FBFBF9" stroke="#B9B4A9"/><rect x="-10" y="182" width="366" height="12" fill="#DEDAD1"/><path d="M48 32V182M244 32V182" stroke="#C9C4B9" stroke-width="1.5"/><rect x="228" y="98" width="8" height="24" rx="2" fill="#C9C4B9"/><circle cx="296" cy="196" r="36" fill="#E4E0D6"/><circle cx="296" cy="196" r="28" fill="#2A2B2E"/><circle cx="296" cy="196" r="11" fill="#8D8A84"/></svg>
+        <span class="cote">≈ 90 cm</span>
         <div class="lettrage"><svg class="logo" viewBox="0 0 635 408" aria-hidden="true"><use href="#concept-a-sig" width="635" height="408"/></svg></div>
       </div>
       <div class="legende"><div class="ligne1"><h4>Portière de camionnette</h4><span class="verdict v-juste">Correct</span></div><p>Lisible de loin, mais rien à retenir d’un coup d’œil : un nom bien écrit, pas encore une enseigne.</p></div>
@@ -341,7 +342,7 @@ td.choix, th.choix { background: #FAF3F3; }
   <div class="piste-tete">
     <div class="lettre">B</div>
     <div><p class="etiq type">Bandeau d’enseigne · le mot dans une forme</p><h2>Le bandeau denté</h2></div>
-    <p class="idee">Une enseigne réduite à l’essentiel : un bandeau. Le nom s’y découpe en réserve, et le bord bas est une crémaillère droite dont la dernière dent passe au rose.</p>
+    <p class="idee">Une enseigne réduite à son bandeau. Le nom s’y découpe en réserve, et le bord bas est une crémaillère droite dont la dernière dent passe au rose.</p>
   </div>
   <div class="master">
     <span class="etiq">Master en noir · concept-b.svg</span>
@@ -353,11 +354,11 @@ td.choix, th.choix { background: #FAF3F3; }
       <div class="rubrique"><span class="etiq">L’idée</span><p>On lit le nom, puis le métier, puis la ville : l’ordre d’une façade. Le bandeau porte le nom, la crémaillère le termine. Neuf dents, une seule en rose.</p></div>
       <div class="rubrique"><span class="etiq">Ce que ça dit</span><p>La crémaillère, c’est la dent du pignon de vélo déroulée à plat. C’est aussi le lambrequin d’un store et le bord d’un timbre. Une forme pour les trois, et pas de roue : personne n’y verra un marchand de cycles.</p></div>
       <div class="rubrique"><span class="etiq">Territoire</span><p>Le bandeau d’enseigne et la dentelure, ensemble. Ensuite, la dent sert de séparateur, de bordure et de découpe, sur le site comme sur les devis.</p></div>
-      <div class="rubrique"><span class="etiq">Forces</span><p>C’est la piste qui fait le plus enseigne. Sur une portière ou au-dessus d’une vitrine, elle se voit de l’autre côté de la rue. Le bandeau seul, sans les lignes, garde 5 mm de capitale sur un tampon de 25 mm.</p></div>
-      <div class="rubrique"><span class="etiq">Risques</span><p>Un grand aplat encre mal sur un tampon en caoutchouc : il faudra une version au trait pour la gravure. En favicon et en couleur, un P blanc sur fond bleu rappelle le panneau de stationnement ; les dents l’en distinguent, de justesse à 16 px. Et le bandeau pèse lourd sur une page : il lui faut de l’air.</p></div>
-      <div class="rubrique"><span class="etiq">Notes de la DA</span><p>Le mot d’abord, dans un bandeau, avec une seule dentelure en signature : c’est la piste la plus proche de la note. Dent droite, flancs à 20°, jamais refermée. Rose : une dent sur neuf, 1,1 % du logo.</p></div>
+      <div class="rubrique"><span class="etiq">Forces</span><p>C’est la piste qui fait le plus enseigne. Sur une portière ou au-dessus d’une vitrine, elle se voit de l’autre côté de la rue. Le bandeau seul, sans les lignes, garde 5 mm de capitale sur un tampon de 25 mm.</p></div>
+      <div class="rubrique"><span class="etiq">Risques</span><p>Un grand aplat encre mal sur un tampon en caoutchouc : il faudra une version au trait pour la gravure. En favicon et en couleur, un P blanc sur fond bleu rappelle le panneau de stationnement ; les dents l’en distinguent, de justesse à 16 px. Et le bandeau pèse lourd sur une page : il lui faut de l’air.</p></div>
+      <div class="rubrique"><span class="etiq">Face à la direction créative</span><p>Le mot d’abord, dans un bandeau, avec une seule dentelure en signature : c’est la piste la plus proche de la direction créative. Dent droite, flancs à 20°, jamais refermée. Rose : une dent sur neuf, 1,1 % du logo.</p></div>
     </div>
-    <div class="epure-cadre"><span class="etiq">Construction</span><svg class="epure" viewBox="0 0 560 340" role="img" aria-label="Construction de la piste B : la dent de crémaillère, flancs à 20°"><path fill="#111111" d="M-96 20L520 20L520 150L507.45 150L476.88 234L507.45 149.4L378.55 149.4L409.12 234L378.55 150L353.45 150L322.88 234L255.12 234L224.55 150L199.45 150L168.88 234L101.12 234L70.55 150L45.45 150L14.88 234L-52.88 234L-83.45 150L-96 150Z"/><path fill="#A8A398" d="M378.55 149.4L507.45 149.4L476.88 234L409.12 234Z"/><line x1="101.12" y1="144" x2="101.12" y2="234" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><path d="M101.12 182A52 52 0 0 1 83.33 185.14" fill="none" stroke="#5E5A52" stroke-width="1"/><text x="55.12" y="176" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">20°</text><line x1="212" y1="150" x2="212" y2="234" stroke="#5E5A52" stroke-width="1"/><line x1="207" y1="150" x2="217" y2="150" stroke="#5E5A52" stroke-width="1"/><line x1="207" y1="234" x2="217" y2="234" stroke="#5E5A52" stroke-width="1"/><text x="220" y="196" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start"></text><text x="212" y="252" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">0,26 C</text><line x1="135" y1="278" x2="289" y2="278" stroke="#5E5A52" stroke-width="1"/><line x1="135" y1="273" x2="135" y2="283" stroke="#5E5A52" stroke-width="1"/><line x1="289" y1="273" x2="289" y2="283" stroke="#5E5A52" stroke-width="1"/><text x="212" y="294" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">pas 0,52 C</text><line x1="443" y1="238" x2="443" y2="256" stroke="#5E5A52" stroke-width="1"/><text x="548" y="270" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="end">dernière dent : le signal rose</text><text x="16" y="314" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">C : hauteur de capitale du nom. Flancs à 20°, l’angle</text><text x="16" y="330" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">d’une crémaillère normalisée. Bord droit, jamais en roue.</text></svg></div>
+    <div class="epure-cadre"><span class="etiq">Construction</span><svg class="epure" viewBox="0 0 560 340" role="img" aria-label="Construction de la piste B : la dent de crémaillère, flancs à 20°"><path fill="#111111" d="M-96 20L520 20L520 150L507.45 150L476.88 234L507.45 149.4L378.55 149.4L409.12 234L378.55 150L353.45 150L322.88 234L255.12 234L224.55 150L199.45 150L168.88 234L101.12 234L70.55 150L45.45 150L14.88 234L-52.88 234L-83.45 150L-96 150Z"/><path fill="#A8A398" d="M378.55 149.4L507.45 149.4L476.88 234L409.12 234Z"/><line x1="101.12" y1="144" x2="101.12" y2="234" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><path d="M101.12 182A52 52 0 0 1 83.33 185.14" fill="none" stroke="#5E5A52" stroke-width="1"/><text x="55.12" y="176" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">20°</text><line x1="212" y1="150" x2="212" y2="234" stroke="#5E5A52" stroke-width="1"/><line x1="207" y1="150" x2="217" y2="150" stroke="#5E5A52" stroke-width="1"/><line x1="207" y1="234" x2="217" y2="234" stroke="#5E5A52" stroke-width="1"/><text x="220" y="196" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start"></text><text x="212" y="252" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">0,26 C</text><line x1="135" y1="278" x2="289" y2="278" stroke="#5E5A52" stroke-width="1"/><line x1="135" y1="273" x2="135" y2="283" stroke="#5E5A52" stroke-width="1"/><line x1="289" y1="273" x2="289" y2="283" stroke="#5E5A52" stroke-width="1"/><text x="212" y="294" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">pas 0,52 C</text><line x1="443" y1="238" x2="443" y2="256" stroke="#5E5A52" stroke-width="1"/><text x="548" y="270" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="end">dernière dent : le signal rose</text><text x="16" y="314" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">C : hauteur de capitale du nom. Flancs à 20°, l’angle</text><text x="16" y="330" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">d’une crémaillère normalisée. Bord droit, jamais en roue.</text></svg></div>
   </div>
   <div class="couleur">
     <div class="c-enduit"><span class="etiq">Premier passage couleur · sur blanc d’enduit</span><svg class="logo" viewBox="0 0 655 444" role="img" aria-label="Piste B en couleur"><use href="#concept-b-sig" width="655" height="444"/></svg></div>
@@ -369,9 +370,9 @@ td.choix, th.choix { background: #FAF3F3; }
     <div class="test">
       <div class="scene s16">
         <div class="navig"><div class="onglet"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg><span>Pignon, atelier de design graphique</span><i>×</i></div><div class="barre"></div></div>
-        <div class="loupes"><figure><canvas width="16" height="16" data-src="concept-b-favicon.svg"></canvas><figcaption>16 × 16 px réels, ×7</figcaption></figure><figure><div class="reel"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg></div><figcaption>16 et 32 px</figcaption></figure></div>
+        <div class="loupes"><figure><canvas width="16" height="16" data-src="concept-b-favicon.svg"></canvas><figcaption>16 × 16 px réels, ×7</figcaption></figure><figure><div class="reel"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-b-favicon"/></svg></div><figcaption>16 et 32 px</figcaption></figure></div>
       </div>
-      <div class="legende"><div class="ligne1"><h4>Favicon, 16 px</h4><span class="verdict v-juste">Juste</span></div><p>Le P et les trois dents passent. En bleu, un P blanc dans un carré frôle le panneau « P » : à redessiner à l’étape 3.</p></div>
+      <div class="legende"><div class="ligne1"><h4>Favicon, 16 px</h4><span class="verdict v-juste">Juste</span></div><p>Le P et les trois dents passent. En bleu, un P blanc dans un carré frôle le panneau « P » : à redessiner à l’étape 3.</p></div>
     </div>
     <div class="test">
       <div class="scene s1c"><div class="noir"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b" width="655" height="444"/></svg></div><div class="bleu1"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b" width="655" height="444"/></svg></div></div>
@@ -387,15 +388,15 @@ td.choix, th.choix { background: #FAF3F3; }
     </div>
     <div class="test">
       <div class="scene stampon">
-        <div class="papier-tampon"><span class="encre tampon-25"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b" width="655" height="444"/></svg></span><span class="encre tampon-25"><svg class="logo" viewBox="0 0 655 346" aria-hidden="true"><use href="#concept-b-compact" width="655" height="346"/></svg></span><span class="cote">25 mm, taille réelle</span></div>
+        <div class="papier-tampon"><span class="encre tampon-25"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b" width="655" height="444"/></svg></span><span class="encre tampon-25"><svg class="logo" viewBox="0 0 655 346" aria-hidden="true"><use href="#concept-b-compact" width="655" height="346"/></svg></span><span class="cote">25 mm, taille réelle</span></div>
         <div class="loupe-tampon"><div class="zoom encre tampon-25"><svg class="logo" viewBox="0 0 655 346" aria-hidden="true"><use href="#concept-b-compact" width="655" height="346"/></svg></div></div>
       </div>
-      <div class="legende"><div class="ligne1"><h4>Tampon de 25 mm</h4><span class="verdict v-adapter">À adapter</span></div><p>Le bandeau seul se lit (5 mm de capitale), mais un aplat de cette taille encre mal : version au trait à dessiner. Bloc complet à partir de 50 mm.</p></div>
+      <div class="legende"><div class="ligne1"><h4>Tampon de 25 mm</h4><span class="verdict v-adapter">À adapter</span></div><p>Le bandeau seul se lit (5 mm de capitale), mais un aplat de cette taille encre mal : version au trait à dessiner. Bloc complet à partir de 50 mm.</p></div>
     </div>
     <div class="test">
       <div class="scene svan">
-        <svg class="van" viewBox="0 0 377 232" aria-hidden="true"><rect y="206" width="377" height="26" fill="#CFCAC0"/><path d="M-10 26H318Q342 26 346 50L356 176Q357 194 340 194H-10Z" fill="#FBFBF9" stroke="#B9B4A9"/><rect x="-10" y="182" width="366" height="12" fill="#DEDAD1"/><path d="M56 32V182M232 32V182" stroke="#C9C4B9" stroke-width="1.5"/><rect x="218" y="96" width="8" height="24" rx="2" fill="#C9C4B9"/><circle cx="296" cy="196" r="36" fill="#E4E0D6"/><circle cx="296" cy="196" r="28" fill="#2A2B2E"/><circle cx="296" cy="196" r="11" fill="#8D8A84"/></svg>
-        <span class="cote">≈ 90 cm</span>
+        <svg class="van" viewBox="0 0 377 232" aria-hidden="true"><rect y="206" width="377" height="26" fill="#CFCAC0"/><path d="M-10 26H318Q342 26 346 50L356 176Q357 194 340 194H-10Z" fill="#FBFBF9" stroke="#B9B4A9"/><rect x="-10" y="182" width="366" height="12" fill="#DEDAD1"/><path d="M48 32V182M244 32V182" stroke="#C9C4B9" stroke-width="1.5"/><rect x="228" y="98" width="8" height="24" rx="2" fill="#C9C4B9"/><circle cx="296" cy="196" r="36" fill="#E4E0D6"/><circle cx="296" cy="196" r="28" fill="#2A2B2E"/><circle cx="296" cy="196" r="11" fill="#8D8A84"/></svg>
+        <span class="cote">≈ 90 cm</span>
         <div class="lettrage"><svg class="logo" viewBox="0 0 655 444" aria-hidden="true"><use href="#concept-b-sig" width="655" height="444"/></svg></div>
       </div>
       <div class="legende"><div class="ligne1"><h4>Portière de camionnette</h4><span class="verdict v-ok">Très bien</span></div><p>C’est son terrain : un bandeau sur une porte, c’est une enseigne qui roule.</p></div>
@@ -407,24 +408,24 @@ td.choix, th.choix { background: #FAF3F3; }
 <section class="piste" id="piste-c">
   <div class="piste-tete">
     <div class="lettre">C</div>
-    <div><p class="etiq type">Symbole et logotype</p><h2>Le P-dent</h2></div>
+    <div><p class="etiq type">Symbole et logotype</p><h2>Le P denté</h2></div>
     <p class="idee">Un monogramme : le P de Pignon, dont la panse est une dent de crémaillère couchée. À côté, le nom et les deux lignes, alignés sur le symbole.</p>
   </div>
   <div class="master">
     <span class="etiq">Master en noir · concept-c.svg</span>
     <span class="etiq droite">Symbole seul : concept-c-symbole.svg</span>
-    <svg class="logo" viewBox="0 0 708 312" role="img" aria-label="Piste C, le P-dent, en noir"><use href="#concept-c" width="708" height="312"/></svg>
+    <svg class="logo" viewBox="0 0 708 312" role="img" aria-label="Piste C, le P denté, en noir"><use href="#concept-c" width="708" height="312"/></svg>
   </div>
   <div class="argu">
     <div>
       <div class="rubrique"><span class="etiq">L’idée</span><p>Un fût, et une dent qui en sort comme une enseigne drapeau sort d’un mur. La contre-forme suit les flancs de la dent : en couleur, c’est elle qui passe au rose.</p></div>
       <div class="rubrique"><span class="etiq">Ce que ça dit</span><p>La dent et l’enseigne dans une seule lettre. Vu du trottoir, c’est un panneau qui dépasse ; vu de l’atelier, une pièce de mécanique.</p></div>
       <div class="rubrique"><span class="etiq">Territoire</span><p>La dentelure, réduite à une dent. Le nom reprend la composition du bandeau : nom, métier, ville.</p></div>
-      <div class="rubrique"><span class="etiq">Forces</span><p>Le plus net à 16 px, et le seul qui marche sans le nom : pastille, tampon carré, broderie sur un tablier, découpe vinyle. Simple à graver.</p></div>
+      <div class="rubrique"><span class="etiq">Forces</span><p>Le plus net à 16 px, et le seul qui marche sans le nom : pastille, tampon carré, broderie sur un tablier, découpe vinyle. Simple à graver.</p></div>
       <div class="rubrique"><span class="etiq">Risques</span><p>Un P seul est aussi une lettre de panneau : en blanc dans un carré bleu, on lirait « parking ». Il doit rester bleu sur fond clair. À côté du nom, le double P bégaie un peu. Et une forme pointue au bout d’un mât peut passer pour un fanion.</p></div>
-      <div class="rubrique"><span class="etiq">Notes de la DA</span><p>Un symbole, pas un pictogramme : pas de maison, pas de vitrine, pas de roue. Il prend la dent et laisse le pignon-maison de côté. Rose : la contre-forme, 5,2 % du logo, vide en une couleur. Le mot passe en second, ce qui va contre la note.</p></div>
+      <div class="rubrique"><span class="etiq">Face à la direction créative</span><p>Un symbole, pas un pictogramme : pas de maison, pas de vitrine, pas de roue. Il prend la dent et laisse le pignon-maison de côté. Rose : la contre-forme, 5,2 % du logo, vide en une couleur. Le mot passe en second, ce qui va contre la direction créative.</p></div>
     </div>
-    <div class="epure-cadre"><span class="etiq">Construction</span><svg class="epure" viewBox="0 0 560 340" role="img" aria-label="Construction de la piste C : un fût et une dent couchée, flancs à 20°"><path fill="#111111" d="M150 34L217.5 34L341.7 79.21L341.7 161.59L217.5 206.8L217.5 304L150 304Z M217.5 73.15L217.5 167.65L278.25 145.54L278.25 95.26Z"/><path fill="none" stroke="#5E5A52" stroke-width="1.2" stroke-dasharray="4 3" d="M217.5 73.15L278.25 95.26L278.25 145.54L217.5 167.65Z"/><line x1="128" y1="34" x2="128" y2="304" stroke="#5E5A52" stroke-width="1"/><line x1="123" y1="34" x2="133" y2="34" stroke="#5E5A52" stroke-width="1"/><line x1="123" y1="304" x2="133" y2="304" stroke="#5E5A52" stroke-width="1"/><text x="120" y="173" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="end">h</text><line x1="150" y1="322" x2="217.5" y2="322" stroke="#5E5A52" stroke-width="1"/><line x1="150" y1="317" x2="150" y2="327" stroke="#5E5A52" stroke-width="1"/><line x1="217.5" y1="317" x2="217.5" y2="327" stroke="#5E5A52" stroke-width="1"/><text x="183.75" y="338" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">0,25 h</text><line x1="363.7" y1="34" x2="363.7" y2="206.8" stroke="#5E5A52" stroke-width="1"/><line x1="358.7" y1="34" x2="368.7" y2="34" stroke="#5E5A52" stroke-width="1"/><line x1="358.7" y1="206.8" x2="368.7" y2="206.8" stroke="#5E5A52" stroke-width="1"/><text x="371.7" y="124.4" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">0,64 h</text><line x1="217.5" y1="22" x2="341.7" y2="22" stroke="#5E5A52" stroke-width="1"/><line x1="217.5" y1="17" x2="217.5" y2="27" stroke="#5E5A52" stroke-width="1"/><line x1="341.7" y1="17" x2="341.7" y2="27" stroke="#5E5A52" stroke-width="1"/><text x="279.6" y="16" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">0,46 h</text><line x1="217.5" y1="34" x2="327.5" y2="34" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><path d="M309.5 34A92 92 0 0 1 303.95 65.47" fill="none" stroke="#5E5A52" stroke-width="1"/><text x="315.5" y="60" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">20°</text><line x1="247.88" y1="157.65" x2="336" y2="270.8" stroke="#5E5A52" stroke-width="1"/><text x="340" y="274.8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">contre-forme : rose en couleur,</text><text x="340" y="288.8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">vide en une couleur</text></svg></div>
+    <div class="epure-cadre"><span class="etiq">Construction</span><svg class="epure" viewBox="0 0 560 340" role="img" aria-label="Construction de la piste C : un fût et une dent couchée, flancs à 20°"><path fill="#111111" d="M150 34L217.5 34L341.7 79.21L341.7 161.59L217.5 206.8L217.5 304L150 304Z M217.5 73.15L217.5 167.65L278.25 145.54L278.25 95.26Z"/><path fill="none" stroke="#5E5A52" stroke-width="1.2" stroke-dasharray="4 3" d="M217.5 73.15L278.25 95.26L278.25 145.54L217.5 167.65Z"/><line x1="128" y1="34" x2="128" y2="304" stroke="#5E5A52" stroke-width="1"/><line x1="123" y1="34" x2="133" y2="34" stroke="#5E5A52" stroke-width="1"/><line x1="123" y1="304" x2="133" y2="304" stroke="#5E5A52" stroke-width="1"/><text x="120" y="173" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="end">h</text><line x1="150" y1="322" x2="217.5" y2="322" stroke="#5E5A52" stroke-width="1"/><line x1="150" y1="317" x2="150" y2="327" stroke="#5E5A52" stroke-width="1"/><line x1="217.5" y1="317" x2="217.5" y2="327" stroke="#5E5A52" stroke-width="1"/><text x="183.75" y="338" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">0,25 h</text><line x1="363.7" y1="34" x2="363.7" y2="206.8" stroke="#5E5A52" stroke-width="1"/><line x1="358.7" y1="34" x2="368.7" y2="34" stroke="#5E5A52" stroke-width="1"/><line x1="358.7" y1="206.8" x2="368.7" y2="206.8" stroke="#5E5A52" stroke-width="1"/><text x="371.7" y="124.4" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">0,64 h</text><line x1="217.5" y1="22" x2="341.7" y2="22" stroke="#5E5A52" stroke-width="1"/><line x1="217.5" y1="17" x2="217.5" y2="27" stroke="#5E5A52" stroke-width="1"/><line x1="341.7" y1="17" x2="341.7" y2="27" stroke="#5E5A52" stroke-width="1"/><text x="279.6" y="16" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="middle">0,46 h</text><line x1="217.5" y1="34" x2="327.5" y2="34" stroke="#5E5A52" stroke-width="1" stroke-dasharray="3 3"/><path d="M309.5 34A92 92 0 0 1 303.95 65.47" fill="none" stroke="#5E5A52" stroke-width="1"/><text x="315.5" y="60" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">20°</text><line x1="247.88" y1="157.65" x2="336" y2="270.8" stroke="#5E5A52" stroke-width="1"/><text x="340" y="274.8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">contre-forme : rose en couleur,</text><text x="340" y="288.8" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" fill="#5E5A52" text-anchor="start">vide en une couleur</text></svg></div>
   </div>
   <div class="couleur">
     <div class="c-enduit"><span class="etiq">Premier passage couleur · sur blanc d’enduit</span><svg class="logo" viewBox="0 0 708 312" role="img" aria-label="Piste C en couleur"><use href="#concept-c-sig" width="708" height="312"/></svg></div>
@@ -436,9 +437,9 @@ td.choix, th.choix { background: #FAF3F3; }
     <div class="test">
       <div class="scene s16">
         <div class="navig"><div class="onglet"><svg viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg><span>Pignon, atelier de design graphique</span><i>×</i></div><div class="barre"></div></div>
-        <div class="loupes"><figure><canvas width="16" height="16" data-src="concept-c-symbole.svg"></canvas><figcaption>16 × 16 px réels, ×7</figcaption></figure><figure><div class="reel"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg></div><figcaption>16 et 32 px</figcaption></figure></div>
+        <div class="loupes"><figure><canvas width="16" height="16" data-src="concept-c-symbole.svg"></canvas><figcaption>16 × 16 px réels, ×7</figcaption></figure><figure><div class="reel"><svg width="16" height="16" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg><svg width="32" height="32" viewBox="0 0 256 256" aria-hidden="true"><use href="#concept-c-symbole"/></svg></div><figcaption>16 et 32 px</figcaption></figure></div>
       </div>
-      <div class="legende"><div class="ligne1"><h4>Favicon, 16 px</h4><span class="verdict v-ok">Très bien</span></div><p>Un fût, une dent, un vide : rien ne se bouche. Le meilleur des trois à cette taille.</p></div>
+      <div class="legende"><div class="ligne1"><h4>Favicon, 16 px</h4><span class="verdict v-ok">Très bien</span></div><p>Un fût, une dent, un vide : rien ne se bouche. Le meilleur des trois à cette taille.</p></div>
     </div>
     <div class="test">
       <div class="scene s1c"><div class="noir"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c" width="708" height="312"/></svg></div><div class="bleu1"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c" width="708" height="312"/></svg></div></div>
@@ -454,15 +455,15 @@ td.choix, th.choix { background: #FAF3F3; }
     </div>
     <div class="test">
       <div class="scene stampon">
-        <div class="papier-tampon"><span class="encre tampon-25"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c" width="708" height="312"/></svg></span><span class="encre tampon-25"><svg class="logo" viewBox="0 0 663 239" aria-hidden="true"><use href="#concept-c-compact" width="663" height="239"/></svg></span><span class="cote">25 mm, taille réelle</span></div>
+        <div class="papier-tampon"><span class="encre tampon-25"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c" width="708" height="312"/></svg></span><span class="encre tampon-25"><svg class="logo" viewBox="0 0 663 239" aria-hidden="true"><use href="#concept-c-compact" width="663" height="239"/></svg></span><span class="cote">25 mm, taille réelle</span></div>
         <div class="loupe-tampon"><div class="zoom encre tampon-25"><svg class="logo" viewBox="0 0 663 239" aria-hidden="true"><use href="#concept-c-compact" width="663" height="239"/></svg></div></div>
       </div>
-      <div class="legende"><div class="ligne1"><h4>Tampon de 25 mm</h4><span class="verdict v-ok">Version courte</span></div><p>Symbole et nom : 4,4 mm de capitale, ça passe. Le bloc complet demande 67 mm. Le symbole seul fait un tampon de 12 mm.</p></div>
+      <div class="legende"><div class="ligne1"><h4>Tampon de 25 mm</h4><span class="verdict v-ok">Version courte</span></div><p>Symbole et nom : 4,4 mm de capitale, ça passe. Le bloc complet demande 67 mm. Le symbole seul fait un tampon de 12 mm.</p></div>
     </div>
     <div class="test">
       <div class="scene svan">
-        <svg class="van" viewBox="0 0 377 232" aria-hidden="true"><rect y="206" width="377" height="26" fill="#CFCAC0"/><path d="M-10 26H318Q342 26 346 50L356 176Q357 194 340 194H-10Z" fill="#FBFBF9" stroke="#B9B4A9"/><rect x="-10" y="182" width="366" height="12" fill="#DEDAD1"/><path d="M56 32V182M232 32V182" stroke="#C9C4B9" stroke-width="1.5"/><rect x="218" y="96" width="8" height="24" rx="2" fill="#C9C4B9"/><circle cx="296" cy="196" r="36" fill="#E4E0D6"/><circle cx="296" cy="196" r="28" fill="#2A2B2E"/><circle cx="296" cy="196" r="11" fill="#8D8A84"/></svg>
-        <span class="cote">≈ 90 cm</span>
+        <svg class="van" viewBox="0 0 377 232" aria-hidden="true"><rect y="206" width="377" height="26" fill="#CFCAC0"/><path d="M-10 26H318Q342 26 346 50L356 176Q357 194 340 194H-10Z" fill="#FBFBF9" stroke="#B9B4A9"/><rect x="-10" y="182" width="366" height="12" fill="#DEDAD1"/><path d="M48 32V182M244 32V182" stroke="#C9C4B9" stroke-width="1.5"/><rect x="228" y="98" width="8" height="24" rx="2" fill="#C9C4B9"/><circle cx="296" cy="196" r="36" fill="#E4E0D6"/><circle cx="296" cy="196" r="28" fill="#2A2B2E"/><circle cx="296" cy="196" r="11" fill="#8D8A84"/></svg>
+        <span class="cote">≈ 90 cm</span>
         <div class="lettrage"><svg class="logo" viewBox="0 0 708 312" aria-hidden="true"><use href="#concept-c-sig" width="708" height="312"/></svg></div>
       </div>
       <div class="legende"><div class="ligne1"><h4>Portière de camionnette</h4><span class="verdict v-ok">Bien</span></div><p>Le symbole accroche l’œil, le nom suit. Les deux lignes demandent qu’on s’approche.</p></div>
@@ -477,21 +478,22 @@ td.choix, th.choix { background: #FAF3F3; }
     <span class="etiq">Bloc complet = nom, métier et ville</span>
   </div>
   <table>
-    <thead><tr><th>Critère</th><th>A · Le gn lié</th><th class="choix">B · Le bandeau denté</th><th>C · Le P-dent</th></tr></thead>
+    <thead><tr><th>Critère</th><th>A · Le gn lié</th><th class="choix">B · Le bandeau denté</th><th>C · Le P denté</th></tr></thead>
     <tbody>
       <tr><th>Type de marque</th><td>Logotype</td><td class="choix">Logotype dans une forme</td><td>Symbole et logotype</td></tr>
       <tr><th>Se lit d’abord comme un nom</th><td>Oui</td><td class="choix">Oui</td><td>Non, le symbole passe avant</td></tr>
       <tr><th>Reconnaissable sans lire</th><td>Faible</td><td class="choix">Bon : la bande dentée</td><td>Fort</td></tr>
-      <tr><th>Favicon 16 px</th><td>Juste</td><td class="choix">Juste, à redessiner</td><td>Très bien</td></tr>
-      <tr><th>Tampon 25 mm</th><td>Nom seul</td><td class="choix">Version au trait à dessiner</td><td>Version courte</td></tr>
+      <tr><th>Favicon 16 px</th><td>Juste</td><td class="choix">Juste, à redessiner</td><td>Très bien</td></tr>
+      <tr><th>Tampon 25 mm</th><td>Nom seul</td><td class="choix">Version au trait à dessiner</td><td>Version courte</td></tr>
       <tr><th>Une couleur sur kraft</th><td>Tient</td><td class="choix">Tient</td><td>Tient</td></tr>
       <tr><th>Inversé sur bleu</th><td>Tient</td><td class="choix">Tient</td><td>Tient, symbole seul interdit</td></tr>
       <tr><th>Portière, enseigne</th><td>Correct</td><td class="choix">Très bien</td><td>Bien</td></tr>
-      <tr><th>Bloc complet, taille mini</th><td class="mono">41 mm · 180 px</td><td class="mono choix">40 mm · 180 px</td><td class="mono">54 mm · 240 px</td></tr>
-      <tr><th>Part du rose dans le logo</th><td class="mono">0,8 %</td><td class="mono choix">1,1 %</td><td class="mono">5,2 %</td></tr>
+      <tr><th>Bloc complet, taille mini</th><td class="mono">41 mm · 180 px</td><td class="mono choix">40 mm · 180 px</td><td class="mono">54 mm · 240 px</td></tr>
+      <tr><th>Part du rose dans le logo</th><td class="mono">0,8 %</td><td class="mono choix">1,1 %</td><td class="mono">5,2 %</td></tr>
       <tr><th>Audit SVG (master · version courte)</th><td class="mono">76 · 99</td><td class="mono choix">76 · 99</td><td class="mono">84 · 99</td></tr>
     </tbody>
   </table>
+  <p class="note-audit">Audit : svg_audit.py, détail dans audit.txt. Les blocs complets perdent des points à cause des lignes métier et ville : beaucoup de nœuds, et des contre-formes trop petites pour les très petites tailles. Les versions courtes, sans ces lignes, font 99 ou 100. Les angles signalés à 2° d’une valeur ronde sont les diagonales des A, telles que le caractère les dessine.</p>
 </section>
 
 <!-- ============================== RECOMMANDATION ============================== -->
@@ -503,23 +505,22 @@ td.choix, th.choix { background: #FAF3F3; }
   <div class="reco">
     <div>
       <p class="grand">La piste B, le bandeau denté.</p>
-      <p>C’est la seule qui tient à la fois les deux territoires forts de la stratégie, le bandeau d’enseigne et la dentelure, sans dessiner ni maison ni roue. Elle se lit comme un nom, ce que demande la direction artistique, et elle a une silhouette qu’on reconnaît depuis le trottoir d’en face. Sur une portière ou sur un sac, elle fait déjà enseigne.</p>
+      <p>C’est la seule qui tient à la fois les deux territoires forts de la stratégie, le bandeau d’enseigne et la dentelure, sans dessiner ni maison ni roue. Elle se lit comme un nom, ce que demande la direction créative, et elle a une silhouette qu’on reconnaît depuis le trottoir d’en face. Sur une portière ou sur un sac, elle fait déjà enseigne.</p>
       <p>Ses deux faiblesses sont connues et se règlent à l’étape 3 : le tampon, qui demande une version au trait, et le favicon, qui ne doit pas ressembler à un panneau de stationnement.</p>
     </div>
     <div>
-      <p>Ce qu’on prendrait aux deux autres pistes, à essayer avant de figer :</p>
+      <p>Ce qu’on garde des deux autres pistes, après la revue de la direction créative :</p>
       <ol>
-        <li>la liaison « gn » de A, dans le bandeau. En réserve, la barre doit rester ouverte à petite taille, on vérifiera à 24 px ;</li>
-        <li>la netteté du P-dent de C pour le favicon, à condition de le garder bleu sur clair. Autre option : un morceau de bandeau avec une seule dent ;</li>
-        <li>le filet de A, comme règle de composition sous les titres.</li>
+        <li>le filet de A, comme règle de composition sous les titres, dans l’identité et pas dans le logo.</li>
       </ol>
+      <p style="margin-top:14px">La liaison « gn » et le P denté restent hors du bandeau : une deuxième idée brouillerait la crémaillère, et le favicon doit sortir du bandeau lui-même.</p>
       <p style="margin-top:14px">Après votre choix, l’étape 3 : dessin final du nom et des approches, version au trait, favicon, zone de protection, tailles minimales, puis les couleurs et les typographies de l’identité.</p>
     </div>
   </div>
 </section>
 
 <footer class="pied">
-  <div><span class="etiq">Lettres et typographies</span>Logos : lettres redessinées d’après Archivo (Omnibus-Type, licence SIL OFL 1.1) puis vectorisées ; aucun fichier de police n’est nécessaire pour les utiliser. Planche : Archivo et IBM Plex Mono, servies par Google Fonts, avec repli sur les polices système.</div>
+  <div><span class="etiq">Lettres et typographies</span>Logos : composés en Archivo (Omnibus-Type, licence SIL OFL 1.1), approches retouchées, g redessiné pour A, puis vectorisés ; aucun fichier de police n’est nécessaire pour les utiliser. Planche : Archivo et IBM Plex Mono, servies par Google Fonts, avec repli sur les polices système.</div>
   <div><span class="etiq">Contrastes mesurés</span>Bleu de travail sur blanc d’enduit, 11:1. Rose sur bleu, 5,1:1. Bleu sur kraft, 5,2:1. Rose sur blanc d’enduit, 2,1:1 : aplat seulement, jamais de texte. Rose sur kraft, 1:1 : on ne l’y met pas.</div>
   <div><span class="etiq">Statut</span>Agence fictive, projet de portfolio. Nom Pignon : disponibilité à vérifier (INPI, nom de domaine). Tampon, kraft et portière sont des maquettes de test. Fichiers : concept-a.svg, concept-b.svg, concept-c.svg et leurs déclinaisons, dans ce dossier.</div>
 </footer>

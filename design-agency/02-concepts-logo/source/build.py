@@ -666,6 +666,8 @@ def typo_fr(html):
             part = re.sub(r" ([;!?])", "\u202f\\1", part)
             part = re.sub(r" :", "\u00a0:", part)
             part = part.replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+            part = re.sub(r"(\d) %", "\\1\u202f%", part)
+            part = re.sub(r"(\d) (mm|cm|px|m)\b", "\\1\u00a0\\2", part)
         out.append(part)
     return "".join(out)
 
@@ -689,7 +691,10 @@ def main():
     a_lock, a_mot, a_fav = piste_a()
     b_lock, b_compact, b_fav = piste_b()
     c_lock, c_compact, c_sym = piste_c()
-    desc = "Master en noir. Lettres redessinées d'après Archivo (SIL OFL 1.1), vectorisées."
+    def desc_of(fn):
+        if fn.startswith("concept-a"):
+            return "Master en noir. Archivo (SIL OFL 1.1), g redessiné, vectorisé."
+        return "Master en noir. Composé en Archivo (SIL OFL 1.1), approches retouchées, vectorisé."
     files = {
         "concept-a": ("Pignon, piste A : le gn lié", a_lock),
         "concept-a-mot": ("Pignon, piste A : logotype seul", a_mot),
@@ -697,12 +702,12 @@ def main():
         "concept-b": ("Pignon, piste B : le bandeau denté", b_lock),
         "concept-b-compact": ("Pignon, piste B : bandeau seul", b_compact),
         "concept-b-favicon": ("Pignon, piste B : favicon", b_fav),
-        "concept-c": ("Pignon, piste C : le P-dent", c_lock),
+        "concept-c": ("Pignon, piste C : le P denté", c_lock),
         "concept-c-compact": ("Pignon, piste C : symbole et nom", c_compact),
         "concept-c-symbole": ("Pignon, piste C : symbole et favicon", c_sym),
     }
     for fn, (title, m) in files.items():
-        write(fn + ".svg", svg_doc(title, m, desc=desc))
+        write(fn + ".svg", svg_doc(title, m, desc=desc_of(fn)))
     # versions couleur indicatives (bleu de travail, signal rose)
     for fn in ("concept-a", "concept-b", "concept-c"):
         title, m = files[fn]
@@ -723,9 +728,9 @@ def main():
             return (f'<svg class="logo" viewBox="0 0 {w} {h}" {aria}>'
                     f'<use href="#{key}{sig}" width="{w}" height="{h}"/></svg>')
         html = re.sub(r"\{\{logo:([a-z-]+?)(-sig)?(\|[^}]*)?\}\}", logo, html)
-        html = typo_fr(html)
         for k, fn in (("A", epure_a), ("B", epure_b), ("C", epure_c)):
             html = html.replace(f"<!--EPURE-{k}-->", fn())
+        html = typo_fr(html)                  # après les épures : leurs légendes suivent aussi les règles
         write("planche.html", html)
     write("source/_epures.html", "<!doctype html><meta charset=utf-8><body style='background:#F4F2EC'>"
           + "".join(fn() for fn in (epure_a, epure_b, epure_c)))

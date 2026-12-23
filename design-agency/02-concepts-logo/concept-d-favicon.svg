@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Pignon, piste D : favicon</title>
+  <desc>Favicon : bleu de travail sur tuile blanc d’enduit, calé sur la grille de 16 px.</desc>
+  <path id="tuile" fill="#F4F2EC" d="M40 0L216 0C238.09 0 256 17.91 256 40L256 216C256 238.09 238.09 256 216 256L40 256C17.91 256 0 238.09 0 216L0 40C0 17.91 17.91 0 40 0Z"/>
+  <path id="trace" fill="#1F3557" d="M64 32L160 32C189.76 32 208 50.24 208 80L208 96C208 125.76 189.76 144 160 144L112 144L112 224L64 224Z M112 64L112 112L136 112C152.32 112 160 105.86 160 92.8L160 83.2C160 70.14 152.32 64 136 64Z"/>
+</svg>

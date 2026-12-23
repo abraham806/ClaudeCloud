@@ -32,7 +32,7 @@ Edit only the folders you own. Ask for changes to anyone else's files through th
 The creative director reviews steps 1, 2 and the final set. Decisions are recorded in `DECISIONS.md`.
 
 ## Technical rules
-- Build visuals as **SVG, HTML and CSS only**. No raster images, no image-generation APIs, no external images.
+- Build visuals as **SVG, HTML and CSS only**. No raster images, no image-generation APIs, no external images. Exception: a PNG rendered with Playwright from our own SVG/HTML is allowed where a raster file is required (og:image, previews).
 - Fonts come from Google Fonts (reachable here) with a sensible fallback stack. Name them in the files that use them.
 - Use the colors as hex values, and check text contrast (WCAG AA: 4.5:1 for body text).
 - **Every step produces a preview** named `apercu.png` (or `apercu-*.png` for several) inside its own folder:

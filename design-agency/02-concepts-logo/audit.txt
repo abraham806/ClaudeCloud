@@ -1,0 +1,219 @@
+svg_audit.py (skill logo-design), 2026-12-23
+Masters en noir et déclinaisons, pistes A à F. Les versions -couleur.svg sont des aperçus de la palette ; les favicons de D, E et F sont une tuile claire et une lettre bleue.
+
+
+=== concept-a.svg  (16243 bytes)
+
+viewBox 0 0 635 408 · aspect 1.556 (wide)
+colours 1: #111111 · gradients 0 · anchors 830
+margins L44.0 R44.1 T44.0 B44.3 · bbox fill 0.675
+▲ WARN [complex] 830 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [near-miss-angle] 6 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 106.8° (→105°) len 26.2 at (66,363); 73.1° (→75°) len 26.2 at (80,338); 106.8° (→105°) len 26.2 at (44,319); 73.1° (→75°) len 26.2 at (58,294); 106.8° (→105°) len 26.2 at (438,319); 73.1° (→75°) len 26.2 at (452,294). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 8.6×7.9 at (421,298); 8.6×7.9 at (169,298); 8.2×8.2 at (469,298); 6.3×11.4 at (446,299) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 76/100 (heuristic)
+
+=== concept-a-mot.svg  (3841 bytes)
+
+viewBox 0 0 611 256 · aspect 2.387 (wide)
+colours 1: #111111 · gradients 0 · anchors 161
+margins L32.0 R32.1 T26.8 B26.8 · bbox fill 0.708
+· INFO [complexity] 161 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+production-readiness score: 99/100 (heuristic)
+
+=== concept-a-favicon.svg  (2193 bytes)
+
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #111111 · gradients 0 · anchors 88
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-b.svg  (17105 bytes)
+
+viewBox 0 0 655 444 · aspect 1.475 (wide)
+colours 1: #111111 · gradients 0 · anchors 872
+margins L29.3 R31.5 T40.0 B40.5 · bbox fill 0.743
+▲ WARN [complex] 872 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [near-miss-angle] 6 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 106.8° (→105°) len 27.2 at (460,358); 73.1° (→75°) len 27.2 at (474,331); 106.8° (→105°) len 27.2 at (208,403); 73.1° (→75°) len 27.2 at (222,377); 106.9° (→105°) len 27.2 at (29,358); 73.1° (→75°) len 27.2 at (43,331). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 9.0×8.2 at (166,336); 9.0×8.2 at (441,336); 8.5×8.6 at (493,336); 6.6×11.9 at (37,336) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 76/100 (heuristic)
+
+=== concept-b-compact.svg  (4634 bytes)
+
+viewBox 0 0 655 346 · aspect 1.893 (wide)
+colours 1: #111111 · gradients 0 · anchors 208
+margins L40.0 R40.8 T40.0 B40.5 · bbox fill 0.673
+· INFO [complexity] 208 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+production-readiness score: 99/100 (heuristic)
+
+=== concept-b-favicon.svg  (877 bytes)
+
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #111111 · gradients 0 · anchors 38
+margins L16.0 R16.0 T24.0 B24.0 · bbox fill 0.711
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-c.svg  (16600 bytes)
+
+viewBox 0 0 708 312 · aspect 2.269 (wide)
+colours 1: #111111 · gradients 0 · anchors 844
+margins L44.0 R44.0 T37.6 B43.7 · bbox fill 0.647
+▲ WARN [complex] 844 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 7.2×6.7 at (531,213); 7.2×6.7 at (338,213); 6.9×6.9 at (568,213); 5.3×9.6 at (264,250) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 84/100 (heuristic)
+
+=== concept-c-compact.svg  (4091 bytes)
+
+viewBox 0 0 663 239 · aspect 2.774 (horizontal)
+colours 1: #111111 · gradients 0 · anchors 180
+margins L44.0 R44.4 T37.6 B44.8 · bbox fill 0.568
+· INFO [complexity] 180 anchor points (library median 75.0, p75 155.0). Check every point earns its place.
+production-readiness score: 99/100 (heuristic)
+
+=== concept-c-symbole.svg  (433 bytes)
+
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 1: #111111 · gradients 0 · anchors 13
+margins L60.0 R54.0 T28.0 B28.0 · bbox fill 0.433
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-d.svg  (14569 bytes)
+
+viewBox 0 0 857 500 · aspect 1.714 (wide)
+colours 1: #111111 · gradients 0 · anchors 759
+margins L40.0 R40.9 T40.0 B40.4 · bbox fill 0.76
+▲ WARN [complex] 759 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 9.1×8.3 at (260,376); 9.1×8.3 at (548,376); 8.6×8.7 at (602,376); 6.6×12.0 at (575,376) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 84/100 (heuristic)
+
+=== concept-d-compact.svg  (2208 bytes)
+
+viewBox 0 0 857 429 · aspect 1.998 (wide)
+colours 1: #111111 · gradients 0 · anchors 95
+margins L40.0 R40.9 T40.0 B40.5 · bbox fill 0.736
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-d-favicon.svg  (692 bytes)
+
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #f4f2ec #1f3557 · gradients 0 · anchors 25
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-e.svg  (14705 bytes)
+
+viewBox 0 0 1558 238 · aspect 6.546 (extra-wide)
+colours 1: #111111 · gradients 0 · anchors 778
+margins L44.0 R45.9 T41.6 B41.6 · bbox fill 0.613
+▲ WARN [complex] 778 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 91/100 (heuristic)
+
+=== concept-e-mot.svg  (2256 bytes)
+
+viewBox 0 0 884 238 · aspect 3.714 (horizontal)
+colours 1: #111111 · gradients 0 · anchors 114
+margins L44.0 R44.3 T41.6 B41.6 · bbox fill 0.585
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-e-favicon.svg  (803 bytes)
+
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #f4f2ec #1f3557 · gradients 0 · anchors 31
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-f.svg  (14447 bytes)
+
+viewBox 0 0 792 337 · aspect 2.35 (wide)
+colours 1: #111111 · gradients 0 · anchors 751
+margins L44.0 R44.5 T42.1 B44.0 · bbox fill 0.661
+▲ WARN [complex] 751 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [tiny-detail] 5 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 8.7×7.9 at (506,227); 8.7×7.9 at (240,227); 8.2×8.3 at (556,227); 7.8×3.9 at (368,281) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 84/100 (heuristic)
+
+=== concept-f-mot.svg  (1965 bytes)
+
+viewBox 0 0 792 220 · aspect 3.6 (horizontal)
+colours 1: #111111 · gradients 0 · anchors 87
+margins L44.0 R44.5 T42.1 B42.2 · bbox fill 0.548
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-f-vertical.svg  (2043 bytes)
+
+viewBox 0 0 215 1026 · aspect 0.21 (tall)
+colours 1: #111111 · gradients 0 · anchors 87
+margins L44.0 R44.3 T44.0 B44.8 · bbox fill 0.538
+· INFO [tall] Tall proportions (<0.8:1) are awkward in headers and app icons; consider a squarer symbol.
+production-readiness score: 99/100 (heuristic)
+
+=== concept-f-favicon.svg  (695 bytes)
+
+viewBox 0 0 256 256 · aspect 1.0 (square)
+colours 2: #f4f2ec #1f3557 · gradients 0 · anchors 26
+margins L0.0 R0.0 T0.0 B0.0 · bbox fill 1.0
+✔ no issues found
+production-readiness score: 100/100 (heuristic)
+
+=== concept-a-couleur.svg  (16312 bytes)
+
+viewBox 0 0 635 408 · aspect 1.556 (wide)
+colours 2: #ec8c95 #1f3557 · gradients 0 · anchors 835
+margins L44.0 R44.1 T44.0 B44.3 · bbox fill 0.675
+▲ WARN [complex] 835 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [near-miss-angle] 6 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 106.8° (→105°) len 26.2 at (66,363); 73.1° (→75°) len 26.2 at (80,338); 106.8° (→105°) len 26.2 at (44,319); 73.1° (→75°) len 26.2 at (58,294); 106.8° (→105°) len 26.2 at (438,319); 73.1° (→75°) len 26.2 at (452,294). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 8.6×7.9 at (421,298); 8.6×7.9 at (169,298); 8.2×8.2 at (469,298); 6.3×11.4 at (446,299) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 76/100 (heuristic)
+
+=== concept-b-couleur.svg  (17181 bytes)
+
+viewBox 0 0 655 444 · aspect 1.475 (wide)
+colours 2: #ec8c95 #1f3557 · gradients 0 · anchors 879
+margins L29.3 R31.5 T40.0 B40.5 · bbox fill 0.743
+▲ WARN [complex] 879 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [near-miss-angle] 6 straight edge(s) are 0.3–3° off a clean angle — they read as mistakes. Snap them: 106.8° (→105°) len 27.2 at (460,358); 73.1° (→75°) len 27.2 at (474,331); 106.8° (→105°) len 27.2 at (208,403); 73.1° (→75°) len 27.2 at (222,377); 106.9° (→105°) len 27.2 at (29,358); 73.1° (→75°) len 27.2 at (43,331). (Expected — and fine — for type set on a curve or deliberately rotated elements.)
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 9.0×8.2 at (166,336); 9.0×8.2 at (441,336); 8.5×8.6 at (493,336); 6.6×11.9 at (37,336) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 76/100 (heuristic)
+
+=== concept-c-couleur.svg  (16642 bytes)
+
+viewBox 0 0 708 312 · aspect 2.269 (wide)
+colours 2: #ec8c95 #1f3557 · gradients 0 · anchors 849
+margins L44.0 R44.0 T37.6 B43.7 · bbox fill 0.647
+▲ WARN [complex] 849 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 7.2×6.7 at (531,213); 7.2×6.7 at (338,213); 6.9×6.9 at (568,213); 5.3×9.6 at (264,250) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 84/100 (heuristic)
+
+=== concept-d-couleur.svg  (14482 bytes)
+
+viewBox 0 0 857 500 · aspect 1.714 (wide)
+colours 1: #1f3557 · gradients 0 · anchors 759
+margins L40.0 R40.9 T40.0 B40.4 · bbox fill 0.76
+▲ WARN [complex] 759 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [tiny-detail] 8 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 9.1×8.3 at (260,376); 9.1×8.3 at (548,376); 8.6×8.7 at (602,376); 6.6×12.0 at (575,376) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 84/100 (heuristic)
+
+=== concept-e-couleur.svg  (14618 bytes)
+
+viewBox 0 0 1558 238 · aspect 6.546 (extra-wide)
+colours 1: #1f3557 · gradients 0 · anchors 778
+margins L44.0 R45.9 T41.6 B41.6 · bbox fill 0.613
+▲ WARN [complex] 778 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+· INFO [extra-wide] Extra-wide lockup (>4.5:1) shrinks badly; provide a stacked lockup and a standalone symbol.
+production-readiness score: 91/100 (heuristic)
+
+=== concept-f-couleur.svg  (14360 bytes)
+
+viewBox 0 0 792 337 · aspect 2.35 (wide)
+colours 1: #1f3557 · gradients 0 · anchors 751
+margins L44.0 R44.5 T42.1 B44.0 · bbox fill 0.661
+▲ WARN [complex] 751 anchor points — more than 95% of comparable reference logos (median 75.0). Simplify: fewer points, merged shapes, less detail.
+▲ WARN [tiny-detail] 5 sub-shape(s) smaller than 1/32 of the lockup height (≈1 px at 32 px tall): 8.7×7.9 at (506,227); 8.7×7.9 at (240,227); 8.2×8.3 at (556,227); 7.8×3.9 at (368,281) …. They vanish when small — enlarge, merge or remove them, or provide a small-size version.
+production-readiness score: 84/100 (heuristic)

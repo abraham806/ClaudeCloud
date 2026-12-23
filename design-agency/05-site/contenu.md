@@ -19,12 +19,12 @@
 - **Sentences:** mostly short; one long sentence per section where it explains. Numbers before adjectives. The trade’s name before « votre activité ».
 - **House words:** enseigne, façade, vitrine, camion, sacs, ardoise, devis, cartes, tampon, fiche Google, plans cotés, enseigniste, imprimeur, poseur, l’atelier, le jeudi.
 - **Never on the page:** cible, persona, insight, brand identity, points de contact, visibilité, booster, 360°, workshop, call, accompagnement, solution, sur-mesure, « n’hésitez pas », « nous revenons vers vous ».
-- **Device budget used:** one brand line (the tagline, hero); one antithesis, kept from the strategy on the CD’s advice (« On n’a rien inventé, on a écouté. »); one negation run (Le Cuchon, « Pas de nom, pas de logo, pas d’enseigne »); one pun outside the hero (« nous aussi, on a pignon sur rue », taken from strategy §En bref). Humour lives in the microcopy and the Cuchon card.
+- **Device budget used:** one brand line (the tagline, hero); one antithesis, kept from the strategy on the CD’s advice (« On n’a rien inventé, on a écouté. »); one negation run (Le Bon Poids, « Pas de nom, pas de logo, pas d’enseigne »); one pun outside the hero (« nous aussi, on a pignon sur rue », taken from strategy §En bref). Humour lives in the microcopy and the Bon Poids card.
 
 ### Fictional data (strategy §11), applied
 
 - Address: « près de la Grand’Rue, Saint-Étienne », never a street number. No phone number, no e-mail address, no SIRET anywhere. Contact = form only (with an optional field for the visitor’s own phone number, so Pignon can call back).
-- Clients: La Dame du Levain (Nadia, boulangerie, Jacquard), Julien (plombier-chauffagiste, Saint-Chamond, shown by first name and trade only, no business name), Le Cuchon (Camille et Hugo, café-épicerie, près de la place du Peuple). « Le Cuchon » was searched with « Saint-Étienne » on 2026-12-21: no business of that name found. Disponibilité à vérifier.
+- Clients: La Dame du Levain (Nadia, boulangerie, Jacquard), Julien (plombier-chauffagiste, Saint-Chamond, shown by first name and trade only, no business name), Le Bon Poids (Camille et Hugo, café-épicerie, près de la place du Peuple). « Le Bon Poids » was searched with « Saint-Étienne » and « Loire » on 2026-12-23: no business of that name found. Disponibilité à vérifier. (A first idea, « Le Cuchon », was dropped: sources attest « cuchon » (a heap) as Lyonnais and Dauphinois, not as parler gaga, and calling a Lyonnais word Stéphanois is the kind of slip a local reader catches.)
 - Every project card carries « Commerce fictif »; the footer and the legal notice say the agency is fictional.
 
 ---
@@ -196,13 +196,13 @@ Une boulangerie à Jacquard, un plombier à Saint-Chamond, un café-épicerie pr
 - **Chute :** Garé devant une copropriété, son camion ne dit plus « peut-être ».
 - **Mention :** La pose du lettrage est facturée à part par le poseur.
 
-### Carte 3 : Le Cuchon
+### Carte 3 : Le Bon Poids
 
 - **Étiquette :** Commerce fictif
-- **Titre (H3) :** Le Cuchon
+- **Titre (H3) :** Le Bon Poids
 - **Ligne de repère :** Café-épicerie de producteurs, près de la place du Peuple. Formule L’Ouverture, huit semaines avant l’ouverture.
 - **Avant :** Camille et Hugo avaient signé le prêt et lancé les travaux. Pas de nom, pas de logo, pas d’enseigne, et une ouverture dans quatre mois.
-- **Après :** Un nom choisi parmi trois propositions : Le Cuchon, « un tas » en parler gaga (pour une épicerie de vrac, ça tombait bien). Puis l’enseigne, la vitrophanie de chantier « Bientôt ici », les invitations d’ouverture, et l’enseigniste et l’imprimeur coordonnés jusqu’à la pose.
+- **Après :** Un nom choisi parmi trois propositions : Le Bon Poids. Chez l’épicier, « faire bon poids », c’est servir un peu plus que demandé ; pour une épicerie de vrac, ça tombait bien. Puis l’enseigne, la vitrophanie de chantier « Bientôt ici », les invitations d’ouverture, et l’enseigniste et l’imprimeur coordonnés jusqu’à la pose.
 - **Chute :** Le jour de l’inauguration, le quartier connaissait déjà le nom.
 
 Note: one card per formula, on purpose (Coup de propre, Pignon sur rue, L’Ouverture). La Tournée has no case: it is a subscription, shown in the prices. Before/after visuals are SVG drawings made in phase B from the final identity; each client gets a deliberately plain sign, never a logo that could pass for a real shop’s (strategy §11, CD should-fix 9).
@@ -477,8 +477,8 @@ Note: alt texts describe what the drawing shows, in one sentence. Final wording 
 | La Dame du Levain, après | Après : la façade de La Dame du Levain, avec sa nouvelle enseigne, son ardoise et un sac kraft. Commerce fictif. |
 | Julien, avant | Avant : le camion blanc de Julien, avec un panneau magnétique sur la portière. |
 | Julien, après | Après : le camion lettré de Julien, plombier-chauffagiste à Saint-Chamond, son nom et son métier sur toute la longueur. Artisan fictif. |
-| Le Cuchon, avant | Avant : un local en travaux, vitrine nue, sans nom ni enseigne. |
-| Le Cuchon, après | Après : la vitrine du Cuchon couverte de la vitrophanie de chantier « Bientôt ici », puis l’enseigne posée. Commerce fictif. |
+| Le Bon Poids, avant | Avant : un local en travaux, vitrine nue, sans nom ni enseigne. |
+| Le Bon Poids, après | Après : la vitrine du Bon Poids couverte de la vitrophanie de chantier « Bientôt ici », puis l’enseigne posée. Commerce fictif. |
 | L’atelier (si dessiné) | Dessin : la vitrine de l’atelier Pignon, une ancienne quincaillerie, avec des projets en cours derrière la vitre. |
 | Image de partage (og:image) | Pignon, atelier de design graphique à Saint-Étienne. Avoir pignon sur rue, ça se dessine. |
 
