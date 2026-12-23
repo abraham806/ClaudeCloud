@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pignon — Stratégie de marque · Étape 1</title>
+<!--
+  Mise en page de travail, volontairement neutre : ce n'est pas l'identité de l'agence.
+  Polices (Google Fonts) : Literata (titres et texte), Spline Sans Mono (annotations).
+  Couleurs de la page : papier #FCFCFA, graphite #1B1D1F (16,5:1), gris #53575C (7,1:1),
+  crayon #0A6A93 (5,9:1 sur papier, 5,2:1 sur #E3F2F9).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papier: #FCFCFA;
+    --graphite: #1B1D1F;
+    --gris: #53575C;
+    --filet: #D9DBDD;
+    --crayon: #0A6A93;
+    --crayon-pale: #E3F2F9;
+    --serif: "Literata", Georgia, "Times New Roman", serif;
+    --mono: "Spline Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--papier); }
+  body {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--graphite);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  p, li, dd, td, th { text-wrap: pretty; }
+  h1, h2, h3, blockquote { text-wrap: balance; }
+  ul, ol { list-style: none; }
+  strong { font-weight: 600; }
+  sup { font-size: 0.62em; line-height: 0; vertical-align: 0.5em; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
+
+  /* Annotations : la voix du stratège, au crayon */
+  .note {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--crayon);
+    font-weight: 500;
+  }
+  .note--gris { color: var(--gris); }
+  .small { font-size: 15px; line-height: 1.5; }
+  .gris { color: var(--gris); }
+
+  /* Bandeau de tête */
+  .strip { border-bottom: 1px solid var(--graphite); }
+  .strip .in {
+    display: flex; justify-content: space-between; gap: 24px;
+    padding: 22px 0 18px;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .strip .in span:last-child { color: var(--gris); }
+
+  /* Ouverture */
+  .hero { padding-top: 72px; padding-bottom: 64px; }
+  .hero-main { grid-column: 1 / span 8; }
+  .hero h1 {
+    font-size: 208px;
+    line-height: 0.86;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    margin: 28px 0 0 -10px;
+    font-variation-settings: "opsz" 72;
+  }
+  .tagline {
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-top: 66px;
+    font-weight: 400;
+  }
+  .descr { font-size: 20px; line-height: 1.5; margin-top: 22px; max-width: 34em; color: var(--gris); }
+  .sens { grid-column: 9 / span 4; padding-top: 6px; }
+  .sens ol { margin-top: 28px; border-top: 1px solid var(--graphite); }
+  .sens li { padding: 18px 0 20px; border-bottom: 1px solid var(--filet); }
+  .sens li strong { display: block; font-size: 22px; line-height: 1.25; font-weight: 600; margin: 8px 0 6px; }
+  .sens li span.t { font-size: 15.5px; line-height: 1.5; display: block; }
+
+  .bref { margin-top: 64px; row-gap: 20px; }
+  .bref div { grid-column: span 3; border-top: 1px solid var(--graphite); padding-top: 14px; }
+  .bref p:last-child { font-size: 18px; line-height: 1.4; margin-top: 6px; }
+
+  /* Sections */
+  .sec .in { border-top: 1px solid var(--graphite); padding: 56px 0 80px; }
+  .sec-head { margin-bottom: 40px; }
+  .sec-label { grid-column: 1 / span 3; }
+  .sec-label h2 { font-size: 30px; line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; }
+  .sec-label .note--gris { margin-top: 10px; display: block; }
+  .sec-intro { grid-column: 4 / span 9; font-size: 23px; line-height: 1.45; }
+  .sec-intro p + p { margin-top: 16px; }
+  .body9 { grid-column: 4 / span 9; }
+
+  /* Insight */
+  .insight {
+    font-size: 54px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 400;
+    font-variation-settings: "opsz" 72;
+  }
+  .insight em { font-style: normal; text-decoration: underline; text-decoration-color: var(--crayon); text-decoration-thickness: 3px; text-underline-offset: 10px; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 36px; }
+
+  /* Positionnement décomposé */
+  .parse { border-top: 1px solid var(--graphite); }
+  .parse .row { padding: 18px 0 20px; border-bottom: 1px dashed #B9BCBF; align-items: baseline; }
+  .parse .role { grid-column: 1 / span 3; }
+  .parse .txt { grid-column: 4 / span 9; font-size: 28px; line-height: 1.32; letter-spacing: -0.005em; }
+  .parse .txt b { font-weight: 700; color: var(--crayon); }
+  .promesse { margin-top: 48px; align-items: start; }
+  .promesse .lead { grid-column: 4 / span 9; font-size: 32px; font-style: italic; line-height: 1.25; }
+  .preuves { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 24px; margin-top: 32px; }
+  .preuves li { border-top: 1px solid var(--graphite); padding-top: 12px; font-size: 15px; line-height: 1.5; }
+  .preuves li strong { display: block; font-size: 17px; margin-bottom: 4px; }
+
+  /* Terrain */
+  .constats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; row-gap: 36px; }
+  .constats li { border-top: 1px solid var(--filet); padding-top: 14px; }
+  .constats h3 { font-size: 19px; line-height: 1.3; font-weight: 600; margin-bottom: 6px; }
+  .constats p { font-size: 15.5px; line-height: 1.5; }
+  .pourquoi { margin-top: 40px; font-size: 17px; padding: 18px 22px; background: var(--crayon-pale); }
+
+  /* Cibles */
+  .cartes3 { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(7, auto); column-gap: 32px; }
+  .persona { border-top: 2px solid var(--graphite); padding-top: 16px; display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; }
+  .persona h3 { font-size: 34px; line-height: 1.1; font-weight: 500; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  .persona .metier { font-family: var(--mono); font-size: 12.5px; color: var(--gris); letter-spacing: 0.02em; }
+  .persona .sit { margin-top: 18px; font-size: 15.5px; line-height: 1.55; }
+  .persona blockquote { align-self: start; margin-top: 18px; padding-left: 16px; border-left: 2px solid var(--crayon); font-style: italic; font-size: 19px; line-height: 1.4; }
+  .persona .attend { margin-top: 18px; font-size: 15.5px; }
+  .persona .budget { padding-top: 26px; }
+  .persona .budget .chiffre { display: block; font-size: 30px; line-height: 1.15; font-weight: 500; margin-top: 6px; letter-spacing: -0.01em; }
+  .persona .budget .small { display: block; margin-top: 6px; color: var(--gris); }
+  .persona .fill { flex: 1; }
+
+  /* Offre */
+  .offre { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, auto); column-gap: 24px; }
+  .formule { border-top: 2px solid var(--graphite); padding-top: 16px; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .formule .tagrow { height: 22px; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--crayon); background: var(--crayon-pale); padding: 3px 8px 2px; }
+  .formule h3 { font-size: 27px; line-height: 1.12; font-weight: 500; margin-top: 10px; letter-spacing: -0.01em; }
+  .formule .pour { font-style: italic; font-size: 15.5px; line-height: 1.45; color: var(--gris); margin-top: 8px; }
+  .formule .prix { font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.02em; margin-top: 18px; }
+  .formule .prix small { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--gris); }
+  .formule .delai { margin-top: 10px; }
+  .formule ul { margin-top: 16px; border-top: 1px solid var(--filet); }
+  .formule li { font-size: 14.5px; line-height: 1.45; padding: 8px 0; border-bottom: 1px solid var(--filet); }
+  .formule.phare { }
+  .offre-note { margin-top: 28px; font-size: 15px; color: var(--gris); }
+
+  /* Valeurs */
+  .valeurs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 32px; }
+  .valeurs li { border-top: 1px solid var(--graphite); padding-top: 14px; }
+  .valeurs h3 { font-size: 26px; line-height: 1.2; font-weight: 500; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .valeurs p { font-size: 16px; }
+
+  /* Ton */
+  .traits { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
+  .traits li { border-top: 1px solid var(--graphite); padding-top: 12px; }
+  .traits h3 { font-size: 24px; font-weight: 500; line-height: 1.2; margin-bottom: 6px; }
+  .traits p { font-size: 15px; line-height: 1.5; }
+  table.ondit { width: 100%; border-collapse: collapse; margin-top: 44px; }
+  table.ondit th { text-align: left; padding: 0 0 10px; border-bottom: 1px solid var(--graphite); }
+  table.ondit td { padding: 11px 24px 11px 0; border-bottom: 1px solid var(--filet); font-size: 17px; line-height: 1.4; width: 50%; vertical-align: top; }
+  table.ondit td.non { color: var(--gris); text-decoration: line-through; text-decoration-color: var(--crayon); text-decoration-thickness: 1px; }
+  .regles { margin-top: 18px; font-size: 15px; color: var(--gris); }
+  .exemples { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 48px; align-items: start; }
+  .exemple { border: 1px solid var(--filet); background: #FFFFFF; padding: 24px 26px 26px; }
+  .exemple .contexte { font-style: italic; font-size: 14.5px; color: var(--gris); margin: 8px 0 18px; line-height: 1.45; }
+  .exemple p.l { font-size: 15.5px; line-height: 1.55; }
+  .exemple p.l + p.l { margin-top: 12px; }
+  .exemple p.meta { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--gris); }
+
+  /* Concurrence */
+  .conc { display: grid; grid-template-columns: 1fr 380px; column-gap: 48px; align-items: start; }
+  .archetypes li { border-top: 1px solid var(--filet); padding: 14px 0 16px; }
+  .archetypes li:first-child { border-top: 1px solid var(--graphite); }
+  .archetypes .h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .archetypes .h > span { white-space: nowrap; flex-shrink: 0; }
+  .archetypes h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .archetypes p { font-size: 15px; line-height: 1.5; margin-top: 4px; }
+  .archetypes p.diff { color: var(--crayon); }
+  .carte svg { display: block; width: 380px; height: auto; }
+  .carte figcaption { font-size: 14.5px; line-height: 1.5; margin-top: 12px; color: var(--gris); }
+
+  /* Noms */
+  .noms { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(12, auto); column-gap: 24px; row-gap: 24px; }
+  .nom { border: 1px solid var(--filet); padding: 22px 24px 20px; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; background: #FFFFFF; }
+  .nom.reco { border: 2px solid var(--graphite); padding: 21px 23px 19px; }
+  .nom .tagrow { display: flex; justify-content: space-between; align-items: center; min-height: 22px; }
+  .nom h3 { font-size: 56px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; margin-top: 14px; font-variation-settings: "opsz" 72; }
+  .nom .phon { font-family: var(--mono); font-size: 12.5px; color: var(--gris); margin-top: 10px; }
+  .nom .sig { font-style: italic; font-size: 19px; line-height: 1.35; margin-top: 14px; }
+  .nom dl { margin-top: 16px; border-top: 1px solid var(--filet); }
+  .nom dt { margin-top: 12px; }
+  .nom dd { font-size: 14.5px; line-height: 1.5; margin-top: 3px; }
+  .nom .dispo { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--filet); font-family: var(--mono); font-size: 11.5px; color: var(--gris); }
+  .reco-bloc { background: var(--graphite); color: var(--papier); padding: 26px 28px; display: flex; flex-direction: column; grid-row: span 6; }
+  .reco-bloc .note { color: #9FD3EA; }
+  .reco-bloc h3 { font-size: 30px; line-height: 1.15; font-weight: 500; margin-top: 12px; }
+  .reco-bloc p { font-size: 15.5px; line-height: 1.55; margin-top: 14px; }
+  .reco-bloc p.second { margin-top: auto; padding-top: 18px; border-top: 1px solid #45494D; }
+
+  /* Direction créative */
+  .motscles { font-size: 40px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 400; }
+  .motscles span.sep { color: var(--crayon); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; margin-top: 44px; }
+  .duo ul li { font-size: 17px; padding: 9px 0; border-bottom: 1px solid var(--filet); }
+  .duo .note { display: block; padding-bottom: 10px; border-bottom: 1px solid var(--graphite); }
+  .bloc-dir { margin-top: 64px; }
+  .bloc-dir > .note { display: block; margin-bottom: 18px; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
+  .sw .chip { height: 180px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .sw .chip .nm { font-size: 26px; font-weight: 500; line-height: 1.1; }
+  .sw .chip .hx { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; }
+  .sw p { font-size: 15px; line-height: 1.5; margin-top: 12px; }
+  .sw .ct { font-family: var(--mono); font-size: 12px; color: var(--gris); margin-top: 8px; line-height: 1.5; }
+  .chip.bleu { background: #1F3557; color: #F4F2EC; }
+  .chip.blanc { background: #F4F2EC; color: #1F3557; border: 1px solid var(--filet); }
+  .chip.rose { background: #EC8C95; color: #1B1D1F; }
+  .interdits { margin-top: 28px; }
+  .interdits p { font-size: 15.5px; line-height: 1.5; padding-top: 12px; border-top: 1px solid var(--filet); }
+  .typo { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
+  .typo li { border-top: 1px solid var(--graphite); padding-top: 12px; }
+  .typo h3 { font-size: 21px; font-weight: 600; margin: 6px 0 6px; line-height: 1.25; }
+  .typo p:not(.note) { font-size: 15px; line-height: 1.5; }
+  .territoires { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 24px; }
+  .territoires li { border-top: 1px solid var(--graphite); padding-top: 16px; }
+  .territoires svg { display: block; width: 100%; height: 96px; background: var(--crayon-pale); }
+  .territoires h3 { font-size: 21px; font-weight: 600; margin: 14px 0 6px; line-height: 1.25; }
+  .territoires p { font-size: 15px; line-height: 1.5; }
+  .eviter { columns: 2; column-gap: 32px; }
+  .eviter li { break-inside: avoid; font-size: 15.5px; line-height: 1.5; padding: 10px 0; border-top: 1px solid var(--filet); }
+
+  footer .in { border-top: 1px solid var(--graphite); padding: 22px 0 48px; display: flex; justify-content: space-between; gap: 40px; }
+  footer p { font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--gris); max-width: 760px; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 24px; }
+    .grid { display: block; }
+    .hero h1 { font-size: 112px; margin-left: -4px; }
+    .tagline { font-size: 28px; }
+    .sens, .bref div { margin-top: 32px; }
+    .sec-intro, .body9 { margin-top: 20px; }
+    .insight { font-size: 34px; }
+    .parse .txt { font-size: 21px; margin-top: 6px; }
+    .preuves, .constats, .cartes3, .offre, .valeurs, .traits, .exemples, .conc, .noms, .duo, .swatches, .interdits, .typo, .territoires, .cols2 { grid-template-columns: 1fr; row-gap: 28px; }
+    .eviter { columns: 1; }
+    .strip .in, footer .in { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="strip wrap"><div class="in">
+  <span>Pignon — stratégie de marque</span>
+  <span>Étape 1 sur 7 · Idéation &amp; stratégie</span>
+  <span>Document de travail · version 2 · décembre 2026</span>
+</div></div>
+
+<header class="hero wrap">
+  <div class="grid">
+    <div class="hero-main">
+      <p class="note">Nom recommandé</p>
+      <h1>Pignon</h1>
+      <p class="tagline">Avoir pignon sur rue, ça se dessine.</p>
+      <p class="descr">Atelier de design graphique pour les commerçants, les artisans et les indépendants de Saint-Étienne et de la Loire.</p>
+    </div>
+    <aside class="sens" aria-label="Les trois sens du nom">
+      <p class="note">Trois sens, un nom</p>
+      <ol>
+        <li><span class="note note--gris">L’expression</span><strong>Avoir pignon sur rue</strong><span class="t">Être établi, visible et reconnu dans sa rue. Exactement ce que veulent nos clients.</span></li>
+        <li><span class="note note--gris">La mécanique</span><strong>Le pignon du vélo</strong><span class="t">La petite roue dentée qui transmet l’effort. Un clin d’œil à la tradition du cycle stéphanois.</span></li>
+        <li><span class="note note--gris">L’architecture</span><strong>Le pignon de la maison</strong><span class="t">Le mur en pointe sous le toit : la silhouette même du quartier.</span></li>
+      </ol>
+    </aside>
+  </div>
+  <div class="grid bref">
+    <div><p class="note note--gris">La ville</p><p>Saint-Étienne, Loire. Ville créative UNESCO de design depuis 2010.</p></div>
+    <div><p class="note note--gris">Les clients</p><p>Commerçants, artisans et indépendants de la métropole.</p></div>
+    <div><p class="note note--gris">L’atelier</p><p>Une ancienne quincaillerie près de la Grand’Rue, vitrine sur rue.</p></div>
+    <div><p class="note note--gris">L’ouverture</p><p>Printemps 2027, fondé par deux graphistes stéphanois.</p></div>
+  </div>
+</header>
+
+<!-- Insight -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Ce qu’on a compris</h2></div>
+    <div class="body9">
+      <blockquote class="insight">On passe <em>quinze ans</em> à maîtriser son métier, et <em>dix minutes</em> à choisir l’image qui le représente.</blockquote>
+      <div class="cols2">
+        <p>Ce n’est pas de la négligence. D’un côté, le logo offert avec la bâche ; de l’autre, l’agence à 10 000 €. Entre les deux, il y a des graphistes, souvent bons. Mais rares sont ceux qui viennent mesurer la façade, affichent leurs prix et suivent la fabrication jusqu’à la pose.</p>
+        <p>Ils ne veulent pas « une marque ». Ils veulent qu’on pousse leur porte, qu’on les reconnaisse de loin et qu’on les prenne au sérieux. À nous de rendre le design simple et abordable.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Positionnement -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Positionnement</h2></div>
+    <div class="sec-intro"><p>Une phrase, cinq décisions. Chaque morceau engage l’agence sur quelque chose de vérifiable.</p></div>
+  </div>
+  <div class="parse">
+    <div class="grid row"><span class="role note">La cible</span><p class="txt"><b>Pour</b> les commerçants, artisans et indépendants de la région stéphanoise</p></div>
+    <div class="grid row"><span class="role note">La tension</span><p class="txt"><b>qui</b> font un travail remarquable mais que leur rue ne remarque pas,</p></div>
+    <div class="grid row"><span class="role note">La catégorie</span><p class="txt"><b>Pignon est</b> l’atelier de design graphique de quartier</p></div>
+    <div class="grid row"><span class="role note">Le bénéfice</span><p class="txt"><b>qui</b> donne à leur commerce une image à la hauteur de leur métier, de l’enseigne au compte Instagram,</p></div>
+    <div class="grid row"><span class="role note">Les raisons d’y croire</span><p class="txt"><b>parce qu’il</b> travaille sur place, à prix fixes et affichés, avec des formules pensées pour les budgets d’indépendants et un réseau de fabricants locaux.</p></div>
+  </div>
+  <div class="grid promesse">
+    <div class="sec-label"><p class="note">La promesse</p></div>
+    <p class="lead">Qu’on vous reconnaisse de loin, et qu’on vous prenne au sérieux.</p>
+    <ul class="preuves">
+      <li><strong>Sur place</strong>Une vitrine ouverte sans rendez-vous le jeudi ; le premier rendez-vous a lieu chez le client.</li>
+      <li><strong>Prix affichés</strong>Des tarifs publiés, un devis d’une page, un règlement en trois fois au fil du projet.</li>
+      <li><strong>Sur le terrain</strong>Lisible à 15 m, imprimable chez l’imprimeur du coin. Fichiers sources et droits d’auteur cédés par écrit.</li>
+      <li><strong>Fabricants locaux</strong>Enseignistes, imprimeurs et sérigraphes de la Loire, suivis sans commission.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- Terrain -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Le terrain</h2></div>
+    <div class="sec-intro"><p>Saint-Étienne a la Cité du design, une Biennale internationale du design et le label UNESCO. Dans la Grand’Rue, pourtant, ce sont encore les bâches en PVC qui parlent pour les commerces.</p></div>
+  </div>
+  <div class="grid">
+    <div class="body9">
+      <ul class="constats">
+        <li><h3>La bâche de la boulangerie</h3><p>Commandée en 48 h à la reprise, elle gondole au troisième hiver. Le nom de l’ancien patron est toujours peint au-dessus de la porte.</p></li>
+        <li><h3>Le camion blanc du plombier</h3><p>Un panneau magnétique sur la portière, un numéro en lettres adhésives de deux tailles. Il ne dit ni « sérieux » ni « disponible ». Il dit « peut-être ».</p></li>
+        <li><h3>L’Instagram du stand au marché</h3><p>Des fromages sous un néon, sur fond de cagette, trois polices par visuel. Le produit est superbe ; la photo le dessert.</p></li>
+        <li><h3>Le menu plastifié</h3><p>Prix corrigés au feutre, une typographie par rubrique. Le chef cuisine le Forez ; sa carte ressemble à celle d’une cafétéria.</p></li>
+        <li><h3>La fiche Google</h3><p>Souvent le premier contact. Une façade floue un jour de pluie, des horaires faux, des avis sans réponse.</p></li>
+        <li><h3>Les cartes « gratuites »</h3><p>Le logo de l’imprimeur en ligne au dos. Enseigne, cartes, Facebook, camion : quatre logos, aucune histoire commune.</p></li>
+      </ul>
+      <p class="pourquoi"><strong>Pourquoi ?</strong> Des semaines de soixante heures, des budgets serrés, une méfiance justifiée envers les agences, des prestataires éparpillés et aucun repère pour savoir quoi demander, ni à quel prix.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- Cibles -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Pour qui</h2></div>
+    <div class="sec-intro"><p>Trois portraits, trois moments de vie d’un commerce : la reprise, l’installation, la création.</p></div>
+  </div>
+  <div class="cartes3">
+    <article class="persona">
+      <p class="note">La repreneuse</p>
+      <h3>Nadia, 41 ans</h3>
+      <p class="metier">Boulangère-pâtissière · quartier Jacquard</p>
+      <p class="sit">Ancienne assistante de gestion, CAP à 36 ans. Elle a repris une boulangerie il y a trois ans : levain, farines du Forez, viennoiseries maison.</p>
+      <blockquote>« Des clients me disent encore : “Ah, c’est vous qui faites ce pain-là ? Je croyais que c’était toujours chez Gérard.” »</blockquote>
+      <p class="attend"><strong>Elle attend</strong> qu’on comprenne depuis l’autre trottoir que la boulangerie a changé de mains.</p>
+      <div class="budget"><span class="note note--gris">Ce qu’elle paierait</span><span class="chiffre">2 500 à 3 500 € HT</span><span class="small">en trois fois. L’enseigne, fabriquée à part, coûte des milliers d’euros : elle ne veut la payer qu’une fois.</span></div>
+    </article>
+    <article class="persona">
+      <p class="note">L’artisan à son compte</p>
+      <h3>Julien, 34 ans</h3>
+      <p class="metier">Plombier-chauffagiste · Saint-Chamond</p>
+      <p class="sit">À son compte depuis deux ans, après dix ans de salariat. Beaucoup de dépannages ; il vise les salles de bains complètes et les syndics.</p>
+      <blockquote>« Je fais du travail propre, mais sur le papier, j’ai l’air d’un bricoleur. »</blockquote>
+      <p class="attend"><strong>Il attend</strong> d’avoir l’air aussi sérieux que les grosses entreprises, sans perdre son prénom.</p>
+      <div class="budget"><span class="note note--gris">Ce qu’il paierait</span><span class="chiffre">1 000 à 1 500 € HT</span><span class="small">à condition de voir vite le résultat. La pose du lettrage est facturée à part par le poseur.</span></div>
+    </article>
+    <article class="persona">
+      <p class="note">Les créateurs</p>
+      <h3>Camille et Hugo</h3>
+      <p class="metier">Café-épicerie · place du Peuple</p>
+      <p class="sit">Elle, 32 ans, ex-chargée de communication ; lui, 35 ans, ex-ingénieur. Ouverture dans quatre mois. Ni nom, ni logo, ni enseigne.</p>
+      <blockquote>« On veut que ce soit beau, mais on n’a ni le budget d’une chaîne ni le temps de tout piloter. »</blockquote>
+      <p class="attend"><strong>Ils attendent</strong> un seul interlocuteur, du nom jusqu’à l’affiche d’ouverture.</p>
+      <div class="budget"><span class="note note--gris">Ce qu’ils paieraient</span><span class="chiffre">4 000 à 5 000 € HT</span><span class="small">étalés jusqu’à l’ouverture. Une agence lyonnaise leur a demandé 9 000 €.</span></div>
+    </article>
+  </div>
+</div></section>
+
+<!-- Offre -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>L’offre</h2></div>
+    <div class="sec-intro"><p>Quatre formules à prix fixes, publiées sur le site. Un socle commun, puis les supports qui comptent pour votre métier.</p></div>
+  </div>
+  <div class="offre">
+    <article class="formule">
+      <div class="tagrow"></div>
+      <h3>Le Coup de propre</h3>
+      <p class="pour">Pour ceux qui ont un nom et des clients, et veulent avoir l’air net, vite.</p>
+      <p class="prix">990 € <small>HT</small></p>
+      <p class="delai note note--gris">Deux semaines · en deux fois</p>
+      <ul>
+        <li>Rendez-vous d’une heure sur place</li>
+        <li>Logo redessiné proprement</li>
+        <li>Deux couleurs, deux typographies, une page de règles</li>
+        <li>Cartes, tampon et un support au choix : devis, ardoise ou lettrage simple du camion</li>
+        <li>Visuels pour la fiche Google</li>
+        <li>Cinq modèles Instagram modifiables</li>
+        <li>Fichiers sources et droits cédés par écrit</li>
+      </ul>
+    </article>
+    <article class="formule phare">
+      <div class="tagrow"><span class="tag">Formule phare</span></div>
+      <h3>Pignon sur rue</h3>
+      <p class="pour">Pour les commerces installés qui veulent une vraie identité, de la façade au sac.</p>
+      <p class="prix">2 900 € <small>HT</small></p>
+      <p class="delai note note--gris">Cinq à six semaines · en trois fois</p>
+      <ul>
+        <li>Atelier de deux heures dans votre commerce</li>
+        <li>Identité complète et déclinaisons</li>
+        <li>Votre façade ou votre véhicule : enseigne, vitrophanie et horaires, ou lettrage du camion, avec plans cotés</li>
+        <li>Trois supports au choix selon votre métier : cartes, devis et factures, tampon, sacs, étiquettes, menu ou ardoise</li>
+        <li>Dix modèles pour les réseaux, fiche Google</li>
+        <li>Une charte de huit pages, lue pour de vrai</li>
+        <li>Fichiers sources et droits cédés par écrit</li>
+      </ul>
+    </article>
+    <article class="formule">
+      <div class="tagrow"></div>
+      <h3>L’Ouverture</h3>
+      <p class="pour">Pour les créateurs, du nom jusqu’à l’inauguration.</p>
+      <p class="prix">4 500 € <small>HT</small></p>
+      <p class="delai note note--gris">Huit semaines · en trois fois</p>
+      <ul>
+        <li>Tout « Pignon sur rue »</li>
+        <li>Recherche de nom : trois propositions et une première recherche INPI et nom de domaine</li>
+        <li>Vitrophanie de chantier « Bientôt ici »</li>
+        <li>Prospectus, invitations, publications de lancement</li>
+        <li>Coordination de l’enseigniste et de l’imprimeur jusqu’à la pose</li>
+        <li>Fichiers sources et droits cédés par écrit</li>
+      </ul>
+    </article>
+    <article class="formule">
+      <div class="tagrow"></div>
+      <h3>La Tournée</h3>
+      <p class="pour">Pour garder une image vivante toute l’année, sans y penser.</p>
+      <p class="prix">290 € <small>HT / mois</small></p>
+      <p class="delai note note--gris">Six mois, puis sans engagement</p>
+      <ul>
+        <li>Un passage par mois dans votre commerce</li>
+        <li>Quatre visuels par mois : réseaux, affiche, ardoise</li>
+        <li>Menu, tarifs, horaires, carte des fêtes à jour</li>
+        <li>Petites retouches au fil des mois</li>
+        <li>Fichiers sources et droits cédés par écrit</li>
+      </ul>
+    </article>
+  </div>
+  <p class="offre-note">Prix fixes, hors taxes, TVA à 20 % en sus. Formules complètes réglées en trois fois : à la commande, à la validation des pistes, à la livraison. Enseigne, impression et lettrage : devis comparés et suivi de fabrication inclus, facturation directe par le fabricant.</p>
+</div></section>
+
+<!-- Valeurs -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Les valeurs</h2></div>
+    <div class="body9">
+      <ul class="valeurs">
+        <li><h3>La proximité, pour de vrai</h3><p>Le premier rendez-vous a lieu dans votre commerce, devant votre façade. On travaille dans un rayon de quarante kilomètres et on peut passer entre deux livraisons.</p></li>
+        <li><h3>Le prix annoncé, c’est le prix</h3><p>Tarifs publiés, devis d’une page, aucune option cachée. Pas de commission sur la fabrication : si un enseigniste est moins cher, on vous le dit.</p></li>
+        <li><h3>Le beau qui sert</h3><p>Une enseigne lisible depuis l’autre trottoir, des sacs qu’on garde, une carte qu’on comprend en dix secondes. Si c’est joli mais inutile, on l’enlève.</p></li>
+        <li><h3>Le métier d’abord</h3><p>On part de votre savoir-faire. Votre image doit vous ressembler, et vous devez pouvoir la faire vivre sans nous : les fichiers et les droits sont à vous.</p></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- Ton -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Personnalité &amp; ton</h2></div>
+    <div class="body9">
+      <ul class="traits">
+        <li><h3>Franc</h3><p>On dit les choses simplement, même quand le mieux est de ne rien changer.</p></li>
+        <li><h3>Chaleureux</h3><p>Un voisin de confiance. Vouvoiement par défaut, tutoiement si le client le propose.</p></li>
+        <li><h3>Concret</h3><p>Des mètres, des euros, des délais. Jamais de promesse floue.</p></li>
+        <li><h3>Malicieux</h3><p>Un jeu de mots quand il tombe juste, jamais aux dépens du client.</p></li>
+      </ul>
+      <table class="ondit">
+        <thead><tr><th class="note">On dit</th><th class="note note--gris">On ne dit pas</th></tr></thead>
+        <tbody>
+          <tr><td>Votre enseigne, vos sacs, votre camion</td><td class="non">Vos points de contact</td></tr>
+          <tr><td>2 900 € HT, réglés en trois fois</td><td class="non">Tarif sur devis, contactez-nous</td></tr>
+          <tr><td>On passe vous voir mardi ?</td><td class="non">Calons un call</td></tr>
+          <tr><td>On vous reconnaîtra de loin</td><td class="non">Boostez votre visibilité</td></tr>
+          <tr><td>Une charte de huit pages que vous lirez vraiment</td><td class="non">Une plateforme de marque à 360°</td></tr>
+          <tr><td>Réponse sous 48 h</td><td class="non">Nous revenons vers vous dans les meilleurs délais</td></tr>
+          <tr><td>Un atelier de deux heures dans votre boutique</td><td class="non">Un workshop de co-construction</td></tr>
+          <tr><td>Ce n’est pas nécessaire, gardez votre budget</td><td class="non">Nous vous recommandons notre offre premium</td></tr>
+        </tbody>
+      </table>
+      <p class="regles">Phrases courtes. Des chiffres plutôt que des adjectifs. Le nom du métier plutôt que « votre activité ». Jamais « cible » ni « insight » face à un client. Trois hashtags au maximum.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="body9">
+      <div class="exemples">
+        <article class="exemple">
+          <p class="note">Exemple · légende Instagram</p>
+          <p class="contexte">Publication avant/après pour une boulangerie cliente (fictive).</p>
+          <p class="l">Avant : une bâche « Boulangerie Pâtisserie » héritée de l’ancien propriétaire.<br>Après : « La Dame du Levain ». C’est comme ça que le quartier l’appelait déjà.</p>
+          <p class="l">On n’a rien inventé, on a écouté. Puis on a dessiné une enseigne lisible depuis l’autre trottoir, des sacs kraft qu’on garde pour le pique-nique et une ardoise que Nadia remplit elle-même chaque matin.</p>
+          <p class="l">Cinq semaines de travail. Et une question qu’on ne lui pose plus : « Ah, c’est vous qui faites ce pain-là ? »</p>
+          <p class="l meta">Jacquard, Saint-Étienne · #CommerceDeQuartier #SaintEtienne #Boulangerie</p>
+        </article>
+        <article class="exemple">
+          <p class="note">Exemple · réponse à un client</p>
+          <p class="contexte">Julien a écrit : « 2 900 €, c’est cher pour un logo, mon cousin peut me le faire. »</p>
+          <p class="l">Bonjour Julien,</p>
+          <p class="l">Merci pour votre message, et pour votre franchise : on préfère ça. Pour un logo seul, votre cousin peut très bien faire l’affaire. Les 2 900 € couvrent autre chose : un lettrage de camion qu’on lit en entier à un feu rouge, des devis qui rassurent un syndic, une fiche Google qui donne envie d’appeler.</p>
+          <p class="l">Si le budget coince, il y a plus simple : le Coup de propre, à 990 € HT, avec votre modèle de devis ou un lettrage simple du camion. C’est fini en deux semaines.</p>
+          <p class="l">Le mieux, c’est d’en parler devant le camion. Je peux passer à Saint-Chamond jeudi ou vendredi ; vingt minutes suffisent.</p>
+          <p class="l">Bonne journée,<br>Léa<br>Pignon, atelier de design graphique · Saint-Étienne</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Concurrence -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>La concurrence</h2></div>
+    <div class="sec-intro"><p>Cinq façons de faire, qu’on connaît tous. Aucune ne réunit le travail sur place, des prix affichés et le suivi jusqu’à la pose.</p></div>
+  </div>
+  <div class="grid">
+    <div class="body9">
+      <div class="conc">
+        <ul class="archetypes">
+          <li><div class="h"><h3>L’imprimeur-enseigniste « logo offert »</h3><span class="note note--gris">0 €</span></div><p>Rapide, local, il fabrique. Mais le logo est dessiné en une demi-heure, avec des polices par défaut.</p><p class="diff">Pignon dessine et travaille avec lui : fichiers propres, clients mieux préparés.</p></li>
+          <li><div class="h"><h3>Le neveu et les outils en ligne</h3><span class="note note--gris">0 – 300 €</span></div><p>Immédiat et presque gratuit. Des modèles vus partout, des fichiers inutilisables pour une enseigne.</p><p class="diff">Pignon garde l’autonomie du client, sur une base qui n’appartient qu’à lui : droits cédés par écrit.</p></li>
+          <li><div class="h"><h3>Le graphiste à distance</h3><span class="note note--gris">300 – 1 500 €</span></div><p>Souvent compétent et réactif. Il ne voit jamais la rue, ne mesure pas la façade et disparaît après la livraison.</p><p class="diff">Pignon vient sur place, mesure, suit la fabrication.</p></li>
+          <li><div class="h"><h3>Le graphiste indépendant du coin</h3><span class="note note--gris">500 – 2 000 €</span></div><p>Local, souvent talentueux, il connaît la ville. Mais il travaille seul, affiche rarement ses prix et n’a pas toujours de réseau de fabricants.</p><p class="diff">Pignon : deux personnes, une vitrine ouverte le jeudi, des prix sur le site, un suivi jusqu’à la pose.</p></li>
+          <li><div class="h"><h3>L’agence de communication régionale</h3><span class="note note--gris">8 000 – 25 000 €</span></div><p>De la méthode et des références, pensées pour les PME. Le commerçant y est un petit compte, confié à un junior.</p><p class="diff">Pignon : la rigueur d’une agence, au prix et à la porte d’un artisan.</p></li>
+        </ul>
+        <figure class="carte">
+          <svg viewBox="0 0 380 392" role="img" aria-label="Carte de positionnement : prix en abscisse, profondeur du travail en ordonnée. L'offre existante suit la diagonale. Pignon est au milieu de l'échelle des prix, nettement au-dessus de la diagonale, dans le coin libre : approfondi, sur place, à prix affichés.">
+            <rect x="156" y="14" width="132" height="112" fill="#E3F2F9"/>
+            <text x="166" y="32" font-family="Spline Sans Mono, monospace" font-size="10.5" fill="#0A6A93" letter-spacing="0.5">LE COIN LIBRE</text>
+            <text x="166" y="47" font-family="Spline Sans Mono, monospace" font-size="10" fill="#0A6A93">approfondi,</text>
+            <text x="166" y="60" font-family="Spline Sans Mono, monospace" font-size="10" fill="#0A6A93">sur place,</text>
+            <text x="166" y="73" font-family="Spline Sans Mono, monospace" font-size="10" fill="#0A6A93">à prix affichés</text>
+            <line x1="44" y1="14" x2="44" y2="314" stroke="#1B1D1F" stroke-width="1"/>
+            <line x1="44" y1="314" x2="364" y2="314" stroke="#1B1D1F" stroke-width="1"/>
+            <line x1="60" y1="300" x2="350" y2="30" stroke="#53575C" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="72" cy="292" r="5" fill="#1B1D1F"/>
+            <text x="84" y="300" font-family="Spline Sans Mono, monospace" font-size="11" fill="#1B1D1F">Neveu, outils</text>
+            <circle cx="104" cy="262" r="5" fill="#1B1D1F"/>
+            <text x="116" y="270" font-family="Spline Sans Mono, monospace" font-size="11" fill="#1B1D1F">Imprimeur</text>
+            <circle cx="150" cy="220" r="5" fill="#1B1D1F"/>
+            <text x="162" y="228" font-family="Spline Sans Mono, monospace" font-size="11" fill="#1B1D1F">Graphiste à distance</text>
+            <circle cx="186" cy="180" r="5" fill="#1B1D1F"/>
+            <text x="174" y="184" font-family="Spline Sans Mono, monospace" font-size="11" fill="#1B1D1F" text-anchor="end">Graphiste du coin</text>
+            <circle cx="338" cy="44" r="5" fill="#1B1D1F"/>
+            <text x="372" y="68" font-family="Spline Sans Mono, monospace" font-size="11" fill="#1B1D1F" text-anchor="end">Agence</text>
+            <text x="372" y="81" font-family="Spline Sans Mono, monospace" font-size="11" fill="#1B1D1F" text-anchor="end">régionale</text>
+            <circle cx="236" cy="96" r="8" fill="#0A6A93"/>
+            <circle cx="236" cy="96" r="13" fill="none" stroke="#0A6A93" stroke-width="1"/>
+            <text x="216" y="103" font-family="Literata, Georgia, serif" font-size="19" font-weight="600" fill="#1B1D1F" text-anchor="end">Pignon</text>
+            <text x="30" y="164" font-family="Spline Sans Mono, monospace" font-size="10.5" fill="#53575C" text-anchor="middle" transform="rotate(-90 30 164)">PROFONDEUR DU TRAVAIL →</text>
+            <text x="204" y="336" font-family="Spline Sans Mono, monospace" font-size="10.5" fill="#53575C" text-anchor="middle">PRIX →</text>
+            <text x="48" y="354" font-family="Spline Sans Mono, monospace" font-size="10" fill="#53575C">bon marché</text>
+            <text x="364" y="354" font-family="Spline Sans Mono, monospace" font-size="10" fill="#53575C" text-anchor="end">cher</text>
+            <line x1="48" y1="380" x2="76" y2="380" stroke="#53575C" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="84" y="384" font-family="Spline Sans Mono, monospace" font-size="10" fill="#53575C">l’offre actuelle</text>
+          </svg>
+          <figcaption>Plus on paie, plus le travail est approfondi : l’offre existante suit la diagonale. Pignon se place au milieu de l’échelle des prix, nettement au-dessus. Le coin « approfondi, sur place, à prix affichés » est libre.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Noms -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Cinq noms</h2></div>
+    <div class="sec-intro"><p>Cinq pistes, chacune avec sa signature. Aucun nom n’a encore été vérifié auprès de l’INPI ni des registres de noms de domaine.</p></div>
+  </div>
+  <div class="noms">
+    <article class="nom reco">
+      <div class="tagrow"><span class="tag">Recommandé</span></div>
+      <h3>Pignon</h3>
+      <p class="phon">[pi.ɲɔ̃] · « pi-gnon »</p>
+      <p class="sig">« Avoir pignon sur rue, ça se dessine. »</p>
+      <dl>
+        <dt class="note note--gris">Sens</dt><dd>« Avoir pignon sur rue » (être établi et reconnu), le pignon du vélo (la ville du cycle), le pignon de la maison.</dd>
+        <dt class="note note--gris">Atout</dt><dd>Dit la promesse avec une expression que tout le monde connaît. Court, chaleureux, sans prétention.</dd>
+        <dt class="note note--gris">Risques</dt><dd>François Pignon, Ernest Pignon-Ernest, les vélocistes « Pignon sur rue », les pignons de pin. Le descripteur « atelier de design graphique » est obligatoire.</dd>
+      </dl>
+      <p class="dispo">Disponibilité à vérifier (INPI, nom de domaine)</p>
+    </article>
+    <article class="nom">
+      <div class="tagrow"><span class="note note--gris">Second choix</span></div>
+      <h3>Trame</h3>
+      <p class="phon">[tʁam] · « trame »</p>
+      <p class="sig">« Des marques tissées serré. »</p>
+      <dl>
+        <dt class="note note--gris">Sens</dt><dd>Les fils du tissage (la ville des rubans), les points de l’imprimeur, le fil d’une histoire. À l’oral, on entend « tram ».</dd>
+        <dt class="note note--gris">Atout</dt><dd>Un nom de métier : fabrication patiente, cohérence. Élégant, facile à retenir.</dd>
+        <dt class="note note--gris">Risques</dt><dd>« Qu’est-ce qui se trame ? » ; abstrait pour un artisan ; mot fréquent dans le textile et l’architecture.</dd>
+      </dl>
+      <p class="dispo">Disponibilité à vérifier (INPI, nom de domaine)</p>
+    </article>
+    <article class="nom">
+      <div class="tagrow"></div>
+      <h3>Devanture</h3>
+      <p class="phon">[də.vɑ̃.tyʁ] · « de-van-ture »</p>
+      <p class="sig">« Ce que la rue voit de vous. »</p>
+      <dl>
+        <dt class="note note--gris">Sens</dt><dd>La façade d’une boutique : vitrine, enseigne, porte. Ce qu’on montre au passant.</dd>
+        <dt class="note note--gris">Atout</dt><dd>Compris en une seconde, concret, presque affectueux.</dd>
+        <dt class="note note--gris">Risques</dt><dd>Descriptif, donc difficile à protéger ; exclut le plombier ou l’ostéopathe, qui n’ont pas de devanture.</dd>
+      </dl>
+      <p class="dispo">Disponibilité à vérifier (INPI, nom de domaine)</p>
+    </article>
+    <article class="nom">
+      <div class="tagrow"></div>
+      <h3>Poinçon</h3>
+      <p class="phon">[pwɛ̃.sɔ̃] · « poin-çon »</p>
+      <p class="sig">« Signez votre savoir-faire. »</p>
+      <dl>
+        <dt class="note note--gris">Sens</dt><dd>La marque qui garantit l’or et l’argent ; écho au Banc d’épreuve stéphanois, qui poinçonne les armes depuis 1782.</dd>
+        <dt class="note note--gris">Atout</dt><dd>Honore le savoir-faire : votre image devient votre poinçon. Très graphique.</dd>
+        <dt class="note note--gris">Risques</dt><dd>La cédille disparaît dans les adresses web ; connotation de contrôle ; le lien avec l’armurerie est délicat.</dd>
+      </dl>
+      <p class="dispo">Disponibilité à vérifier (INPI, nom de domaine)</p>
+    </article>
+    <article class="nom">
+      <div class="tagrow"></div>
+      <h3>Réclame</h3>
+      <p class="phon">[ʁe.klam] · « ré-clame »</p>
+      <p class="sig">« De la belle réclame pour les commerces d’ici. »</p>
+      <dl>
+        <dt class="note note--gris">Sens</dt><dd>L’ancien mot pour la publicité : plaques émaillées, murs peints, affichettes de boutique.</dd>
+        <dt class="note note--gris">Atout</dt><dd>Assume l’objectif commercial, avec humour et une tendresse populaire.</dd>
+        <dt class="note note--gris">Risques</dt><dd>Déjà le nom d’un média de la publicité, La Réclame. Évoque aussi « réclamation » et pousse au pastiche rétro.</dd>
+      </dl>
+      <p class="dispo">Disponibilité à vérifier (INPI, nom de domaine)</p>
+    </article>
+    <aside class="reco-bloc">
+      <p class="note">Notre recommandation</p>
+      <h3>Pignon, parce qu’il dit la promesse.</h3>
+      <p>C’est le seul des cinq noms qui porte la promesse dans une expression que tout le monde connaît : être installé, visible et reconnu dans sa rue. Court et chaleureux, il apporte en prime la mémoire du cycle stéphanois et la silhouette d’une maison, deux pistes graphiques immédiates. Ses risques se règlent par le ton et par un descripteur toujours présent : « Pignon, atelier de design graphique ».</p>
+      <p class="second"><strong>Second choix : Trame.</strong> Plus élégant, plus abstrait pour un artisan ; à retenir si Pignon n’est pas disponible.</p>
+    </aside>
+  </div>
+</div></section>
+
+<!-- Direction créative -->
+<section class="sec wrap"><div class="in">
+  <div class="grid sec-head">
+    <div class="sec-label"><h2>Direction créative</h2></div>
+    <div class="body9">
+      <p class="motscles">rue <span class="sep">·</span> métier <span class="sep">·</span> lisible <span class="sep">·</span> franc <span class="sep">·</span> chaleureux <span class="sep">·</span> mécanique <span class="sep">·</span> fait pour durer <span class="sep">·</span> quartier</p>
+      <div class="duo">
+        <div><span class="note">À faire ressentir</span><ul>
+          <li>La fierté du commerçant devant sa nouvelle vitrine</li>
+          <li>La confiance qu’on accorde à un bon artisan</li>
+          <li>La proximité d’un voisin qu’on salue</li>
+          <li>Une pointe de malice</li>
+        </ul></div>
+        <div><span class="note note--gris">À ne pas provoquer</span><ul>
+          <li>Le luxe qui intimide : « ce n’est pas pour moi »</li>
+          <li>La start-up froide et interchangeable</li>
+          <li>La nostalgie poussiéreuse, le faux vintage</li>
+          <li>L’agence de grande ville qui regarde de haut</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bloc-dir">
+    <span class="note">Couleurs · points de départ</span>
+    <div class="swatches">
+      <div class="sw">
+        <div class="chip bleu"><span class="nm">Bleu de travail</span><span class="hx">#1F3557</span></div>
+        <p>La veste de l’artisan : le sérieux sans la raideur. Base, texte et grands aplats. Le logo doit être complet dans ce seul bleu.</p>
+        <p class="ct">Sur blanc d’enduit : 11:1 · texte courant AA et AAA</p>
+      </div>
+      <div class="sw">
+        <div class="chip blanc"><span class="nm">Blanc d’enduit</span><span class="hx">#F4F2EC</span></div>
+        <p>Le mur fraîchement repeint, plus doux qu’un blanc pur, sans tomber dans le crème. Fond principal.</p>
+        <p class="ct">Fond de référence pour tous les textes</p>
+      </div>
+      <div class="sw">
+        <div class="chip rose"><span class="nm">Rose soie</span><span class="hx">#EC8C95</span></div>
+        <p>Les rubans de soie stéphanois. Un signal petit et plat (une dent, un point, un prix) : 10 % de la surface au plus, jamais porteur du logo.</p>
+        <p class="ct">En texte sur le bleu : 5,1:1 · sur le blanc : 2,1:1, aplats seulement</p>
+      </div>
+    </div>
+    <div class="interdits">
+      <p><strong>À proscrire :</strong> le vert (les Verts, le club de football de la ville), le duo bleu et jaune (La Poste), le vermillon et le bleu-blanc-rouge, les dégradés par défaut, le rose en lavis ou en teinte claire.</p>
+    </div>
+  </div>
+
+  <div class="bloc-dir">
+    <span class="note">Typographie · des familles, pas encore des polices</span>
+    <ul class="typo">
+      <li><p class="note note--gris">Titres</p><h3>Grotesque de peintre en lettres</h3><p>Fin XIX<sup>e</sup>, début XX<sup>e</sup> : capitales franches, légèrement étroites pour tenir sur un bandeau d’enseigne, lisibles à quinze mètres.</p></li>
+      <li><p class="note note--gris">Texte</p><h3>Linéale de labeur ou humane</h3><p>Très lisible, aussi à l’aise sur un devis que sur une carte de restaurant.</p></li>
+      <li><p class="note note--gris">À éviter</p><h3>Les tics du moment</h3><p>Écritures à la main et scripts, même en accent ; géométriques rondes de start-up ; condensées par défaut (Bebas Neue, Oswald, League Gothic, Anton) ; caractères vieillis ; égyptiennes façon Brooklyn.</p></li>
+    </ul>
+  </div>
+
+  <div class="bloc-dir">
+    <span class="note">Territoires graphiques</span>
+    <ul class="territoires">
+      <li>
+        <svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path d="M14 60 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14 h10 l5 -14 h9 l5 14" fill="none" stroke="#0A6A93" stroke-width="1.6" stroke-linejoin="round"/>
+          <line x1="14" y1="72" x2="246" y2="72" stroke="#0A6A93" stroke-width="1" stroke-dasharray="3 4"/>
+        </svg>
+        <h3>La dentelure</h3>
+        <p>La dent du pignon de vélo, le bord des ciseaux cranteurs, la perforation du timbre, le lambrequin du store : une même idée. Choisir un seul profil de dent, droit, et s’y tenir.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect x="40" y="20" width="180" height="56" fill="none" stroke="#0A6A93" stroke-width="1.6"/>
+          <line x1="56" y1="38" x2="176" y2="38" stroke="#0A6A93" stroke-width="5"/>
+          <line x1="56" y1="53" x2="150" y2="53" stroke="#0A6A93" stroke-width="2"/>
+          <line x1="56" y1="64" x2="118" y2="64" stroke="#0A6A93" stroke-width="1"/>
+        </svg>
+        <h3>Le bandeau d’enseigne</h3>
+        <p>Des compositions horizontales pensées comme une façade : on lit le nom, puis le métier, puis l’adresse. Une logique de composition, pas un dessin de boutique.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect x="70" y="34" width="120" height="44" fill="none" stroke="#0A6A93" stroke-width="1.6"/>
+          <line x1="70" y1="20" x2="190" y2="20" stroke="#0A6A93" stroke-width="1"/>
+          <path d="M70 20 l7 -4 M70 20 l7 4 M190 20 l-7 -4 M190 20 l-7 4" stroke="#0A6A93" stroke-width="1" fill="none"/>
+          <line x1="70" y1="14" x2="70" y2="30" stroke="#0A6A93" stroke-width="0.8"/>
+          <line x1="190" y1="14" x2="190" y2="30" stroke="#0A6A93" stroke-width="0.8"/>
+          <text x="130" y="15" font-family="Spline Sans Mono, monospace" font-size="10" fill="#0A6A93" text-anchor="middle">2,40 m</text>
+          <line x1="204" y1="34" x2="204" y2="78" stroke="#0A6A93" stroke-width="1"/>
+          <path d="M204 34 l-4 7 M204 34 l4 7 M204 78 l-4 -7 M204 78 l4 -7" stroke="#0A6A93" stroke-width="1" fill="none"/>
+          <text x="212" y="60" font-family="Spline Sans Mono, monospace" font-size="10" fill="#0A6A93">0,60 m</text>
+        </svg>
+        <h3>Les cotes d’atelier</h3>
+        <p>Mesures, flèches et annotations (« lisible à 15 m ») : le vocabulaire du métier. Pour le site, Instagram et la charte plutôt que pour le logo.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 260 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path d="M100 84 V40 L130 14 L160 40 V84 Z" fill="none" stroke="#0A6A93" stroke-width="1.6" stroke-linejoin="round"/>
+          <line x1="112" y1="56" x2="148" y2="56" stroke="#0A6A93" stroke-width="1.6"/>
+          <line x1="116" y1="64" x2="144" y2="64" stroke="#0A6A93" stroke-width="1"/>
+        </svg>
+        <h3>Le pignon-maison</h3>
+        <p>Un toit à deux pentes réduit à un pentagone abstrait : un cadre, un cartouche, un tampon. Jamais un pictogramme de maison, qui ferait agence immobilière.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="bloc-dir">
+    <span class="note">À éviter</span>
+    <ul class="eviter">
+      <li>Les clichés de l’agence « créative » : ampoules, crayons, pinceaux, nuanciers, arcs-en-ciel.</li>
+      <li>Le faux vintage : textures usées, badges « Maison fondée en 2027 », flèches croisées.</li>
+      <li>Les monuments en images d’Épinal (le chevalement du puits Couriot, la Cité du design) : on évoque la ville par ses matières.</li>
+      <li>Les palmes croisées du Banc d’épreuve, l’écusson de l’AS Saint-Étienne, et toute ressemblance avec l’identité d’une institution ou d’une marque locale.</li>
+      <li>Un logo qui ne fonctionne qu’en grand : il doit tenir gravé sur un tampon, sur une portière, en une couleur sur un sac kraft et à 16 pixels dans un onglet.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="wrap"><div class="in">
+  <p>Pignon est une agence fictive, imaginée pour un projet de portfolio. Tous les noms : disponibilité à vérifier (INPI, nom de domaine). Mise en page de travail volontairement neutre : l’identité visuelle sera dessinée à l’étape 2.</p>
+  <p>Literata · Spline Sans Mono<br>Google Fonts</p>
+</div></footer>
+
+</body>
+</html>
