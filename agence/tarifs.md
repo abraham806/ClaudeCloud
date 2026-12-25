@@ -1,8 +1,8 @@
 # Grille tarifaire de Deveth
 
-- **Statut :** proposition à valider par l'utilisateur. Aucun montant n'est applicable avant son accord.
+- **Statut :** marché, devise et tarif journalier de 100 000 FCFA validés par l'utilisateur. Les formules en découlent par le calcul. Restent à valider : les conditions de la section 5, la TVA et le tarif pour l'étranger.
 - **Date :** 25/12/2026
-- **Hypothèses, non confirmées :** marché principal Sénégal, devise FCFA (XOF), clients surtout TPE et PME.
+- **Marché :** Sénégal, en FCFA (XOF). Hypothèse : clients surtout TPE et PME.
 - **Contexte :** agence nouvelle, sans référence client. Stack par défaut : Next.js, Supabase, Vercel.
 - **Taxes :** la TVA dépend du statut de l'entreprise, à confirmer. Les prix ci-dessous sont donnés hors taxes éventuelles.
 
