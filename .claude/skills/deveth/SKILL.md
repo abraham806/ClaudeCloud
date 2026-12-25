@@ -56,6 +56,7 @@ Pour reprendre un dossier absent de `clients/`, rattache et clone son dépôt. S
    **→ Validation 1 : périmètre et proposition.** Ensuite, Cheikh écrit le planning.
 2. **Conception.** Fatou et Ibrahima en parallèle, puis Mariama, puis Ousmane. Montre la maquette à l'utilisateur.
    **→ Validation 2 : maquette et textes.**
+   Règle de l'utilisateur : une maquette visuelle est **toujours** proposée et validée avant de développer ou de montrer un site ou un thème fonctionnel. Aucun code de production avant cet accord.
 3. **Architecture.** Mamadou fixe la stack, les contrats et la propriété des dossiers.
 4. **Développement.** Awa, Moussa et Khady, en parallèle seulement si leurs dossiers sont distincts. Mamadou relit.
 5. **Contrôle.** Ndeye, Modou et Aïssatou en parallèle, chacun sur son port. Enregistre leurs rapports dans `08-controles/`. Transmets les défauts à l'auteur du code, puis fais recontrôler. Après deux allers-retours sans succès sur un même défaut, arrête et expose le problème à l'utilisateur.
