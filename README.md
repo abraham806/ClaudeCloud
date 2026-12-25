@@ -27,6 +27,7 @@ Direction : l'utilisateur + la conversation principale (/deveth)
 
 - `.claude/agents/` : la fiche de chaque poste
 - `.claude/skills/` : les compétences ; `deveth` est le mode d'emploi de l'agence
+- `agence/tarifs.md` : la grille tarifaire
 - `agence/modeles/` : brief, proposition, rapport de contrôle, livraison
-- `clients/` : les dossiers, **exclus de git** car ce dépôt est public
+- `clients/` : les dossiers, chacun dans son dépôt **privé** `deveth-<client>` ; exclus de ce dépôt, qui est public
 - `skills-lock.json` : l'origine et la version des skills installés

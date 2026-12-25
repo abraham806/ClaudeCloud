@@ -8,7 +8,7 @@ Ce dépôt contient l'agence web Deveth : 14 agents dans `.claude/agents/`, leur
 - **Vérité :** n'invente ni chiffre, ni source, ni témoignage, ni résultat de test. Écris `[À FOURNIR : …]` quand une information manque et « hypothèse » quand tu supposes.
 - **Preuve :** « terminé » veut dire vérifié. Cite la commande lancée ou la capture regardée, et dis ce qui n'a pas été testé.
 - **Accord obligatoire de l'utilisateur** avant : mise en ligne ou prévisualisation publique, envoi à un tiers, dépense, achat, modification d'une base distante, suppression de données.
-- **Confidentialité :** ce dépôt est public. `clients/` reste hors de git. Aucun secret ni donnée client dans un fichier suivi, un commit ou une requête externe.
+- **Confidentialité :** ce dépôt est public. `clients/` en est exclu : chaque client a son propre dépôt **privé**, cloné dans `clients/<nom-court>/`. Aucun secret ni donnée client dans un fichier suivi, un commit ou une requête externe.
 - **Périmètre :** fais ce qui est validé. Signale une demande nouvelle au lieu de l'ajouter en silence.
 
 ## Priorité entre instructions

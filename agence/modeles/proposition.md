@@ -21,7 +21,7 @@
 ## Montant
 | Lot | Montant |
 |---|---|
-| | À fixer par la direction |
+| | [d'après `agence/tarifs.md`, à valider par la direction] |
 
 Frais externes à prévoir (domaine, hébergement, services, commissions de paiement), avec source et date du tarif.
 

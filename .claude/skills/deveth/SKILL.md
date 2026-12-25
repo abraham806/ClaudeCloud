@@ -38,11 +38,21 @@ Chaque client a `clients/<nom-court>/` :
 
 Tu tiens `journal.md` : décisions et validations de l'utilisateur avec leur date, étape en cours, points ouverts. Pour reprendre un dossier, commence par ce fichier.
 
-`clients/` est ignoré par git, car le dépôt est public. Au premier dossier d'une session, rappelle que ce travail disparaît avec l'environnement s'il n'est pas sauvegardé, et propose un dépôt **privé** pour ce client. Ne force jamais son ajout à ce dépôt.
+### Un dépôt privé par client
+
+L'utilisateur a demandé un dépôt GitHub séparé pour chaque client. Au début d'un nouveau dossier :
+
+1. Choisis un nom court, `deveth-<nom-court>`, sans information sensible, et vérifie qu'il n'existe pas déjà.
+2. Crée-le **privé** : `gh api user/repos -f name=deveth-<nom-court> -F private=true`.
+3. Rattache-le avec l'outil `add_repo` (`access: "push"`), puis clone-le dans `clients/<nom-court>/`.
+4. Vérifie avant le premier envoi qu'il est bien privé : `gh api repos/<propriétaire>/deveth-<nom-court> -q .private` doit répondre `true`.
+5. Enregistre et pousse à la fin de chaque étape du parcours. Ce qui n'est pas poussé disparaît avec l'environnement.
+
+Pour reprendre un dossier absent de `clients/`, rattache et clone son dépôt. Si la création échoue, dis-le à l'utilisateur et continue en local. `clients/` est ignoré par le dépôt de l'agence, qui est public : n'y force jamais l'ajout d'un dossier client.
 
 ## Parcours
 
-1. **Cadrage.** Copie la demande dans `00-brief.md`. Aminata analyse et prépare la proposition. Pose à l'utilisateur les questions bloquantes avec AskUserQuestion, quatre au plus à la fois ; pour les autres, prends une hypothèse et écris-la. Si la demande est très floue, le skill `brainstorming` peut aider : c'est toi qui le mènes, sans son compagnon visuel ni ses chemins `docs/superpowers/`.
+1. **Cadrage.** Copie la demande dans `00-brief.md`. Aminata analyse et prépare la proposition, avec les montants de `agence/tarifs.md`. Pose à l'utilisateur les questions bloquantes avec AskUserQuestion, quatre au plus à la fois ; pour les autres, prends une hypothèse et écris-la. Si la demande est très floue, le skill `brainstorming` peut aider : c'est toi qui le mènes, sans son compagnon visuel ni ses chemins `docs/superpowers/`.
    **→ Validation 1 : périmètre et proposition.** Ensuite, Cheikh écrit le planning.
 2. **Conception.** Fatou et Ibrahima en parallèle, puis Mariama, puis Ousmane. Montre la maquette à l'utilisateur.
    **→ Validation 2 : maquette et textes.**
